@@ -1,0 +1,126 @@
+{
+  "id": "dementia-claims-wang-2025",
+  "outcome": "dementia",
+  "name": "Wang ARIC Medicare claims algorithm for incident and prevalent dementia (diagnosis codes plus new dementia prescription)",
+  "source_type": "claims",
+  "data_sources": [
+    "medicare-ffs",
+    "medicare-part-d"
+  ],
+  "settings": [
+    "community"
+  ],
+  "target_population": "Older adults in the Atherosclerosis Risk in Communities (ARIC) Study with linked Medicare claims",
+  "developed_by": "wang-2025b",
+  "definition": {
+    "approach": [
+      "diagnosis_codes",
+      "prescriptions"
+    ],
+    "description": "Incident dementia: a dementia diagnosis code followed by another dementia code at least 1 day apart within 12 months, or a dementia code preceded or followed within 90 days by a new prescription for one of four symptomatic dementia drugs (no such prescription in the prior 180 days). Prevalent version drops the new-prescription washout. Requires continuous Part D enrollment for the prescription arm.",
+    "code_systems": [
+      "ICD-9-CM",
+      "ICD-10-CM"
+    ],
+    "code_list_url": "https://github.com/tianshengwang/IdentifyADRD",
+    "lookback": "All available claims between study visits (incident); second dementia code within 12 months or dementia prescription within 90 days",
+    "claim_types": [
+      "inpatient",
+      "outpatient (any source and position)",
+      "Part D prescription"
+    ],
+    "instrument": null
+  },
+  "validations": [
+    {
+      "citation": "wang-2025b",
+      "level": "reference",
+      "types": [
+        "criterion"
+      ],
+      "reference_standard": {
+        "type": "clinical_consensus",
+        "name": "ARIC syndromic dementia classification (neurocognitive battery with expert review)"
+      },
+      "sample": {
+        "n": 881,
+        "population": "ARIC participants dementia-free at Visit 5 with dementia status at Visit 6, Medicare FFS Parts A/B and continuous Part D between visits (with 180-day washout); prevalent analyses used 3,318 at Visit 5 and 1,828 at Visit 6",
+        "setting": "community",
+        "years": "Visit 5 2011-2013 to Visit 6 2016-2017",
+        "us_national": false
+      },
+      "metrics": [
+        {
+          "name": "sensitivity",
+          "label": null,
+          "value": 0.346,
+          "ci": [
+            0.217,
+            0.475
+          ],
+          "subgroup": "incident dementia",
+          "quote": "34.6 (21.7−47.5)",
+          "location": "Table 5, all-available lookback, both ICD-9 and ICD-10, this study incident dementia",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "specificity",
+          "label": null,
+          "value": 0.99,
+          "ci": [
+            0.984,
+            0.997
+          ],
+          "subgroup": "incident dementia",
+          "quote": "99.0 (98.4−99.7)",
+          "location": "Table 5, all-available lookback, both ICD-9 and ICD-10, this study incident dementia",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "ppv",
+          "label": null,
+          "value": 0.692,
+          "ci": [
+            0.515,
+            0.87
+          ],
+          "subgroup": "incident dementia",
+          "quote": "69.2 (51.5−87.0)",
+          "location": "Table 5, all-available lookback, both ICD-9 and ICD-10, this study incident dementia",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "npv",
+          "label": null,
+          "value": 0.96,
+          "ci": [
+            0.947,
+            0.973
+          ],
+          "subgroup": "incident dementia",
+          "quote": "96.0 (94.7−97.3)",
+          "location": "Table 5, all-available lookback, both ICD-9 and ICD-10, this study incident dementia",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        }
+      ],
+      "notes": "Incident algorithm (candidate 8). ICD-10-only lookback: sensitivity 31.8%, PPV 70.0%. Comparators in the same table: Jain PPV 68.6%, Bynum 58.7%, Lee 60.3% (sensitivity 25.5-40.4%); prevalent algorithm performed similarly per the abstract. The 2026 correction (Am J Epidemiol 2026;195(8):2325, doi:10.1093/aje/kwag142, PMC13437066) was read: it fixes only a typographical error in Table 1 and Supplementary Tables S1-S2 (Algorithm 1 code ‘294.0’ had been printed as ‘290.40’) and states results are unaffected; Table 5 values are unchanged."
+    }
+  ],
+  "limitations": "Sensitivity is low (about 0.35), similar to existing algorithms; the incident algorithm needs continuous Part D coverage, and ARIC (four US communities) may not generalize. Treatment-effect estimates in a Medicare cohort differed by algorithm.",
+  "research_opportunities": "Examine drug-effect estimates under multiple algorithms and obtain external validation outside ARIC.",
+  "status": "extracted",
+  "extracted_by": "agent:sonnet",
+  "review": {
+    "checked_by": "agent:opus",
+    "checked_on": "2026-12-09",
+    "result": "corrected",
+    "notes": "Citation id wang-2025 points to an unrelated NLP paper; repointed to a new citation (Wang T et al., Am J Epidemiol 2025, PMID 40754790) to be added as wang-2025b. Read full text: added CIs and NPV from Table 5, set n to 881, filled code systems (ICD-9/10), code-list URL and lookback. Correction kwag142 (PMC13437066) read: Table 1/S1/S2 typo only (294.0 printed as 290.40); Table 5 metrics unaffected. The atlas definition does not list the affected code."
+  },
+  "related_citations": [
+    "wang-2025b-correction"
+  ]
+}

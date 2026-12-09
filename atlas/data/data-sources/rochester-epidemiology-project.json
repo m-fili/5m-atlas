@@ -1,0 +1,16 @@
+{
+  "id": "rochester-epidemiology-project",
+  "name": "Rochester Epidemiology Project",
+  "short_name": "REP",
+  "source_type": "ehr",
+  "steward": "Mayo Clinic; Olmsted Medical Center",
+  "population": "Medical records linkage system covering residents of Olmsted County, Minnesota, and surrounding counties.",
+  "us_national": false,
+  "years": "1966–present",
+  "linkages": [
+    "mcsa"
+  ],
+  "access": "institutional",
+  "url": "https://rochesterproject.org/",
+  "status": "draft"
+}

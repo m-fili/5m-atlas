@@ -1,0 +1,44 @@
+{
+  "id": "mci-claims-kim-2026",
+  "outcome": "mci",
+  "name": "Documentation-based MCI identification from MCI-specific diagnosis codes (ICD-10-CM F06.70, F06.71, G31.84)",
+  "source_type": "claims",
+  "data_sources": [
+    "medicare-ffs",
+    "medicaid"
+  ],
+  "settings": [
+    "community",
+    "post_acute",
+    "nursing_home"
+  ],
+  "target_population": "Medicare or Medicaid beneficiaries with an MCI diagnosis code on a claim",
+  "developed_by": "kim-2026",
+  "definition": {
+    "approach": [
+      "diagnosis_codes"
+    ],
+    "description": "Identifies clinician-recognized MCI through MCI-specific diagnosis codes. Kim 2026 (Table 2) lists ICD-10-CM F06.70 and F06.71 (mild neurocognitive disorder due to a known physiological condition, with/without behavioral disturbance) and G31.84 (mild cognitive impairment of uncertain or unknown etiology) as specific codes, and R41.x symptom codes as non-specific. ICD-9-CM 331.83 is the pre-October 2015 MCI code but is not listed by Kim 2026. Kim 2026 states that 'Documentation-based approaches may serve as complementary measures of clinician-recognized MCI'.",
+    "code_systems": [
+      "ICD-10-CM"
+    ],
+    "code_list_url": null,
+    "lookback": null,
+    "claim_types": [],
+    "instrument": null
+  },
+  "validations": [],
+  "limitations": "No validation of an MCI diagnosis code against a clinical MCI diagnosis in US claims was found. The closest evidence (Lee 2019, USC ADRC patients linked to Medicare claims 2007-2012) shows claims capture MCI poorly: 'About half of patients clinically diagnosed with mild cognitive impairment had dementia diagnoses in Medicare claims' (Abstract), so MCI is often coded as dementia. Kim 2026 notes that key diagnostic elements such as cognitive and functional status 'are often incompletely captured' in routine data.",
+  "research_opportunities": "Validate G31.84/331.83 against structured clinical MCI diagnosis (MCSA/REP, ADRC/NACC linked to claims, HCAP linked to Medicare); evaluate MCI-code sensitivity by setting and diagnosing specialty.",
+  "status": "extracted",
+  "extracted_by": "agent:sonnet",
+  "review": {
+    "checked_by": "agent:opus",
+    "checked_on": "2026-12-09",
+    "result": "corrected",
+    "notes": "Checked Kim 2026 full text (PMC13724205) and Lee 2019 abstract. Corrected the code list to Kim's Table 2 (F06.70, F06.71, G31.84; Kim does not list ICD-9 331.83) and confirmed the quotes. No validation exists, so there are no metrics to check."
+  },
+  "related_citations": [
+    "lee-2019"
+  ]
+}

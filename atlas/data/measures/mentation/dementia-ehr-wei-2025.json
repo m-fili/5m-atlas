@@ -1,0 +1,215 @@
+{
+  "id": "dementia-ehr-wei-2025",
+  "outcome": "dementia",
+  "name": "EHR machine-learning phenotype for combined MCI or ADRD (clinical notes + ICD codes + medications)",
+  "source_type": "ehr",
+  "data_sources": [
+    "ehr-single-system"
+  ],
+  "settings": [
+    "hospital"
+  ],
+  "target_population": "Patients aged 50+ with clinical notes at two Boston academic medical centers (MGH, BIDMC); sample enriched for MCI/ADRD codes and medications",
+  "developed_by": "wei-2025",
+  "definition": {
+    "approach": [
+      "nlp",
+      "diagnosis_codes",
+      "prescriptions",
+      "combination"
+    ],
+    "description": "L1-regularized logistic regression using TF-IDF-weighted words, bigrams and trigrams from clinical notes, ICD code groups for MCI/ADRD (MCI: ICD-10 F06.7, ICD-9 331.83; plus Alzheimer, vascular, Lewy body, frontotemporal and unspecified dementia codes) and dementia medications (donepezil, rivastigmine, galantamine, memantine) to predict a chart-review label of MCI or ADRD. The target is one combined MCI/ADRD label; MCI is not classified separately.",
+    "code_systems": [
+      "ICD-9-CM",
+      "ICD-10-CM"
+    ],
+    "code_list_url": null,
+    "lookback": null,
+    "claim_types": [],
+    "instrument": null
+  },
+  "validations": [
+    {
+      "citation": "wei-2025",
+      "level": "reference",
+      "types": [
+        "criterion"
+      ],
+      "reference_standard": {
+        "type": "chart_review",
+        "name": "Neurologist manual review of all notes, yes/no label for MCI or ADRD (uncertain cases excluded)"
+      },
+      "sample": {
+        "n": 3626,
+        "population": "Patients aged 50+ at MGH and BIDMC, stratified-sampled by presence of MCI/ADRD ICD codes and medications; 3,626 patients (5,612 visits), 1,106 (30.5%) MCI/ADRD-positive on review",
+        "setting": "hospital",
+        "years": "2012-2017 per Methods (abstract states February 2015-June 2022; inconsistent in source)",
+        "us_national": false
+      },
+      "metrics": [
+        {
+          "name": "sensitivity",
+          "label": null,
+          "value": 0.91,
+          "ci": [
+            0.88,
+            0.92
+          ],
+          "subgroup": "Trained MGH+BIDMC, tested on MGH (best configuration; Table 3)",
+          "quote": "an accuracy of 0.93, a sensitivity (recall) of 0.91, a specificity of 0.96, a precision of 0.96, and an F1 score of 0.93",
+          "location": "Abstract; Table 3",
+          "quote_source": "full_text",
+          "check": "corrected"
+        },
+        {
+          "name": "specificity",
+          "label": null,
+          "value": 0.96,
+          "ci": [
+            0.95,
+            0.98
+          ],
+          "subgroup": "Trained MGH+BIDMC, tested on MGH (best configuration; Table 3)",
+          "quote": "a sensitivity (recall) of 0.91, a specificity of 0.96, a precision of 0.96",
+          "location": "Abstract; Table 3",
+          "quote_source": "full_text",
+          "check": "corrected"
+        },
+        {
+          "name": "ppv",
+          "label": null,
+          "value": 0.96,
+          "ci": [
+            0.94,
+            0.99
+          ],
+          "subgroup": "Trained MGH+BIDMC, tested on MGH (best configuration; Table 3); reported as precision",
+          "quote": "a specificity of 0.96, a precision of 0.96, and an F1 score of 0.93",
+          "location": "Abstract; Table 3",
+          "quote_source": "full_text",
+          "check": "corrected"
+        },
+        {
+          "name": "c_statistic",
+          "label": null,
+          "value": 0.98,
+          "ci": [
+            0.97,
+            0.99
+          ],
+          "subgroup": "Trained MGH+BIDMC, tested on MGH (best configuration; Table 3)",
+          "quote": "the best model using clinical notes, ICDs, and medications, achieved an AUROC of 0.98",
+          "location": "Abstract; Table 3",
+          "quote_source": "full_text",
+          "check": "corrected"
+        },
+        {
+          "name": "accuracy",
+          "label": null,
+          "value": 0.93,
+          "ci": [
+            0.92,
+            0.95
+          ],
+          "subgroup": "Trained MGH+BIDMC, tested on MGH (best configuration; Table 3)",
+          "quote": "an accuracy of 0.93",
+          "location": "Abstract; Table 3",
+          "quote_source": "full_text",
+          "check": "corrected"
+        },
+        {
+          "name": "f1",
+          "label": null,
+          "value": 0.93,
+          "ci": [
+            0.92,
+            0.95
+          ],
+          "subgroup": "Trained MGH+BIDMC, tested on MGH (best configuration; Table 3)",
+          "quote": "an F1 score of 0.93",
+          "location": "Abstract; Table 3",
+          "quote_source": "full_text",
+          "check": "corrected"
+        },
+        {
+          "name": "sensitivity",
+          "label": null,
+          "value": 0.88,
+          "ci": null,
+          "subgroup": "Trained and tested on MGH+BIDMC (Tables 2-4)",
+          "quote": "Its recall of 0.88 further underscored its robustness in capturing true positives",
+          "location": "Results 3.2; Table 4 (Logistic Regression)",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "specificity",
+          "label": null,
+          "value": 0.94,
+          "ci": [
+            0.92,
+            0.95
+          ],
+          "subgroup": "Trained and tested on MGH+BIDMC (Tables 2-4)",
+          "quote": "It also achieved high accuracy (0.91), specificity (0.94), and precision (0.92)",
+          "location": "Results 3.2; Table 4",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "ppv",
+          "label": null,
+          "value": 0.92,
+          "ci": [
+            0.91,
+            0.94
+          ],
+          "subgroup": "Trained and tested on MGH+BIDMC (Tables 2-4); reported as precision",
+          "quote": "It also achieved high accuracy (0.91), specificity (0.94), and precision (0.92)",
+          "location": "Results 3.2; Table 4",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "c_statistic",
+          "label": null,
+          "value": 0.97,
+          "ci": [
+            0.96,
+            0.98
+          ],
+          "subgroup": "Trained and tested on MGH+BIDMC (Tables 2-4)",
+          "quote": "Logistic regression demonstrated the highest overall performance, achieving an AUROC of 0.97",
+          "location": "Results 3.2; Table 4",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "c_statistic",
+          "label": null,
+          "value": 0.92,
+          "ci": [
+            0.91,
+            0.94
+          ],
+          "subgroup": "Trained MGH+BIDMC, tested on BIDMC (Table 3)",
+          "quote": "MGH+BIDMC | BIDMC | 0.86 [0.84-0.87] | 0.86 [0.83-0.87] | 0.84 [0.82-0.86] | 0.85 [0.83-0.88] | 0.82 [0.80-0.84] | 0.92 [0.91-0.94]",
+          "location": "Table 3",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        }
+      ],
+      "notes": "The abstract's headline metrics are from the best of five train/test configurations (trained on both sites, tested on MGH only, Table 3). On the pooled MGH+BIDMC test set the logistic regression gave AUROC 0.97, sensitivity 0.88, specificity 0.94, precision 0.92 (Tables 2-4); tested on BIDMC: sensitivity 0.85, specificity 0.86, precision 0.82, AUROC 0.92. The pooled recall CI is printed as [0.89-0.92], which excludes the point estimate 0.88 (likely a source typo), so no CI is recorded. Label is combined MCI/ADRD; MCI-only performance is not reported. Sample is enriched (30.5% positive); the authors' extrapolated 99.88% accuracy in a random hospital sample is driven by low prevalence and is not recorded as a metric. The paper's abstract (Feb 2015-June 2022) and Methods (visits Jan 2012-Nov 2017) give different study periods."
+    }
+  ],
+  "limitations": "The reference label is combined MCI or ADRD, so the phenotype cannot isolate MCI and the metrics mostly reflect dementia detection; a single neurologist reviewed charts and uncertain cases were excluded. Two academic hospitals in one city; the sample was enriched for code/medication-positive patients (30.5% positive); performance was lower when tested at BIDMC. It reflects documented, not true, cognitive impairment. The same phenotype is listed under both MCI and Dementia (any) because its label combines MCI and ADRD and cannot separate them.",
+  "research_opportunities": "Validate an MCI-only label; test transportability across health systems; compare with criteria-based EHR phenotypes (Kim 2026).",
+  "status": "extracted",
+  "extracted_by": "agent:sonnet",
+  "review": {
+    "checked_by": "agent:opus",
+    "checked_on": "2026-12-09",
+    "result": "corrected",
+    "notes": "Checked full text (PMC13719700, Tables 2-4). Abstract values confirmed but they come from the best train/test configuration (MGH test set); added CIs and relabeled the subgroup, and added pooled-test-set and BIDMC metrics. Fixed MCI code (paper uses ICD-10 F06.7 and ICD-9 331.83), age 50+, reviewer details and the source's inconsistent study years. The combined MCI/ADRD label means placement under mci needs a human decision."
+  }
+}

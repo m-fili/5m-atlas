@@ -1,0 +1,108 @@
+{
+  "id": "delirium-ehr-ge-2022",
+  "outcome": "delirium",
+  "name": "Transformer NLP sentence classifier for delirium in clinical notes (Mass General Brigham)",
+  "source_type": "ehr",
+  "data_sources": [
+    "ehr-single-system"
+  ],
+  "settings": [
+    "hospital"
+  ],
+  "target_population": "Hospitalized adults with clinical notes at nine Massachusetts hospitals in the Mass General Brigham system (10,516 patients from 7 prior cohorts).",
+  "developed_by": "ge-2022",
+  "definition": {
+    "approach": [
+      "nlp"
+    ],
+    "description": "A transformer classifier labels each note sentence as positive (delirium), negative (no delirium) or neither; a patient is flagged if one or more sentences are classified positive. Trained on 200,471 expert-labeled sentences from notes of 10,516 patients in 7 cohorts at 9 Mass General Brigham hospitals.",
+    "code_systems": [],
+    "code_list_url": null,
+    "lookback": "Hospital notes",
+    "claim_types": [],
+    "instrument": null
+  },
+  "validations": [
+    {
+      "citation": "ge-2022",
+      "level": "proxy",
+      "types": [
+        "criterion"
+      ],
+      "reference_standard": {
+        "type": "other",
+        "name": "Expert sentence-level annotation of text (7 annotators); not a patient-level delirium diagnosis"
+      },
+      "sample": {
+        "n": 16067,
+        "population": "External test: 16,067 sentences (14,378 positive, 1,193 negative, 496 neither) from the LTM data set (395 acutely ill patients on continuous EEG; in-person research delirium assessment records rather than clinical notes)",
+        "setting": "hospital",
+        "years": null,
+        "us_national": false
+      },
+      "metrics": [
+        {
+          "name": "f1",
+          "label": null,
+          "value": 0.978,
+          "ci": [
+            0.977,
+            0.979
+          ],
+          "subgroup": "Sentence-level micro F1, transformer, external test",
+          "quote": "The transformer NLP performed best on the following parameters: micro F1=0.978, macro F1=0.918, positive AUC=0.984, and negative AUC=0.992.",
+          "location": "Abstract; Table 1 (CI)",
+          "quote_source": "abstract",
+          "check": "confirmed"
+        }
+      ],
+      "notes": "Sentence classification accuracy against expert text labels; it is not patient-level sensitivity/specificity for delirium, so level is 'proxy'. Macro F1 0.918 (95% CI 0.914-0.921) and positive-class AUC 0.984 on the external test. The external test sentences came from research assessment records, not routine clinical notes. In the NCC cohort (n=1,985) NLP-detected delirium correlated with deliriogenic medications (phi 0.194), restraint/sitter orders (0.358) and mortality (0.216), more than ICD codes did (construct evidence vs other data sources)."
+    },
+    {
+      "citation": "ge-2022",
+      "level": "reference",
+      "types": [
+        "criterion",
+        "construct"
+      ],
+      "reference_standard": {
+        "type": "structured_instrument",
+        "name": "One-time in-person research CAM assessment (LTM data set)"
+      },
+      "sample": {
+        "n": 395,
+        "population": "Acutely ill MGB inpatients undergoing continuous EEG monitoring (LTM data set)",
+        "setting": "hospital",
+        "years": null,
+        "us_national": false
+      },
+      "metrics": [
+        {
+          "name": "other",
+          "label": "Phi coefficient with CAM-defined delirium",
+          "value": 0.256,
+          "ci": [
+            0.252,
+            0.259
+          ],
+          "subgroup": "Patient-level NLP detection (any positive sentence) vs CAM; ICD codes vs CAM phi = -0.028",
+          "quote": "NLP detections exhibited higher correlations (φ) than ICD codes with deliriogenic medications (0.194 vs 0.073 for ICD codes), restraints and sitter orders (0.358 vs 0.177), mortality (0.216 vs 0.000), and CAM scores (0.256 vs –0.028).",
+          "location": "Abstract; Table 2 (CI)",
+          "quote_source": "abstract",
+          "check": "confirmed"
+        }
+      ],
+      "notes": "Only patient-level comparison with a clinical reference standard in the paper, and agreement was weak (phi 0.256); CAM was a one-time assessment while NLP covered the whole hospitalization. No sensitivity/specificity against CAM was reported."
+    }
+  ],
+  "limitations": "All hospitals in one US region (Massachusetts). Validation is mainly sentence-level against expert text labels; the only patient-level comparison with CAM showed weak correlation (phi 0.256) and no sensitivity/specificity was reported. The external test set came from research assessment records, and pattern coverage fell from 97.6% to 78.2% on it. Model weights and notes cannot be shared without de-identification.",
+  "research_opportunities": "Patient-level validation against prospective CAM, external validation outside MGB, and linkage with Medicare claims.",
+  "status": "extracted",
+  "extracted_by": "agent:sonnet",
+  "review": {
+    "checked_by": "agent:opus",
+    "checked_on": "2026-12-09",
+    "result": "corrected",
+    "notes": "Full text read (PMC9270709). Split into two validations: sentence-level F1 vs expert labels recoded as level 'proxy' (not patient-level validity), and patient-level phi vs research CAM (n=395) as 'reference' with its CI from Table 2. All values and quotes confirmed; sample n corrected to the test sets."
+  }
+}

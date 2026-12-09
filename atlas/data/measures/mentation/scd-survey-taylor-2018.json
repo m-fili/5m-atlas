@@ -1,0 +1,72 @@
+{
+  "id": "scd-survey-taylor-2018",
+  "outcome": "subjective-cognitive-decline",
+  "name": "BRFSS Cognitive Decline module (self-reported confusion or memory loss)",
+  "source_type": "survey",
+  "data_sources": [
+    "brfss"
+  ],
+  "settings": [
+    "community"
+  ],
+  "target_population": "US adults aged 45+ in states fielding the optional module",
+  "developed_by": "taylor-2018",
+  "definition": {
+    "approach": [
+      "self_report"
+    ],
+    "description": "Screener: 'During the past 12 months, have you experienced confusion or memory loss that is happening more often or is getting worse?' A yes triggers five follow-up items on activity limitation, help needs, and discussion with a clinician. SCD prevalence is defined by the screener.",
+    "code_systems": [],
+    "code_list_url": null,
+    "lookback": null,
+    "claim_types": [],
+    "instrument": "BRFSS Cognitive Decline module (6 items)"
+  },
+  "validations": [
+    {
+      "citation": "snead-2022",
+      "level": "none",
+      "types": [
+        "construct"
+      ],
+      "reference_standard": {
+        "type": "other",
+        "name": "Latent class analysis of the six module items (internal structure; no external reference)"
+      },
+      "sample": {
+        "n": 54771,
+        "population": "BRFSS respondents aged 45+ reporting SCD, pooled 2015-2020",
+        "setting": "community",
+        "years": "2015-2020",
+        "us_national": true
+      },
+      "metrics": [
+        {
+          "name": "other",
+          "label": "Optimal number of latent classes",
+          "value": 3,
+          "ci": null,
+          "subgroup": null,
+          "quote": "The optimal number of latent classes was three, labeled as Mild, Moderate, and Severe SCD.",
+          "location": "Abstract",
+          "quote_source": "abstract",
+          "check": "confirmed"
+        }
+      ],
+      "notes": "Item-structure evidence only. No reliability coefficient (e.g., test-retest) and no criterion validity against clinical cognitive status was found for the module. Only respondents answering yes to the screener answer the other items."
+    }
+  ],
+  "limitations": "Self-reported and not designed to diagnose. Taylor 2018 notes the module 'was cognitively tested' but is not administered with an objective cognitive measure, so 'the accuracy of the reports of SCD is unknown', and response bias might underestimate prevalence; adults in long-term care are excluded. Development details (expert panel, field testing) come from CDC documentation not reviewed here. No published test-retest reliability or validation against clinical status was found. In 2015-2016, 11.2% of adults aged 45+ reported SCD (prevalence, not a validity metric). The module is state-optional.",
+  "research_opportunities": "Link BRFSS-like SCD items to clinical diagnosis or incident dementia; assess test-retest reliability and measurement invariance across groups.",
+  "status": "extracted",
+  "extracted_by": "agent:sonnet",
+  "review": {
+    "checked_by": "agent:opus",
+    "checked_on": "2026-12-09",
+    "result": "corrected",
+    "notes": "Confirmed screener wording, six-item module, 11.2% and limitations in Taylor 2018 full text (PMC6047468) and Snead 2022 abstract (n=54,771, three classes). Replaced the unverified California 2008 development claim and reworded the under-reporting statement to match the source."
+  },
+  "related_citations": [
+    "olivari-2021"
+  ]
+}

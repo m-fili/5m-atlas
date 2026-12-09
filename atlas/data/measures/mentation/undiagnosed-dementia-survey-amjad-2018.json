@@ -1,0 +1,47 @@
+{
+  "id": "undiagnosed-dementia-survey-amjad-2018",
+  "outcome": "undiagnosed-dementia",
+  "name": "NHATS probable dementia without a Medicare claims dementia diagnosis",
+  "source_type": "survey",
+  "data_sources": [
+    "nhats",
+    "medicare-ffs"
+  ],
+  "settings": [
+    "community"
+  ],
+  "target_population": "Community-dwelling adults aged 65+ in NHATS 2011 with probable dementia and 3 years of continuous fee-for-service Medicare enrollment.",
+  "developed_by": "amjad-2018",
+  "definition": {
+    "approach": [
+      "combination",
+      "diagnosis_codes",
+      "instrument_score"
+    ],
+    "description": "Probable dementia per NHATS 2011 (self/proxy report of clinician diagnosis of dementia or Alzheimer's disease, proxy AD-8 score of 2 or more, or cognitive test scores more than 1.5 SD below the mean in 2 or 3 domains). Classed as undiagnosed if the beneficiary had no inpatient, SNF, home health, or Part B claim with any of 24 ICD-9 dementia codes (CMS Chronic Conditions Warehouse indicator for Alzheimer's disease and related disorders or senile dementia) over a 3-year reference period.",
+    "code_systems": [
+      "ICD-9-CM"
+    ],
+    "code_list_url": null,
+    "lookback": "3-year reference period (participants continuously enrolled in FFS Medicare over the prior 3 years)",
+    "claim_types": [
+      "inpatient",
+      "skilled nursing facility",
+      "home health",
+      "Part B institutional",
+      "Part B non-institutional"
+    ],
+    "instrument": "NHATS probable dementia classification (self/proxy-reported diagnosis, AD-8, cognitive tests)"
+  },
+  "validations": [],
+  "limitations": "Probable dementia is an epidemiologic classification, not a clinical diagnosis, so some 'undiagnosed' cases may be misclassified. The undiagnosed measure itself was not validated against a clinical reference standard. It covers FFS Medicare only, uses 2011 data and ICD-9 codes, and excluded 48 people who met probable-dementia criteria by self/proxy-reported diagnosis but had no matching claim. Reported prevalence (not a validation metric): 39.5% of those with probable dementia were undiagnosed (n=229 of 585); a further 19.2% had a diagnosis but were unaware of it. For context, the paper cites sensitivity 66% and specificity 87% for the NHATS classification (secondhand, not extracted as a metric).",
+  "research_opportunities": "Validate the undiagnosed definition against clinical assessment (e.g., HRS-ADAMS). Update to ICD-10 and Medicare Advantage data. Test sensitivity to lookback length and code list.",
+  "status": "extracted",
+  "extracted_by": "agent:sonnet",
+  "review": {
+    "checked_by": "agent:opus",
+    "checked_on": "2026-12-09",
+    "result": "corrected",
+    "notes": "Checked against Amjad 2018 full text (PMC). 24 ICD-9 codes from the CCW ADRD/senile dementia indicator, 3-year reference period and n=229/585 confirmed; fixed claim types (Part B institutional and non-institutional) and lookback wording (removed unsupported 'prior to 2011'). Prevalence is kept in limitations only, not as a metric; no validations."
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "status": "draft",
+  "id": "hrs-hcap",
+  "name": "Health and Retirement Study Harmonized Cognitive Assessment Protocol",
+  "short_name": "HRS-HCAP",
+  "source_type": "survey",
+  "steward": "University of Michigan Institute for Social Research",
+  "population": "Random subsample of HRS participants aged 65+ in 2016 (4,425 selected; 3,496 completed, 79%) with a ~1-hour neuropsychological battery and ~20-minute informant interview",
+  "us_national": true,
+  "years": "2016-2017 (first wave, June 2016-October 2017); a 2020 HCAP wave was funded per Langa 2020 (later fielding not verified)",
+  "linkages": [
+    "hrs",
+    "medicare-ffs"
+  ],
+  "access": "registration",
+  "url": "https://hrs.isr.umich.edu/data-products/hcap"
+}

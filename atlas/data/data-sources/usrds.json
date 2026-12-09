@@ -1,0 +1,16 @@
+{
+  "status": "draft",
+  "id": "usrds",
+  "name": "United States Renal Data System",
+  "short_name": "USRDS",
+  "source_type": "registry",
+  "steward": "National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK); operated by a USRDS coordinating center under contract, in collaboration with CMS",
+  "population": "National data system on people with chronic kidney disease and end-stage kidney disease (dialysis and transplant) in the US, linked to Medicare claims.",
+  "us_national": true,
+  "years": "1988-present (data system established 1988)",
+  "linkages": [
+    "medicare-ffs"
+  ],
+  "access": "restricted_dua",
+  "url": "https://usrds.org/"
+}

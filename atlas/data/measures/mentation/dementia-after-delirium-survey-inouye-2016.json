@@ -1,0 +1,79 @@
+{
+  "id": "dementia-after-delirium-survey-inouye-2016",
+  "outcome": "dementia-after-delirium",
+  "name": "Prospective cohort: CAM plus chart-review delirium and General Cognitive Performance trajectory (SAGES)",
+  "source_type": "survey",
+  "data_sources": [
+    "sages"
+  ],
+  "settings": [
+    "hospital",
+    "community"
+  ],
+  "target_population": "Community-dwelling adults aged 70+ without dementia scheduled for major elective surgery at two Boston academic medical centers (n=560); a nonsurgical comparison group (n=119) was used only to correct for practice (retest) effects.",
+  "developed_by": "inouye-2016",
+  "definition": {
+    "approach": [
+      "performance_test",
+      "combination"
+    ],
+    "description": "Delirium rated daily during hospitalization with the Confusion Assessment Method, supplemented by a validated chart review (delirious if either criterion met). Cognitive decline is measured as change in General Cognitive Performance (GCP), a weighted composite of a neuropsychological battery of 11 tests, calibrated to a nationally representative sample aged 70+ (mean 50, SD 10) and corrected for learning effects, assessed preoperatively and repeatedly to 36 months in the original paper and out to 72 months in later work. Informant-rated decline uses the IQCODE. Incident MCI or dementia was later adjudicated by an expert panel using multiple sources (serial testing, chart review, neurologist examination) (Park 2026).",
+    "code_systems": [],
+    "code_list_url": null,
+    "lookback": "Baseline before surgery to 36 or 72 months",
+    "claim_types": [],
+    "instrument": "CAM; chart review (Inouye 2005); GCP composite of 11 neuropsychological tests; IQCODE; expert panel adjudication"
+  },
+  "validations": [
+    {
+      "citation": "inouye-2016",
+      "level": "none",
+      "types": [
+        "construct"
+      ],
+      "reference_standard": {
+        "type": "other",
+        "name": "None (no agreement statistic with a reference standard); the delirium effect on informant-rated IQCODE change is used as corroborating (convergent) evidence for the GCP finding"
+      },
+      "sample": {
+        "n": 560,
+        "population": "SAGES participants aged 70+ without dementia having major elective surgery; proxy IQCODE available for 548 at baseline and 290 at 36 months",
+        "setting": "hospital",
+        "years": "Enrolled June 2010-August 2013, follow-up to 36 months",
+        "us_national": false
+      },
+      "metrics": [
+        {
+          "name": "other",
+          "label": "Difference in IQCODE change at 3 years, delirium vs no delirium (IQCODE points; effect of delirium, not an agreement statistic)",
+          "value": 0.1,
+          "ci": [
+            0.04,
+            0.17
+          ],
+          "subgroup": null,
+          "quote": "The IQCODE ratings increased (worsened) at a pace of 0.03 IQCODE points per year in patients who did not develop delirium, and at a pace of 0.06 points per year in the delirium group, amounting to 0.10 IQCODE units at 3 years (95% CI 0.04, 0.17)",
+          "location": "Results, Family-rated cognitive decline by delirium status",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        }
+      ],
+      "notes": "Confirmed verbatim in full text (PMC4947419). This is an association of delirium with informant-rated decline (0.44 baseline SD over 3 years), which the authors use to show that proxy reports corroborate the clinical significance of the test-based decline (additional -0.38 GCP points per year with delirium, 95% CI -0.70 to -0.07). No correlation or agreement between GCP change and IQCODE change is reported, so this is weak convergent construct evidence and is recorded as level 'none' (consistent with the atlas convention for outcome associations without a reference standard); it does not validate delirium-then-dementia classification. Component reliability: CAM ratings kappa 0.92 in 71 paired ratings (same paper). Related SAGES papers using the same measure: Kunicki 2023 (6-year follow-up; delirium associated with an additional -0.4 GCP units per year, a 40% acceleration), Hshieh 2026 (rehospitalization does not mediate the association; -0.33 GCP units per year) and Park 2026 (multimodal adjudication; 63 MCI and 4 dementia cases in 72 months, with confidence rated high in 63 of 67)."
+    }
+  ],
+  "limitations": "Research-grade design not reproducible in claims or routine EHR data; single-city surgical cohort (92% White, highly educated) excluding people with baseline dementia. Incident dementia was rare (4 cases, 0.7%, in 72 months), so decline in GCP, not dementia diagnosis, is the primary outcome. Observational: cannot separate an effect of delirium from preclinical brain disease. Park 2026 reports no sensitivity or specificity for the adjudication process. Full text of Kunicki 2023, Hshieh 2026 and Park 2026 not read (abstracts only).",
+  "research_opportunities": "Cross-walk GCP or similar composites to routine cognitive data (HRS, NHATS) to allow decline-after-delirium estimates in national samples; test whether claims or EHR dementia onset agrees with research adjudication in SAGES participants.",
+  "status": "extracted",
+  "extracted_by": "agent:sonnet",
+  "review": {
+    "checked_by": "agent:opus",
+    "checked_on": "2026-12-09",
+    "result": "corrected",
+    "notes": "Full text of Inouye 2016 (PMC4947419) read: IQCODE quote, 0.10 (0.04-0.17), 548/290 proxies, CAM kappa 0.92 and GCP -0.38 confirmed; Kunicki 2023, Hshieh 2026 and Park 2026 abstracts confirmed. Level changed from 'proxy' to 'none' (delirium effect on IQCODE is corroboration, not agreement with a reference); source_type changed from 'registry' to 'survey' (prospective research cohort); fixed the population (the nonsurgical group only corrected retest effects) and enrollment dates. File id still contains 'registry'."
+  },
+  "related_citations": [
+    "hshieh-2026",
+    "kunicki-2023",
+    "park-2026"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "mci",
+  "domain": "mentation",
+  "category": "identification",
+  "name": "MCI / CIND",
+  "definition": "Mild cognitive impairment (MCI) or cognitive impairment without dementia (CIND): measurable cognitive decline that does not substantially impair daily function.",
+  "why_it_matters": "MCI is the target population for early detection and for trial and treatment eligibility. About 22% of HRS-HCAP adults aged 65+ were classified as MCI in 2016 (Manly 2022), and ADAMS CIND progressed to dementia at 11.7% per year (Plassman 2008).",
+  "settings": [
+    "community"
+  ],
+  "m_tags": [
+    "mentation"
+  ],
+  "related_outcomes": [],
+  "research_gaps": "No US validation of MCI diagnosis codes (G31.84/331.83) against a clinical MCI diagnosis was found, and claims often label MCI as dementia. Survey CIND bands have weak sensitivity against ADAMS. Few MCI-specific EHR phenotypes exist.",
+  "status": "extracted"
+}

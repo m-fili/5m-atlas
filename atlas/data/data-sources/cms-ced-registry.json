@@ -1,0 +1,16 @@
+{
+  "id": "cms-ced-registry",
+  "name": "CMS national patient registry for anti-amyloid monoclonal antibodies",
+  "short_name": "CMS CED registry",
+  "source_type": "registry",
+  "steward": "CMS",
+  "population": "Medicare beneficiaries receiving FDA-approved anti-amyloid monoclonal antibodies under coverage with evidence development.",
+  "us_national": true,
+  "years": "2023–present",
+  "linkages": [
+    "medicare-ffs"
+  ],
+  "access": "restricted_dua",
+  "url": "https://www.cms.gov/",
+  "status": "draft"
+}

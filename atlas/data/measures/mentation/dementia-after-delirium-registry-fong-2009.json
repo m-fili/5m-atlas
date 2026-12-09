@@ -1,0 +1,40 @@
+{
+  "id": "dementia-after-delirium-registry-fong-2009",
+  "outcome": "dementia-after-delirium",
+  "name": "Chart-review delirium with Information-Memory-Concentration trajectory in Alzheimer disease (MADRC registry)",
+  "source_type": "registry",
+  "data_sources": [
+    "madrc-registry"
+  ],
+  "settings": [
+    "hospital",
+    "community"
+  ],
+  "target_population": "Hospitalized patients with Alzheimer disease in the Massachusetts Alzheimer's Disease Research Center patient registry.",
+  "developed_by": "fong-2009",
+  "definition": {
+    "approach": [
+      "combination"
+    ],
+    "description": "Delirium during hospitalization identified by a previously validated medical record review method. Cognitive deterioration is the rate of change in the Information-Memory-Concentration (IMC) subtest of the Blessed Dementia Rating Scale before and after hospitalization, estimated with linear mixed (Fong 2009) or random-effects (Gross 2012) regression and adjusted for dementia severity, comorbidity and demographics. Fong 2009 (n=408; 72 with delirium) and Gross 2012 (n=263 hospitalized; 56% with delirium) are two analyses of this registry.",
+    "code_systems": [],
+    "code_list_url": null,
+    "lookback": "Registry follow-up 1991-2006 (Gross 2012); median 3.2 years",
+    "claim_types": [],
+    "instrument": "Chart review delirium method (Inouye 2005); Blessed IMC"
+  },
+  "validations": [],
+  "limitations": "Applies to people who already have Alzheimer disease, so it measures accelerated decline, not incident dementia. Delirium by chart review has sensitivity 0.74 and specificity 0.83 vs CAM (see delirium-ehr-inouye-2005). IMC is a brief test, and registry participants are a research-clinic population in one region. No validation of the combined construct. Residual confounding by illness severity cannot be excluded; Gross 2012 sensitivity analyses excluding rehospitalized patients and matching on baseline cognitive function and rate of decline gave essentially identical results. Full text of Fong 2009 was not accessible (abstract only).",
+  "research_opportunities": "Extend to national dementia cohorts with linked Medicare claims (for example HRS-ADAMS or NHATS) using claims or NLP delirium.",
+  "status": "extracted",
+  "extracted_by": "agent:sonnet",
+  "review": {
+    "checked_by": "agent:opus",
+    "checked_on": "2026-12-09",
+    "result": "confirmed",
+    "notes": "Fong 2009 and Gross 2012 abstracts (PMIDs 19414723, 23403619) confirm the MADRC patient registry, chart-review delirium, IMC outcome, n=408/72 and n=263/56%, 1991-2006 and median follow-up 3.2 years. Minor wording fixes (which model belongs to which paper). source_type 'registry' kept: the MADRC patient registry is a disease (AD clinic) registry."
+  },
+  "related_citations": [
+    "gross-2012"
+  ]
+}

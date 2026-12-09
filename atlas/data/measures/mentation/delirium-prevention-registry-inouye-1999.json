@@ -1,0 +1,38 @@
+{
+  "id": "delirium-prevention-registry-inouye-1999",
+  "outcome": "delirium-prevention",
+  "name": "Hospital Elder Life Program (HELP) / Yale Delirium Prevention Trial protocol adherence (intervention-level fidelity tracking)",
+  "source_type": "registry",
+  "data_sources": [],
+  "settings": [
+    "hospital"
+  ],
+  "target_population": "Hospitalized older adults enrolled in HELP (original trial: patients aged 70+ on a general medicine service).",
+  "developed_by": "inouye-1999",
+  "definition": {
+    "approach": [
+      "self_report"
+    ],
+    "description": "Program staff and volunteers record delivery of standardized protocols for six delirium risk factors (cognitive impairment, sleep deprivation, immobility, visual impairment, hearing impairment, dehydration). In the original trial an overall adherence rate was reported, together with the change in the number of targeted risk factors per patient; the exact adherence formula is in the full text (not accessed). There is no standard claims or EHR definition; programs keep their own tracking logs.",
+    "code_systems": [],
+    "code_list_url": null,
+    "lookback": "Hospital stay",
+    "claim_types": [],
+    "instrument": "HELP intervention protocols and program tracking logs"
+  },
+  "validations": [],
+  "limitations": "Adherence is recorded by the delivering program and has no independent reference standard. In the original trial (the Yale Delirium Prevention Trial, the basis of HELP) the overall rate of adherence to the intervention was 87 percent (a performance level, not a validation metric). A later systematic review (Hshieh 2018, Am J Geriatr Psychiatry, PMID 30076080) reported only that programs were 'generally successful in adhering to or appropriately adapting HELP' (13 studies), with no common definition or threshold. A US cluster trial of HELP adapted to long-term nursing home residents (Boockvar 2020) found no significant difference in delirium, so adherence to adapted protocols is hard to interpret. No claims-based or EHR-based marker of HELP receipt was found; modified and remote HELP variants add further heterogeneity. Source type 'registry' is used because the data are program-maintained intervention tracking logs (treatment/quality program records kept outside the clinical record), not EHR documentation; sites that document HELP in the EHR would fit 'ehr'.",
+  "research_opportunities": "Create a standard minimal HELP fidelity dataset (component-level dose per patient-day); link program rosters to EHR and Medicare claims to study dose-response and to enable claims-based evaluation.",
+  "status": "extracted",
+  "extracted_by": "agent:sonnet",
+  "review": {
+    "checked_by": "agent:opus",
+    "checked_on": "2026-12-09",
+    "result": "corrected",
+    "notes": "PubMed abstract (PMID 10053175) confirms 852 patients aged 70+, six risk-factor protocols and 87% overall adherence; Hshieh 2018 quote and Boockvar 2020 null result confirmed from abstracts. Approach changed from 'performance_test' (a cognitive/physical test category) to 'self_report' (program-recorded delivery); source_type 'registry' kept and justified. The 1999 paper describes the Yale trial, not yet named HELP; adherence formula not confirmed (full text not open access)."
+  },
+  "related_citations": [
+    "boockvar-2020",
+    "hshieh-2018"
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "id": "scd-survey-ferraro-2023",
+  "outcome": "subjective-cognitive-decline",
+  "name": "HRS self-rated memory change item (subjective memory decline)",
+  "source_type": "survey",
+  "data_sources": [
+    "hrs"
+  ],
+  "settings": [
+    "community"
+  ],
+  "target_population": "HRS self-respondents aged 65+ with normal cognition",
+  "developed_by": "ferraro-2023",
+  "definition": {
+    "approach": [
+      "self_report"
+    ],
+    "description": "Respondents are asked whether their memory is better now, about the same, or worse now than it was two years earlier ('would you say your memory is better now, about the same, or worse now than it was then?'); 'worse' = subjective memory decline (1), same or better = 0.",
+    "code_systems": [],
+    "code_list_url": null,
+    "lookback": null,
+    "claim_types": [],
+    "instrument": "HRS memory change item"
+  },
+  "validations": [
+    {
+      "citation": "ferraro-2023",
+      "level": "proxy",
+      "types": [
+        "predictive"
+      ],
+      "reference_standard": {
+        "type": "survey_algorithm",
+        "name": "HRS modified TICS 35-point global cognition score; 10 or below = cognitive impairment (not clinically adjudicated)"
+      },
+      "sample": {
+        "n": 9244,
+        "population": "Cognitively intact Black, White and Hispanic self-respondents aged 65+ in 2004 (proxy respondents excluded), followed to 2016",
+        "setting": "community",
+        "years": "2004-2016",
+        "us_national": true
+      },
+      "metrics": [
+        {
+          "name": "other",
+          "label": "Time ratio (Weibull accelerated failure time) for incident cognitive impairment",
+          "value": 0.96,
+          "ci": null,
+          "subgroup": "Overall (pooled model)",
+          "quote": "SMD is associated with earlier incident cognitive impairment (time ratio = 0.96, p < .05)",
+          "location": "Abstract",
+          "quote_source": "abstract",
+          "check": "confirmed"
+        },
+        {
+          "name": "other",
+          "label": "Time ratio (Weibull accelerated failure time) for incident cognitive impairment",
+          "value": 0.95,
+          "ci": null,
+          "subgroup": "White respondents",
+          "quote": "this association was evident among White respondents (time ratio = 0.95, p < .01)",
+          "location": "Abstract",
+          "quote_source": "abstract",
+          "check": "confirmed"
+        }
+      ],
+      "notes": "Time ratio below 1 means earlier onset; no confidence intervals are reported. Race-stratified time ratios (Table 3, read via page reader): White 0.95 (p<.01); Black 0.96, US-born Hispanic 1.19, foreign-born Hispanic 1.01 (none significant; not recorded as metrics). The outcome is a test-score threshold on HRS cognition, not a clinical diagnosis, so the level is proxy."
+    }
+  ],
+  "limitations": "Item wording taken from Ferraro 2023 (HRS questionnaire not checked). Prognostic value differs by race and ethnicity (not significant in Black and Hispanic respondents), which limits use as a screen. Validated only against a brief-test threshold, not clinical diagnosis. No reliability data found.",
+  "research_opportunities": "Evaluate HRS SCD against HCAP/ADAMS clinical diagnoses and Medicare-diagnosed dementia; examine measurement invariance by race, ethnicity and language.",
+  "status": "extracted",
+  "extracted_by": "agent:sonnet",
+  "review": {
+    "checked_by": "agent:opus",
+    "checked_on": "2026-12-09",
+    "result": "corrected",
+    "notes": "Confirmed both time ratios verbatim in the abstract and Table 3 values, item wording and proxy exclusion via full text (page reader). Corrected the outcome definition: a 35-point scale with impairment at 10 or below, not the 27-point Langa-Weir cutpoints. Level proxy is correct."
+  }
+}

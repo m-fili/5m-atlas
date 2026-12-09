@@ -1,0 +1,14 @@
+{
+  "id": "ehr-single-system",
+  "name": "Single health-system EHR",
+  "short_name": "Health-system EHR",
+  "source_type": "ehr",
+  "steward": "Individual health systems",
+  "population": "Patients of one health system; not nationally representative.",
+  "us_national": false,
+  "years": "Varies",
+  "linkages": [],
+  "access": "institutional",
+  "url": null,
+  "status": "draft"
+}

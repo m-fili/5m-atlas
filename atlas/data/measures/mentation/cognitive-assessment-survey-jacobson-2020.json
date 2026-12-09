@@ -1,0 +1,39 @@
+{
+  "id": "cognitive-assessment-survey-jacobson-2020",
+  "outcome": "cognitive-assessment",
+  "name": "Self-reported structured cognitive assessment during the Medicare Annual Wellness Visit",
+  "source_type": "survey",
+  "data_sources": [
+    "uas"
+  ],
+  "settings": [
+    "community"
+  ],
+  "target_population": "Medicare beneficiaries aged 65+ (fee-for-service and Medicare Advantage) in the Understanding America Study, a probability-based internet panel weighted to be nationally representative.",
+  "developed_by": "jacobson-2020",
+  "definition": {
+    "approach": [
+      "self_report"
+    ],
+    "description": "Respondents report whether they had an AWV and whether it included formal or structured cognitive testing and/or being asked about memory problems.",
+    "code_systems": [],
+    "code_list_url": null,
+    "lookback": null,
+    "claim_types": [],
+    "instrument": "Understanding America Study survey items on AWV and cognitive assessment (Jacobson 2020: UAS survey 179)"
+  },
+  "validations": [],
+  "limitations": "Self-report was not validated against chart or claims records in these papers (Jacobson 2020 compared AWV rates with FFS claims only in aggregate, about 56% vs 47%), and recall of what happened at a visit may be poor. Reported estimates (not validation metrics): Jacobson 2020 (UAS, fielded April-May 2019, analytic n=966) found that about one-half reported an AWV (47% FFS, 67% MA) and fewer than one-third reported a structured cognitive assessment (at an AWV: 23% FFS, 30% MA); Liu 2025 (UAS, fielded December 2023-February 2024, analytic n=1871) found 80.3% had ever had an AWV, and among them 31.0% reported formal cognitive testing and 35.2% were asked about memory problems at the most recent AWV. The UAS is weighted to be nationally representative but Jacobson notes very few non-White and low-education respondents in their sample.",
+  "research_opportunities": "Link survey self-report with claims and EHR documentation to quantify agreement; add AWV cognitive items to national surveys.",
+  "status": "extracted",
+  "extracted_by": "agent:sonnet",
+  "review": {
+    "checked_by": "agent:opus",
+    "checked_on": "2026-12-09",
+    "result": "corrected",
+    "notes": "Checked Jacobson 2020 and Liu 2025 full texts (PMC). Replaced the placeholder data source with the Understanding America Study (USC), added survey dates and sample sizes for both papers, and corrected the representativeness statement. No validations."
+  },
+  "related_citations": [
+    "liu-2025"
+  ]
+}

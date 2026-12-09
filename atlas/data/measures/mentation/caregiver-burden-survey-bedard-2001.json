@@ -1,0 +1,34 @@
+{
+  "id": "caregiver-burden-survey-bedard-2001",
+  "outcome": "caregiver-burden",
+  "name": "Zarit Burden Interview short forms (ZBI-12 and ZBI-4 screening version)",
+  "source_type": "survey",
+  "data_sources": [],
+  "settings": [
+    "community"
+  ],
+  "target_population": "Family caregivers of persons with dementia or other chronic conditions (short forms were developed in a Canadian sample).",
+  "developed_by": "bedard-2001",
+  "definition": {
+    "approach": [
+      "instrument_score"
+    ],
+    "description": "A 12-item short form and a 4-item screening version derived from the 22-item Zarit Burden Interview, each scored as a sum of 0-4 item ratings. The 4-item version is intended to flag caregivers who need fuller assessment.",
+    "code_systems": [],
+    "code_list_url": null,
+    "lookback": null,
+    "claim_types": [],
+    "instrument": "ZBI-12; ZBI-4 (screening)"
+  },
+  "validations": [],
+  "limitations": "No US-specific validation of the ZBI-12 or ZBI-4 was found. The development study (Bedard 2001) is Canadian and the best-known short-form validation (Higginson 2010) is from the UK, so both were excluded under the US-only scope. Other validations identified were Taiwanese, Singaporean, Portuguese, Japanese and similar and were not recorded.",
+  "research_opportunities": "A US validation of the ZBI-12 and ZBI-4 (for example in REACH II, NHATS-linked or health-system samples), including cut-off performance against the full ZBI and measurement invariance across racial and ethnic groups.",
+  "status": "extracted",
+  "extracted_by": "agent:sonnet",
+  "review": {
+    "checked_by": "agent:opus",
+    "checked_on": "2026-12-09",
+    "result": "confirmed",
+    "notes": "PubMed abstract confirms the Canadian development sample (413 caregivers referred to a memory clinic, Thunder Bay, Ontario) and the 12-item and 4-item versions. No validations recorded; the claim that no US validation exists was not independently re-searched."
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "id": "caregiver-burden-survey-freedman-2025",
+  "outcome": "caregiver-burden",
+  "name": "NSOC Caregiver Strain Scale (NSOC-CSS)",
+  "source_type": "survey",
+  "data_sources": [
+    "nsoc",
+    "nhats"
+  ],
+  "settings": [
+    "community"
+  ],
+  "target_population": "Family caregivers to living NHATS older adults who helped in the last month (NSOC IV Round 13, 2023).",
+  "developed_by": "freedman-2025",
+  "definition": {
+    "approach": [
+      "instrument_score"
+    ],
+    "description": "An 11-item index built from existing NSOC items (emotional, physical, and financial difficulty; feeling upset; feeling calm, reverse coded; restricted social participation; no time for self; care more than caregiver can handle; interrupted sleep; exhausted at night; changing routine). Each item is normalized by its number of response categories and summed (range 0-11). Categories are none (0), very low (1), low (2-3), moderate (4-5), high (6-11). Items were aligned with the Zarit Burden Interview (22 items) and Robinson's Caregiver Strain Index.",
+    "code_systems": [],
+    "code_list_url": "https://nhats.org/sites/default/files/public-documentation/NHATSTechnicalPaper54_05212025.pdf",
+    "lookback": "Last month",
+    "claim_types": [],
+    "instrument": "NSOC Caregiver Strain Scale (NHATS Technical Paper #54; code in its appendix)"
+  },
+  "validations": [
+    {
+      "citation": "freedman-2025",
+      "level": "proxy",
+      "types": [
+        "construct",
+        "reliability"
+      ],
+      "reference_standard": {
+        "type": "survey_algorithm",
+        "name": "Wolff et al. (2016) low/moderate/high strain classification from NSOC physical, emotional, financial difficulty items (the Zarit Burden Interview itself was not administered)"
+      },
+      "sample": {
+        "n": 2871,
+        "population": "Family caregivers to living NHATS sample persons who helped in the last month",
+        "setting": "community",
+        "years": "2023 (NSOC IV Round 13)",
+        "us_national": true
+      },
+      "metrics": [
+        {
+          "name": "other",
+          "value": 0.69,
+          "ci": null,
+          "subgroup": null,
+          "quote": "The two measures are correlated at .69.",
+          "location": "Findings, Validity paragraph (p. 6)",
+          "label": "Correlation between NSOC-CSS and the Wolff et al. (2016) strain measure (construct validity; correlation type not stated)",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "other",
+          "value": 0.85,
+          "ci": null,
+          "subgroup": null,
+          "quote": "Cronbach's alpha for the test scale (the average interitem correlation) was 0.85",
+          "location": "Findings, Factor analysis and alpha paragraph; Table 3",
+          "label": "Cronbach's alpha, 11 normalized items",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        }
+      ],
+      "notes": "One-factor solution (first eigenvalue 3.75 in text, 3.74 in Table 3; loadings 0.46-0.71). Weighted mean 2.33; 8.5% high strain (Table 2). The comparison measure (Wolff 2016) is built from the emotional, physical and financial difficulty items, which are 3 of the 11 NSOC-CSS items, so the .69 correlation partly reflects shared items. Concurrent validity (Table 5): high strain 4.5%, 10.8% and 24.6% for <=10, 11-39 and 40+ monthly care hours. Not validated in dementia caregivers specifically; technical paper by the NHATS team, not peer reviewed."
+    }
+  ],
+  "limitations": "Technical report rather than a peer-reviewed paper. Validated against another NSOC-derived measure and expected correlates, with no administered Zarit Burden Interview or Caregiver Strain Index for comparison. Six Zarit items and two Caregiver Strain Index items have no NSOC counterpart. Work productivity loss did not scale with the other items. High-strain cutoff (6/11) was chosen by analogy to the CSI cutoff (7/12), not empirically derived.",
+  "research_opportunities": "Dementia-specific validation and predictive validity (institutionalization, caregiver health); validation against an administered ZBI in a US cohort; applying the scale in NSOC rounds before 2023 where items were asked.",
+  "status": "extracted",
+  "extracted_by": "agent:sonnet",
+  "review": {
+    "checked_by": "agent:opus",
+    "checked_on": "2026-12-09",
+    "result": "confirmed",
+    "notes": "Read NHATS Technical Paper #54 (PDF, April 2025). Confirmed n=2871, correlation .69 with the Wolff 2016 measure, alpha 0.85, loadings, cut-points and difficulty items scored 0-5. Added a note that the comparison measure shares 3 items with the scale."
+  }
+}

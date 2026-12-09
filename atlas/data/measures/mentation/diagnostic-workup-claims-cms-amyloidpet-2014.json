@@ -1,0 +1,48 @@
+{
+  "id": "diagnostic-workup-claims-cms-amyloidpet-2014",
+  "outcome": "diagnostic-workup",
+  "name": "Amyloid PET receipt identified by beta-amyloid radiopharmaceutical HCPCS codes (A9586, A9599; later Q9982, Q9983) with PET CPT 78811/78814 in Medicare claims",
+  "source_type": "claims",
+  "data_sources": [
+    "medicare-ffs"
+  ],
+  "settings": [
+    "community"
+  ],
+  "target_population": "Medicare fee-for-service beneficiaries with cognitive impairment who received beta amyloid PET. From September 27, 2013 to October 12, 2023 Medicare covered one scan per lifetime and only through coverage with evidence development (CED) in an approved study (e.g., IDEAS, New IDEAS); from October 13, 2023 coverage is decided by Medicare Administrative Contractors (MACs).",
+  "developed_by": "cms-pet-ab-2014",
+  "definition": {
+    "approach": [
+      "procedure_codes"
+    ],
+    "description": "Per CMS Transmittal 2915 (Change Request 8526, March 27, 2014), beta amyloid PET claims carry radiopharmaceutical HCPCS A9586 (florbetapir) or A9599 (interim code for each new beta amyloid radiopharmaceutical, effective January 1, 2014) together with a PET code (78811 or 78814). Under the 2013 NCD 220.6.20, claims also had to carry the CED clinical-trial elements (ICD-10 Z00.6 / ICD-9 V70.7 in the primary or secondary position, modifier Q0 and/or Q1, condition code 30 on institutional claims) and a qualifying dementia/neurodegenerative diagnosis code, and CWF denied more than one A9586/A9599 scan per lifetime. Separate codes Q9982 (flutemetamol F18) and Q9983 (florbetaben F18) were established July 1, 2016 (CMS Transmittal 3518). CMS Transmittal 12364 (Change Request 13429, November 16, 2023) states that effective October 13, 2023 NCD 220.6.20 was removed, ending CED and the once-in-a-lifetime requirement, with coverage determined by MACs; the CED-specific claim elements therefore apply only to dates of service before that date. Code lists: R2915CP (2014) and R12364NCD (https://www.cms.gov/files/document/r12364ncd.pdf).",
+    "code_systems": [
+      "HCPCS",
+      "CPT",
+      "ICD-9-CM",
+      "ICD-10-CM"
+    ],
+    "code_list_url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Transmittals/Downloads/R2915CP.pdf",
+    "lookback": null,
+    "claim_types": [
+      "outpatient",
+      "carrier"
+    ],
+    "instrument": null
+  },
+  "validations": [],
+  "limitations": "No published validation of radiopharmaceutical-code-based identification of amyloid PET against imaging records was found; the CMS transmittals are billing instructions, not validation studies. Coverage changed over time: before October 13, 2023 scans were covered only through CED with a one-scan lifetime limit, so claims captured only study-enrolled use (and scans paid outside Medicare were not captured); since then coverage is set by MACs, so claims-based rates are not comparable across the policy change. Tracer codes changed (A9599 interim code; Q9982/Q9983 from July 2016), so code lists must be period-specific. Medicare Advantage encounters were not addressed. No dedicated claims codes for CSF or plasma amyloid biomarkers were examined here.",
+  "research_opportunities": "Compare claims-identified amyloid PET (A9586/Q9982/Q9983 with 78811/78814) with IDEAS/New IDEAS or ALZ-NET imaging records, describe use before and after the October 2023 NCD removal, and develop and validate claims indicators for CSF and blood biomarkers.",
+  "status": "extracted",
+  "extracted_by": "agent:sonnet",
+  "review": {
+    "checked_by": "agent:opus",
+    "checked_on": "2026-12-09",
+    "result": "corrected",
+    "notes": "Checked against CMS Transmittal 2915 (R2915CP) and Transmittal 12364 (R12364NCD, Nov 16, 2023): codes, CED claim elements (Z00.6, Q0/Q1, condition code 30) and the lifetime limit confirmed for 2013-2023. Updated definition, population and limitations for the October 13, 2023 removal of NCD 220.6.20 (CED and once-per-lifetime limit ended; MAC discretion) and the July 2016 Q9982/Q9983 codes (Transmittal 3518); removed cms-ced-registry from data_sources (that registry is for anti-amyloid antibodies, not PET). A citation for Transmittal 12364 should be added (see report)."
+  },
+  "related_citations": [
+    "cms-2023-transmittal-12364",
+    "rabinovici-2023"
+  ]
+}

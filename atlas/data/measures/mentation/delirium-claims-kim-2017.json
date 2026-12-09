@@ -1,0 +1,241 @@
+{
+  "id": "delirium-claims-kim-2017",
+  "outcome": "delirium",
+  "name": "Claims algorithm: ICD delirium diagnosis codes and/or antipsychotic use",
+  "source_type": "claims",
+  "data_sources": [
+    "ehr-single-system"
+  ],
+  "settings": [
+    "hospital"
+  ],
+  "target_population": "Older adults hospitalized for transcatheter or surgical aortic valve replacement (MMSE >= 15) at one academic medical center; intended for inpatient administrative claims and drug utilization databases.",
+  "developed_by": "kim-2017",
+  "definition": {
+    "approach": [
+      "diagnosis_codes",
+      "prescriptions",
+      "combination"
+    ],
+    "description": "Delirium flagged from hospital discharge data by (1) any of 32 explicit or implicit ICD-9 delirium codes (e.g., encephalopathy; 52 corresponding ICD-10 codes from October 1, 2015; Supplementary Table S1) among in-hospital discharge codes, (2) any in-hospital antipsychotic use (haloperidol, olanzapine, quetiapine observed), (3) either (OR), or (4) both (AND). The OR variant had the best balance (largest Youden index). Antipsychotic use refers to in-hospital administration, so it is captured in inpatient drug utilization databases (e.g., Premier, Vizient), not Medicare Part D.",
+    "code_systems": [
+      "ICD-9-CM",
+      "ICD-10-CM"
+    ],
+    "code_list_url": null,
+    "lookback": null,
+    "claim_types": [
+      "inpatient"
+    ],
+    "instrument": null
+  },
+  "validations": [
+    {
+      "citation": "kim-2017",
+      "level": "reference",
+      "types": [
+        "criterion"
+      ],
+      "reference_standard": {
+        "type": "structured_instrument",
+        "name": "Daily research CAM (CAM-ICU if ventilated) administered by geriatricians or trained research assistants; CAM-S for severity"
+      },
+      "sample": {
+        "n": 184,
+        "population": "Older adults undergoing aortic valve replacement at Beth Israel Deaconess Medical Center, Boston; delirium by daily research CAM/CAM-ICU in 66 (36%)",
+        "setting": "hospital",
+        "years": "2014-2016",
+        "us_national": false
+      },
+      "metrics": [
+        {
+          "name": "sensitivity",
+          "label": null,
+          "value": 0.18,
+          "ci": [
+            0.1,
+            0.3
+          ],
+          "subgroup": "ICD diagnosis codes alone",
+          "quote": "1. ICD diagnosis codes\t12 / 66\t3 / 118\t0.18 (0.10, 0.30)\t0.98 (0.93, 1.00)\t0.80 (0.52, 0.96)\t0.68 (0.60, 0.75)",
+          "location": "Table 2",
+          "quote_source": "full_text",
+          "check": "corrected"
+        },
+        {
+          "name": "specificity",
+          "label": null,
+          "value": 0.98,
+          "ci": [
+            0.93,
+            1.0
+          ],
+          "subgroup": "ICD diagnosis codes alone",
+          "quote": "1. ICD diagnosis codes\t12 / 66\t3 / 118\t0.18 (0.10, 0.30)\t0.98 (0.93, 1.00)\t0.80 (0.52, 0.96)\t0.68 (0.60, 0.75)",
+          "location": "Table 2",
+          "quote_source": "full_text",
+          "check": "corrected"
+        },
+        {
+          "name": "ppv",
+          "label": null,
+          "value": 0.8,
+          "ci": [
+            0.52,
+            0.96
+          ],
+          "subgroup": "ICD diagnosis codes alone",
+          "quote": "1. ICD diagnosis codes\t12 / 66\t3 / 118\t0.18 (0.10, 0.30)\t0.98 (0.93, 1.00)\t0.80 (0.52, 0.96)\t0.68 (0.60, 0.75)",
+          "location": "Table 2",
+          "quote_source": "full_text",
+          "check": "corrected"
+        },
+        {
+          "name": "sensitivity",
+          "label": null,
+          "value": 0.18,
+          "ci": [
+            0.1,
+            0.3
+          ],
+          "subgroup": "antipsychotic use alone",
+          "quote": "2. APM use\t12 / 66\t1 / 118\t0.18 (0.10, 0.30)\t0.99 (0.95, 1.00)\t0.92 (0.64, 1.00)\t0.68 (0.61, 0.75)",
+          "location": "Table 2",
+          "quote_source": "full_text",
+          "check": "corrected"
+        },
+        {
+          "name": "specificity",
+          "label": null,
+          "value": 0.99,
+          "ci": [
+            0.95,
+            1.0
+          ],
+          "subgroup": "antipsychotic use alone",
+          "quote": "2. APM use\t12 / 66\t1 / 118\t0.18 (0.10, 0.30)\t0.99 (0.95, 1.00)\t0.92 (0.64, 1.00)\t0.68 (0.61, 0.75)",
+          "location": "Table 2",
+          "quote_source": "full_text",
+          "check": "corrected"
+        },
+        {
+          "name": "sensitivity",
+          "label": null,
+          "value": 0.3,
+          "ci": [
+            0.2,
+            0.43
+          ],
+          "subgroup": "ICD codes OR antipsychotics (recommended variant)",
+          "quote": "3. ICD diagnosis codes OR APM use\t20 / 66\t4 / 118\t0.30 (0.20, 0.43)\t0.97 (0.92, 0.99)\t0.83 (0.63, 0.95)\t0.71 (0.64, 0.78)",
+          "location": "Table 2",
+          "quote_source": "full_text",
+          "check": "corrected"
+        },
+        {
+          "name": "specificity",
+          "label": null,
+          "value": 0.97,
+          "ci": [
+            0.92,
+            0.99
+          ],
+          "subgroup": "ICD codes OR antipsychotics (recommended variant)",
+          "quote": "3. ICD diagnosis codes OR APM use\t20 / 66\t4 / 118\t0.30 (0.20, 0.43)\t0.97 (0.92, 0.99)\t0.83 (0.63, 0.95)\t0.71 (0.64, 0.78)",
+          "location": "Table 2",
+          "quote_source": "full_text",
+          "check": "corrected"
+        },
+        {
+          "name": "ppv",
+          "label": null,
+          "value": 0.83,
+          "ci": [
+            0.63,
+            0.95
+          ],
+          "subgroup": "ICD codes OR antipsychotics (recommended variant)",
+          "quote": "3. ICD diagnosis codes OR APM use\t20 / 66\t4 / 118\t0.30 (0.20, 0.43)\t0.97 (0.92, 0.99)\t0.83 (0.63, 0.95)\t0.71 (0.64, 0.78)",
+          "location": "Table 2",
+          "quote_source": "full_text",
+          "check": "corrected"
+        },
+        {
+          "name": "npv",
+          "label": null,
+          "value": 0.71,
+          "ci": [
+            0.64,
+            0.78
+          ],
+          "subgroup": "ICD codes OR antipsychotics (recommended variant)",
+          "quote": "3. ICD diagnosis codes OR APM use\t20 / 66\t4 / 118\t0.30 (0.20, 0.43)\t0.97 (0.92, 0.99)\t0.83 (0.63, 0.95)\t0.71 (0.64, 0.78)",
+          "location": "Table 2",
+          "quote_source": "full_text",
+          "check": "corrected"
+        },
+        {
+          "name": "sensitivity",
+          "label": null,
+          "value": 0.64,
+          "ci": null,
+          "subgroup": "ICD OR antipsychotics, hyperactive or mixed delirium (n=14)",
+          "quote": "This algorithm showed higher sensitivity for hyperactive or mixed delirium (64%) and severe delirium (73%).",
+          "location": "Abstract",
+          "quote_source": "abstract",
+          "check": "confirmed"
+        },
+        {
+          "name": "sensitivity",
+          "label": null,
+          "value": 0.73,
+          "ci": null,
+          "subgroup": "ICD OR antipsychotics, severe delirium (CAM-S 11-19, n=15)",
+          "quote": "This algorithm showed higher sensitivity for hyperactive or mixed delirium (64%) and severe delirium (73%).",
+          "location": "Abstract",
+          "quote_source": "abstract",
+          "check": "confirmed"
+        },
+        {
+          "name": "sensitivity",
+          "label": null,
+          "value": 0.06,
+          "ci": [
+            0.02,
+            0.15
+          ],
+          "subgroup": "ICD codes AND antipsychotics",
+          "quote": "4. ICD diagnosis codes AND APM use\t4 / 66\t0 / 118\t0.06 (0.02, 0.15)\t1.00 (0.97, 1.00)b",
+          "location": "Table 2",
+          "quote_source": "full_text",
+          "check": "corrected"
+        },
+        {
+          "name": "specificity",
+          "label": null,
+          "value": 1.0,
+          "ci": [
+            0.97,
+            1.0
+          ],
+          "subgroup": "ICD codes AND antipsychotics",
+          "quote": "4. ICD diagnosis codes AND APM use\t4 / 66\t0 / 118\t0.06 (0.02, 0.15)\t1.00 (0.97, 1.00)b",
+          "location": "Table 2",
+          "quote_source": "full_text",
+          "check": "corrected"
+        }
+      ],
+      "notes": "Full text read (PMC5583076). Metrics and exact binomial 95% CIs from Table 2 (quotes are Table 2 rows; columns: delirium positives, non-delirium positives, sensitivity, specificity, PPV, NPV). ICD codes present in 15 patients (8%) and antipsychotics in 13 (7%). ICD-10-only subsample was small (56 patients, 16 with delirium; ICD-10 codes alone sensitivity 0.13, specificity 0.95). Validation was in a single hospital's discharge data, not in Medicare claims."
+    }
+  ],
+  "limitations": "Very low sensitivity (6-30%), so most delirium is missed, particularly hypoactive/normoactive and mild delirium. Validated in one academic center among 184 elective aortic valve replacement patients with MMSE >= 15, not in Medicare claims; ICD-10 performance could not be assessed reliably. Antipsychotic use refers to in-hospital administration, which Medicare Part D does not capture.",
+  "research_opportunities": "Validate claims algorithms against chart- or CAM-based delirium in larger, multi-site and medical (non-surgical) populations; test combinations with other claims markers (for example delirium-related codes plus sedative or restraint use).",
+  "status": "extracted",
+  "extracted_by": "agent:sonnet",
+  "review": {
+    "checked_by": "agent:opus",
+    "checked_on": "2026-12-09",
+    "result": "corrected",
+    "notes": "Full text read. Added Table 2 exact 95% CIs and PPV/NPV, specificity for single-component algorithms; quotes replaced with Table 2 rows. Corrected data sources (single-hospital discharge/medication data, not Medicare FFS/Part D; in-hospital antipsychotics are not in Part D), claim type, years (2014-2016) and code counts (32 ICD-9/52 ICD-10)."
+  }
+}

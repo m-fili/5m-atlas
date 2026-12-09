@@ -1,0 +1,14 @@
+{
+  "status": "draft",
+  "id": "sages",
+  "name": "Successful Aging after Elective Surgery study",
+  "short_name": "SAGES",
+  "source_type": "survey",
+  "steward": "Beth Israel Deaconess Medical Center and Hebrew SeniorLife (Aging Brain Center); funded by NIA (program project P01AG031720)",
+  "population": "560 community-dwelling adults aged 70+ without dementia scheduled for major elective surgery at two Boston academic medical centers, with daily in-hospital delirium assessment and serial neuropsychological testing out to 72 months (plus a nonsurgical comparison group of 119 used for retest correction).",
+  "us_national": false,
+  "years": "Enrolled 2010-2013; follow-up to 72 months",
+  "linkages": [],
+  "access": "institutional",
+  "url": null
+}

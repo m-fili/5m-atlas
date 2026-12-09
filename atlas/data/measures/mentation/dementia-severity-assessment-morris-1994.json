@@ -1,0 +1,174 @@
+{
+  "id": "dementia-severity-assessment-morris-1994",
+  "outcome": "dementia-severity",
+  "name": "MDS Cognitive Performance Scale (CPS)",
+  "source_type": "assessment",
+  "data_sources": [
+    "mds-3"
+  ],
+  "settings": [
+    "nursing_home"
+  ],
+  "target_population": "Nursing home residents with MDS assessments (developed on MDS 2.0; still derivable in MDS 3.0 for residents who do not complete the BIMS)",
+  "developed_by": "morris-1994",
+  "definition": {
+    "approach": [
+      "instrument_score"
+    ],
+    "description": "Seven-category hierarchical scale (0 intact to 6 very severe) derived from five MDS items: comatose status, daily decision making, short-term memory, making self understood, and eating self-performance.",
+    "code_systems": [],
+    "code_list_url": null,
+    "lookback": "Current MDS assessment",
+    "claim_types": [],
+    "instrument": "CPS algorithm on MDS items"
+  },
+  "validations": [
+    {
+      "citation": "morris-1994",
+      "level": "proxy",
+      "types": [
+        "construct"
+      ],
+      "reference_standard": {
+        "type": "other",
+        "name": "MMSE, Test for Severe Impairment, nursing judgments of disorientation, neurological diagnoses of AD and other dementias"
+      },
+      "sample": {
+        "n": null,
+        "population": "Residents from three data sets, including two multistate data sets built for the Health Care Financing Administration",
+        "setting": "nursing_home",
+        "years": null,
+        "us_national": false
+      },
+      "metrics": [],
+      "notes": "Abstract states the CPS 'corresponded closely' with MMSE and TSI scores, nursing disorientation ratings and dementia diagnoses but gives no numeric values; none extracted (full text not read)."
+    },
+    {
+      "citation": "hartmaier-1995",
+      "level": "reference",
+      "types": [
+        "criterion"
+      ],
+      "reference_standard": {
+        "type": "structured_instrument",
+        "name": "Mini-Mental State Examination with education-adjusted cutoffs for cognitive impairment"
+      },
+      "sample": {
+        "n": 200,
+        "population": "200 residents randomly recruited from 8 nursing homes in North Carolina (MMSE by two medical students; MDS items by a geriatric research nurse)",
+        "setting": "nursing_home",
+        "years": null,
+        "us_national": false
+      },
+      "metrics": [
+        {
+          "name": "sensitivity",
+          "label": null,
+          "value": 0.94,
+          "ci": [
+            0.9,
+            0.98
+          ],
+          "subgroup": null,
+          "quote": "the sensitivity was .94 (95% confidence interval [CI]: .90, .98)",
+          "location": "Abstract",
+          "quote_source": "abstract",
+          "check": "confirmed"
+        },
+        {
+          "name": "specificity",
+          "label": null,
+          "value": 0.94,
+          "ci": [
+            0.87,
+            0.96
+          ],
+          "subgroup": null,
+          "quote": "the specificity was .94 (95% CI: .87, .96)",
+          "location": "Abstract",
+          "quote_source": "abstract",
+          "check": "confirmed"
+        },
+        {
+          "name": "c_statistic",
+          "label": null,
+          "value": 0.96,
+          "ci": [
+            0.88,
+            1
+          ],
+          "subgroup": null,
+          "quote": "the diagnostic accuracy as measured by the area under the receiver operating characteristics (ROC) curve was .96 (95% CI: .88, 1.0)",
+          "location": "Abstract",
+          "quote_source": "abstract",
+          "check": "confirmed"
+        }
+      ],
+      "notes": "Binary cognitive impairment vs MMSE; MDS items collected by a trained research nurse, so routine-practice accuracy may be lower. Full text not read; specificity CI reproduced as printed (asymmetric)."
+    },
+    {
+      "citation": "saliba-2012",
+      "level": "reference",
+      "types": [
+        "criterion"
+      ],
+      "reference_standard": {
+        "type": "structured_instrument",
+        "name": "Modified Mini-Mental State Examination (3MS); <78 any impairment, <48 severe"
+      },
+      "sample": {
+        "n": 418,
+        "population": "Validation sample (n=418) of the national MDS 3.0 evaluation study (71 community nursing homes, 8 states); CPS from MDS 2.0 completed by specially trained facility staff",
+        "setting": "nursing_home",
+        "years": null,
+        "us_national": false
+      },
+      "metrics": [
+        {
+          "name": "other",
+          "label": "Correlation of CPS with 3MS (negative because higher CPS = worse)",
+          "value": -0.739,
+          "ci": null,
+          "subgroup": null,
+          "quote": "correlation with the criterion measure (3MS) was higher for BIMS (0.906, P < .0001) than for CPS (-0.739, P < .0001)",
+          "location": "Abstract",
+          "quote_source": "abstract",
+          "check": "confirmed"
+        },
+        {
+          "name": "c_statistic",
+          "label": null,
+          "value": 0.824,
+          "ci": null,
+          "subgroup": "any impairment (CPS)",
+          "quote": "for identifying any impairment (AUC = 0.930 and 0.824, respectively)",
+          "location": "Abstract",
+          "quote_source": "abstract",
+          "check": "confirmed"
+        },
+        {
+          "name": "c_statistic",
+          "label": null,
+          "value": 0.857,
+          "ci": null,
+          "subgroup": "severe impairment (CPS)",
+          "quote": "for identifying severe impairment (AUC = 0.960 and 0.857, respectively)",
+          "location": "Abstract",
+          "quote_source": "abstract",
+          "check": "confirmed"
+        }
+      ],
+      "notes": "Secondary comparison inside the BIMS validation study; CPS derived from MDS 2.0 completed by trained staff."
+    }
+  ],
+  "limitations": "Staff-observed rather than performance-based; MDS 3.0 replaced MDS 2.0 in 2010, so CPS in current data exists only for residents who did not complete the BIMS. Validation is against cognitive screening tests in small samples, not clinical dementia staging.",
+  "research_opportunities": "Re-validate CPS-derived categories in the MDS 3.0 era against FAST/CDR and administrative dementia diagnoses.",
+  "status": "extracted",
+  "extracted_by": "agent:sonnet",
+  "review": {
+    "checked_by": "agent:opus",
+    "checked_on": "2026-12-09",
+    "result": "confirmed",
+    "notes": "Checked Morris 1994, Hartmaier 1995 and Saliba 2012 abstracts (PubMed): all US studies; Hartmaier sens .94 (.90-.98), spec .94 (.87-.96, CI asymmetric as printed), AUC .96 (.88-1.0) and Saliba CPS r=-0.739, AUC 0.824/0.857 match verbatim. Morris 1994 gives no numeric metrics in the abstract; full texts not read. Population descriptions clarified only."
+  }
+}

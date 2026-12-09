@@ -1,0 +1,82 @@
+{
+  "id": "mci-survey-manly-2022",
+  "outcome": "mci",
+  "name": "HRS-HCAP algorithmic MCI classification (2016)",
+  "source_type": "survey",
+  "data_sources": [
+    "hrs",
+    "hrs-hcap"
+  ],
+  "settings": [
+    "community"
+  ],
+  "target_population": "HRS respondents aged 65+ in 2016 who completed HCAP (n=3,496)",
+  "developed_by": "manly-2022",
+  "definition": {
+    "approach": [
+      "performance_test",
+      "proxy_report"
+    ],
+    "description": "About 1-hour in-home neuropsychological battery plus a 20-minute informant interview. Algorithm based on NIA-AA criteria with impairment thresholds from a robust normative sample: dementia = at least 2 impaired cognitive domains plus informant-reported functional impairment; MCI = all other participants with at least 1 impaired domain, except those with one impaired domain and no informant functional concern and no self-reported cognitive concern (classified normal).",
+    "code_systems": [],
+    "code_list_url": null,
+    "lookback": null,
+    "claim_types": [],
+    "instrument": "HRS Harmonized Cognitive Assessment Protocol (HCAP)"
+  },
+  "validations": [
+    {
+      "citation": "jones-2024",
+      "level": "none",
+      "types": [
+        "construct"
+      ],
+      "reference_standard": {
+        "type": "other",
+        "name": "Confirmatory factor analysis of the HCAP battery (internal structure; no external clinical reference)"
+      },
+      "sample": {
+        "n": 3347,
+        "population": "HRS-HCAP 2016 participants with evaluable performance data",
+        "setting": "community",
+        "years": "2016",
+        "us_national": true
+      },
+      "metrics": [
+        {
+          "name": "other",
+          "label": "Confirmatory fit index (five-domain model)",
+          "value": 0.94,
+          "ci": null,
+          "subgroup": null,
+          "quote": "standardized root mean square residual = 0.05, root mean square error of approximation = 0.05, confirmatory fit index = 0.94",
+          "location": "Abstract",
+          "quote_source": "abstract",
+          "check": "confirmed"
+        },
+        {
+          "name": "other",
+          "label": "RMSEA (five-domain model)",
+          "value": 0.05,
+          "ci": null,
+          "subgroup": null,
+          "quote": "root mean square error of approximation = 0.05",
+          "location": "Abstract",
+          "quote_source": "abstract",
+          "check": "confirmed"
+        }
+      ],
+      "notes": "Structural (factor-analytic) evidence for the battery on which the MCI classification rests, not validation of the MCI classification. The CFI of 0.94 is just below the authors' own 0.95 threshold. Manly 2022 reports prevalence (MCI 22%, dementia 10%) and no agreement with clinician adjudication, ADAMS or any other reference (full text checked)."
+    }
+  ],
+  "limitations": "One cross-sectional sample (June 2016-October 2017); classification is algorithmic and was not validated against a clinician-adjudicated MCI diagnosis in Manly 2022. Subgroup precision is limited (small numbers for some race groups).",
+  "research_opportunities": "Validate HCAP MCI against clinician adjudication in a subsample; link HCAP classification to Medicare claims to calibrate claims-based MCI.",
+  "status": "extracted",
+  "extracted_by": "agent:sonnet",
+  "review": {
+    "checked_by": "agent:opus",
+    "checked_on": "2026-12-09",
+    "result": "corrected",
+    "notes": "Checked Manly 2022 abstract and full text (via page reader) and Jones 2024 full text (PMC10787803). Metrics confirmed verbatim; added the MCI algorithm rules and fielding dates, and stated that Manly 2022 reports no criterion validation. Jones 2024 DOI was missing in citations."
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "id": "att-eligibility-ehr-jones-2025",
+  "outcome": "att-eligibility",
+  "name": "Donanemab phase 3 (TRAILBLAZER-ALZ 2) trial criteria applied to Mayo Clinic Study of Aging participants",
+  "source_type": "ehr",
+  "data_sources": [
+    "mcsa",
+    "rochester-epidemiology-project"
+  ],
+  "settings": [
+    "community"
+  ],
+  "target_population": "Mayo Clinic Study of Aging participants aged 60-85 with MCI or dementia consistent with AD clinical syndrome (n = 817); 130 had amyloid and tau PET at the same visit, of whom 56 were amyloid-positive (>= 37 centiloids).",
+  "developed_by": "jones-2025",
+  "definition": {
+    "approach": [
+      "combination"
+    ],
+    "description": "TRAILBLAZER-ALZ 2 (donanemab phase 3) criteria were applied sequentially: MMSE 20-28 (782 of 817 remained), MRI/PET contraindications (13 excluded, 769 remained), amyloid PET available (275) and amyloid-positive (>= 37 centiloids) with same-visit flortaucipir tau PET (56), tau PET positivity by visual read for a typical AD pattern (27), then remaining exclusions (mainly neuroimaging findings, CNS conditions and malignancy history). Comorbidities were ascertained from nurse abstraction of medical records and ICD codes in the Rochester Epidemiology Project EHR.",
+    "code_systems": [
+      "ICD-9-CM",
+      "ICD-10-CM"
+    ],
+    "code_list_url": null,
+    "lookback": null,
+    "claim_types": [],
+    "instrument": "Donanemab TRAILBLAZER-ALZ 2 eligibility criteria"
+  },
+  "validations": [],
+  "limitations": "Same single-county, predominantly White population-based cohort as Pittock 2023; only 56 participants had both amyloid and same-visit tau PET, so the final percentage rests on a small denominator. Trial criteria rather than approved-label or AUR criteria. The authors note possible comorbidity misclassification from ICD codes. Not validated. Result for context (not a validation metric): 13 of 56 (23%) eligible after additional criteria.",
+  "research_opportunities": "Repeat in health-system populations where tau PET is not routinely available, using AUR criteria that do not require tau PET.",
+  "status": "extracted",
+  "extracted_by": "agent:sonnet",
+  "review": {
+    "checked_by": "agent:opus",
+    "checked_on": "2026-12-09",
+    "result": "corrected",
+    "notes": "Full text accessed via PMC (PMC11970969): 817, 56 and 13/56 (23%) confirmed; added step counts, the 37-centiloid amyloid threshold, visual tau read and comorbidity ascertainment (REP). Citation is missing co-author Schwarz CG and the issue number (12(4)); it is a full research article, not a short communication."
+  }
+}

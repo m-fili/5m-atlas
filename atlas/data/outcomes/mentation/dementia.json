@@ -1,0 +1,20 @@
+{
+  "id": "dementia",
+  "domain": "mentation",
+  "category": "identification",
+  "name": "Dementia (any)",
+  "definition": "Any dementia or Alzheimer's disease and related dementias (ADRD), identified from claims or EHR diagnosis codes and algorithms, CMS assessment items (MDS), or survey cognitive batteries and proxy reports. Tools that predict undetected dementia (e.g., eRADAR) belong under undiagnosed dementia.",
+  "why_it_matters": "Dementia drives large costs, care needs and mortality in older adults, and most research relies on claims or survey classification because clinical diagnosis is rarely available at scale.",
+  "settings": [
+    "community",
+    "hospital",
+    "post_acute",
+    "nursing_home"
+  ],
+  "m_tags": [
+    "mentation"
+  ],
+  "related_outcomes": [],
+  "research_gaps": "Claims sensitivity is low (about 31-57%) and little is validated for ICD-10, Medicare Advantage or against clinical reference standards in recent years. MDS diagnosis items have been compared only with the MDS Cognitive Function Scale, not with clinical diagnosis. Survey classifications have limited validation: NHATS was checked against a single small ADAMS wave (n = 121), HRS Langa-Weir sensitivity is modest for incident dementia and lower in Black and Hispanic respondents, and HRS-HCAP has no published criterion validation in its prevalence paper.",
+  "status": "draft"
+}

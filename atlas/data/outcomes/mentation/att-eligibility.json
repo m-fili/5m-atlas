@@ -1,0 +1,17 @@
+{
+  "id": "att-eligibility",
+  "domain": "mentation",
+  "category": "diagnosis",
+  "name": "ATT eligibility",
+  "definition": "Whether a person with cognitive impairment qualifies for anti-amyloid monoclonal antibody therapy (lecanemab, donanemab), judged against clinical trial inclusion/exclusion criteria or FDA label / appropriate use recommendations.",
+  "why_it_matters": "Eligibility determines how many older adults could benefit from, and how many resources (imaging, infusion, monitoring) are needed for, anti-amyloid therapy. Trial populations were selected, so real-world eligibility may be much lower.",
+  "settings": [
+    "community"
+  ],
+  "m_tags": [
+    "mentation"
+  ],
+  "related_outcomes": [],
+  "research_gaps": "No validated claims-based or EHR algorithm for treatment eligibility was identified; published estimates apply trial, label or AUR criteria descriptively without checking them against clinician eligibility decisions. Amyloid biomarker results (PET/CSF/blood) and MRI findings are rarely available in claims. Most estimates come from research cohorts (Mayo Clinic Study of Aging, mostly White and from one county; HABS-HD, multiethnic but single-site), with claims-based estimates limited to SNF admissions (FFS claims plus MDS) and prevention-trial medical exclusions in HRS-Medicare.",
+  "status": "draft"
+}

@@ -1,0 +1,17 @@
+{
+  "id": "caregiver-burden",
+  "domain": "mentation",
+  "category": "caregiver",
+  "name": "Caregiver burden",
+  "definition": "Burden, strain, or intensity of care experienced by family and other unpaid caregivers of older adults, including those with dementia. In US national data it is captured as self-reported emotional, physical, and financial difficulty, hours of care, and composite strain scales.",
+  "why_it_matters": "Dementia caregivers provide a disproportionate share of care hours and report more negative consequences than other caregivers. Caregiver strain has also begun to appear in dementia care payment models (per NHATS Technical Paper #54).",
+  "settings": [
+    "community"
+  ],
+  "m_tags": [
+    "mentation"
+  ],
+  "related_outcomes": [],
+  "research_gaps": "The NSOC difficulty items were not designed as a burden scale and have no published psychometric validation of their own. The NSOC Caregiver Strain Scale is new (2025) and was validated only against internal NSOC constructs, not against an administered Zarit Burden Interview. No dementia-specific psychometric validation of NSOC strain measures was found.",
+  "status": "draft"
+}

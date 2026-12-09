@@ -1,0 +1,270 @@
+{
+  "id": "dementia-claims-jain-2020",
+  "outcome": "dementia",
+  "name": "Jain Medicare claims ADRD measure (4 claims-history items, any 2 of 4)",
+  "source_type": "claims",
+  "data_sources": [
+    "medicare-ffs",
+    "mds-3"
+  ],
+  "settings": [
+    "community",
+    "nursing_home"
+  ],
+  "target_population": "Medicare fee-for-service beneficiaries",
+  "developed_by": "jain-2020",
+  "definition": {
+    "approach": [
+      "diagnosis_codes"
+    ],
+    "description": "Four items over a 3-year lookback: at least one ADRD-coded claim 0-365 days ago, 366-730 days ago, 731-1095 days ago, and a total nursing home stay of 6 months (from MDS). Any two of the four items define ADRD, i.e., an ADRD claim in at least two different years, or an ADRD claim plus a 6-month total nursing home stay. Developed in Inpatient, Outpatient, Carrier, SNF, HHA and MDS files (1999-2016). MDS data used span MDS 2.0 and 3.0.",
+    "code_systems": [
+      "ICD-9-CM",
+      "ICD-10-CM"
+    ],
+    "code_list_url": null,
+    "lookback": "3 years",
+    "claim_types": [
+      "inpatient",
+      "outpatient",
+      "carrier",
+      "SNF",
+      "home health"
+    ],
+    "instrument": null
+  },
+  "validations": [
+    {
+      "citation": "jain-2020",
+      "level": "proxy",
+      "types": [
+        "content",
+        "construct",
+        "predictive"
+      ],
+      "reference_standard": {
+        "type": "survey_algorithm",
+        "name": "HRS cognitive impairment (adapted TICS score <=8 for self-respondents; proxy/interviewer score >=6); MDS Cognitive Performance Scale for nursing home residents; future ADRD claims"
+      },
+      "sample": {
+        "n": 4291,
+        "population": "HRS 2002-2014 respondents with linked Medicare FFS claims: 4,291 at age 75, 3,431 at age 80, 2,489 at age 85 (development in a 1% Medicare sample of 697,870)",
+        "setting": "community",
+        "years": "Medicare 1999-2016; HRS 2002-2014",
+        "us_national": true
+      },
+      "metrics": [
+        {
+          "name": "other",
+          "label": "Odds ratio, algorithm ADRD vs HRS cognitive impairment",
+          "value": 49.01,
+          "ci": [
+            33.81,
+            71.04
+          ],
+          "subgroup": "age 75",
+          "quote": "the odds of having ADRD by our algorithm (score ≥2) was 49.01 times higher (95% CI 33.81, 71.04)",
+          "location": "Results, Predictive validity (Table 5)",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "other",
+          "label": "Odds ratio, algorithm ADRD vs HRS cognitive impairment",
+          "value": 35.49,
+          "ci": [
+            26,
+            48.45
+          ],
+          "subgroup": "age 80",
+          "quote": "35.49 (95% CI 26.00, 48.45) for respondents aged 80 years",
+          "location": "Results, Predictive validity (Table 5)",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "other",
+          "label": "Odds ratio, algorithm ADRD vs HRS cognitive impairment",
+          "value": 20.81,
+          "ci": [
+            15.58,
+            27.81
+          ],
+          "subgroup": "age 85",
+          "quote": "20.81 (95% CI 15.58, 27.81) for respondents aged 85 years",
+          "location": "Results, Predictive validity (Table 5)",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        }
+      ],
+      "notes": "Validation followed content, construct (nonparametric item response theory: the four items are unidimensional) and predictive validity. Probability of concordance between HRS self-respondent score and algorithm score was 83.8%, 81.1% and 81.0% at ages 75, 80, 85; in nursing homes concordance with CPS was 85-87%. Odds ratios were higher than for a single-claim definition. No sensitivity or specificity reported."
+    },
+    {
+      "citation": "bhattacharyya-2025",
+      "level": "reference",
+      "types": [
+        "criterion"
+      ],
+      "reference_standard": {
+        "type": "clinical_consensus",
+        "name": "Rush Alzheimer's Disease Center annual cohort evaluation (19-test battery, neuropsychologist review, clinician/neurologist classification)"
+      },
+      "sample": {
+        "n": 5309,
+        "population": "Observations (1,869 participants) from five Rush Alzheimer's Disease Center cohorts with fee-for-service Medicare, mean age 82.9, 21.0% Black; research-based dementia prevalence 9% in the corrected analysis",
+        "setting": "community",
+        "years": "Study visits Oct 2015-Dec 2019; 3-year claims lookback before each visit (per 2026 correction)",
+        "us_national": false
+      },
+      "metrics": [
+        {
+          "name": "accuracy",
+          "label": null,
+          "value": 0.92,
+          "ci": null,
+          "subgroup": null,
+          "quote": "Jain et al. 0.92 0.43 0.97 0.61 0.94",
+          "location": "Corrected Table 3, Overall (Correction, Alzheimers Dement 2026;22(1):e71161)",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "sensitivity",
+          "label": null,
+          "value": 0.43,
+          "ci": null,
+          "subgroup": null,
+          "quote": "Jain et al. 0.92 0.43 0.97 0.61 0.94",
+          "location": "Corrected Table 3, Overall (Correction, Alzheimers Dement 2026;22(1):e71161)",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "specificity",
+          "label": null,
+          "value": 0.97,
+          "ci": null,
+          "subgroup": null,
+          "quote": "Jain et al. 0.92 0.43 0.97 0.61 0.94",
+          "location": "Corrected Table 3, Overall (Correction, Alzheimers Dement 2026;22(1):e71161)",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "ppv",
+          "label": null,
+          "value": 0.61,
+          "ci": null,
+          "subgroup": null,
+          "quote": "Jain et al. 0.92 0.43 0.97 0.61 0.94",
+          "location": "Corrected Table 3, Overall (Correction, Alzheimers Dement 2026;22(1):e71161)",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "npv",
+          "label": null,
+          "value": 0.94,
+          "ci": null,
+          "subgroup": null,
+          "quote": "Jain et al. 0.92 0.43 0.97 0.61 0.94",
+          "location": "Corrected Table 3, Overall (Correction, Alzheimers Dement 2026;22(1):e71161)",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        }
+      ],
+      "notes": "Values are from the corrected Table 3 published in the 2026 correction notice (doi:10.1002/alz.71161), which replaced the original Table 3 after a coding error; the correction also states that a standard 3-year lookback before the index visit was used for all definitions (the original article wrongly said 1 year). Row columns are accuracy, sensitivity, specificity, PPV, NPV; no confidence intervals given. Performance was lower in older age, minoritized race, more depressive symptoms and history of stroke. Original (uncorrected) values were accuracy 0.90, sensitivity 0.58, specificity 0.94, PPV 0.49, NPV 0.96."
+    },
+    {
+      "citation": "wang-2025b",
+      "level": "reference",
+      "types": [
+        "criterion"
+      ],
+      "reference_standard": {
+        "type": "clinical_consensus",
+        "name": "ARIC syndromic dementia classification (neurocognitive battery with expert review)"
+      },
+      "sample": {
+        "n": 1679,
+        "population": "ARIC participants dementia-free at Visit 5 with dementia status at Visit 6 and >=3 years Medicare FFS Parts A/B; 94 incident dementia cases",
+        "setting": "community",
+        "years": "Visit 5 2011-2013 to Visit 6 2016-2017",
+        "us_national": false
+      },
+      "metrics": [
+        {
+          "name": "sensitivity",
+          "label": null,
+          "value": 0.255,
+          "ci": [
+            0.167,
+            0.343
+          ],
+          "subgroup": "incident dementia",
+          "quote": "25.5 (16.7–34.3)",
+          "location": "Table 5, all-available lookback, both ICD-9 and ICD-10, Jain",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "specificity",
+          "label": null,
+          "value": 0.993,
+          "ci": [
+            0.989,
+            0.997
+          ],
+          "subgroup": "incident dementia",
+          "quote": "99.3 (98.9–99.7)",
+          "location": "Table 5, all-available lookback, both ICD-9 and ICD-10, Jain",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "ppv",
+          "label": null,
+          "value": 0.686,
+          "ci": [
+            0.532,
+            0.84
+          ],
+          "subgroup": "incident dementia",
+          "quote": "68.6 (53.2−84.0)",
+          "location": "Table 5, all-available lookback, both ICD-9 and ICD-10, Jain",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "npv",
+          "label": null,
+          "value": 0.957,
+          "ci": [
+            0.948,
+            0.967
+          ],
+          "subgroup": "incident dementia",
+          "quote": "95.7 (94.8–96.7)",
+          "location": "Table 5, all-available lookback, both ICD-9 and ICD-10, Jain",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        }
+      ],
+      "notes": "Jain algorithm used as a comparator for INCIDENT dementia at Visit 6 (3-year lookback). The 2026 correction (Am J Epidemiol 2026;195(8):2325, doi:10.1093/aje/kwag142, PMC13437066) was read: it fixes only a typographical error in Table 1 and Supplementary Tables S1-S2 (Algorithm 1 code ‘294.0’ had been printed as ‘290.40’) and states results are unaffected; Table 5 values are unchanged."
+    }
+  ],
+  "limitations": "The original validation used HRS survey cognition and nursing-home CPS scores rather than clinical diagnosis and reports odds ratios and concordance, not sensitivity or specificity. Against clinical references (Rush, ARIC incident dementia) sensitivity was low (0.26-0.43) with high specificity (0.97-0.99). Needs three years of continuous FFS history, so excludes recent enrollees and MA enrollees.",
+  "research_opportunities": "Replicate against clinician-adjudicated dementia in other cohorts and compare incident-case timing.",
+  "status": "extracted",
+  "extracted_by": "agent:sonnet",
+  "review": {
+    "checked_by": "agent:opus",
+    "checked_on": "2026-12-09",
+    "result": "corrected",
+    "notes": "Read Jain 2020 full text: filled in the HRS reference standard, sample sizes and odds-ratio metrics, set us_national true, and added MDS as a data source. Replaced Bhattacharyya 2025 values with the corrected Table 3 (sensitivity 0.43, not 0.58) and added the Wang 2025 ARIC comparator row. Wang 2025 correction kwag142 (PMC13437066) read: Table 1/S1/S2 typo only; the Wang 2025 Table 5 comparator values recorded here are unaffected."
+  },
+  "related_citations": [
+    "bhattacharyya-2026-correction",
+    "wang-2025b-correction"
+  ]
+}

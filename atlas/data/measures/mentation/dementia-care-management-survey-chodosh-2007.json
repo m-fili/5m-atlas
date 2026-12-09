@@ -1,0 +1,36 @@
+{
+  "id": "dementia-care-management-survey-chodosh-2007",
+  "outcome": "dementia-care-management",
+  "name": "18 dementia care processes from caregiver survey and medical record abstraction",
+  "source_type": "survey",
+  "data_sources": [
+    "ehr-single-system"
+  ],
+  "settings": [
+    "community"
+  ],
+  "target_population": "Patient-caregiver pairs with dementia from three healthcare organizations in one US metropolitan area.",
+  "developed_by": "chodosh-2007",
+  "definition": {
+    "approach": [
+      "combination"
+    ],
+    "description": "Adherence to 18 guideline-derived care processes grouped into four dimensions (assessment 6, treatment 6, education and support 3, safety 3), measured with caregiver surveys and medical record abstraction.",
+    "code_systems": [],
+    "code_list_url": null,
+    "lookback": null,
+    "claim_types": [],
+    "instrument": null
+  },
+  "validations": [],
+  "limitations": "Adherence was reported (9% to 79% across processes) but the process measures were not validated against a reference standard. One metropolitan area, 387 pairs, and survey and chart sources were not cross-checked.",
+  "research_opportunities": "Compare caregiver-survey and chart-based adherence for the same processes to estimate agreement.",
+  "status": "extracted",
+  "extracted_by": "agent:sonnet",
+  "review": {
+    "checked_by": "agent:opus",
+    "checked_on": "2026-12-09",
+    "result": "confirmed",
+    "notes": "PubMed abstract read: 387 patient-caregiver pairs, three healthcare organizations in one US metropolitan area, 18 processes in four dimensions (6/6/3/3), adherence 9%-79% all confirmed. No validation; adherence rates are not validation metrics. Note data_sources uses ehr-single-system although records came from three organizations and caregiver surveys (no better id available)."
+  }
+}

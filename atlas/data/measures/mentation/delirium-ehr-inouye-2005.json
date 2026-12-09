@@ -1,0 +1,230 @@
+{
+  "id": "delirium-ehr-inouye-2005",
+  "outcome": "delirium",
+  "name": "CHART-DEL: chart-based delirium identification method",
+  "source_type": "ehr",
+  "data_sources": [
+    "ehr-single-system"
+  ],
+  "settings": [
+    "hospital"
+  ],
+  "target_population": "Hospitalized older adults (919 patients at a teaching hospital in the validation sample; age criterion not confirmed from the abstract).",
+  "developed_by": "inouye-2005",
+  "definition": {
+    "approach": [
+      "combination"
+    ],
+    "description": "Trained abstractors review the medical record (physician, nursing and other notes) for documented evidence of acute change in mental status, inattention, disorganized thinking or altered consciousness, mapped to CAM features. This is manual chart review, not automated.",
+    "code_systems": [],
+    "code_list_url": null,
+    "lookback": "Hospital stay",
+    "claim_types": [],
+    "instrument": "CHART-DEL (chart-based instrument based on CAM criteria)"
+  },
+  "validations": [
+    {
+      "citation": "inouye-2005",
+      "level": "reference",
+      "types": [
+        "criterion"
+      ],
+      "reference_standard": {
+        "type": "structured_instrument",
+        "name": "Interviewer-rated CAM based on direct cognitive assessment; chart abstractors (trained nurses) blinded to interview data"
+      },
+      "sample": {
+        "n": 919,
+        "population": "Older hospitalized patients at a teaching hospital; delirium by interviewer-rated CAM in 115 (12.5%)",
+        "setting": "hospital",
+        "years": null,
+        "us_national": false
+      },
+      "metrics": [
+        {
+          "name": "sensitivity",
+          "value": 0.74,
+          "ci": null,
+          "subgroup": null,
+          "quote": "Sensitivity of the chart-based instrument was 74%, specificity was 83%, and likelihood ratio for a positive result was 4.4.",
+          "location": "Abstract",
+          "label": null,
+          "quote_source": "abstract",
+          "check": "confirmed"
+        },
+        {
+          "name": "specificity",
+          "value": 0.83,
+          "ci": null,
+          "subgroup": null,
+          "quote": "Sensitivity of the chart-based instrument was 74%, specificity was 83%, and likelihood ratio for a positive result was 4.4.",
+          "location": "Abstract",
+          "label": null,
+          "quote_source": "abstract",
+          "check": "confirmed"
+        },
+        {
+          "name": "kappa",
+          "value": 0.41,
+          "ci": null,
+          "subgroup": null,
+          "quote": "Overall agreement between chart and interviewer ratings was 82%, kappa=0.41.",
+          "location": "Abstract",
+          "label": null,
+          "quote_source": "abstract",
+          "check": "confirmed"
+        },
+        {
+          "name": "accuracy",
+          "value": 0.82,
+          "ci": null,
+          "subgroup": "overall agreement with interviewer CAM",
+          "quote": "Overall agreement between chart and interviewer ratings was 82%, kappa=0.41.",
+          "location": "Abstract",
+          "label": null,
+          "quote_source": "abstract",
+          "check": "confirmed"
+        }
+      ],
+      "notes": "Abstract only (full text not open access). Kappa 0.41 and 82% are chart-vs-interviewer agreement (criterion), not inter-rater reliability, so 'reliability' type was removed; positive likelihood ratio 4.4. Dementia, severe illness and high baseline delirium risk were associated with misclassification. Authors judged it useful for patient safety and quality improvement, not individual diagnosis. Age eligibility (70+) and study years were not confirmed from the abstract. Thao 2025 validated the same instrument in the ED (see delirium-ehr-thao-2025)."
+    },
+    {
+      "citation": "thao-2025",
+      "level": "reference",
+      "types": [
+        "criterion",
+        "reliability"
+      ],
+      "reference_standard": {
+        "type": "structured_instrument",
+        "name": "ED two-step screen: Delirium Triage Screen followed by brief Confusion Assessment Method (bCAM)"
+      },
+      "sample": {
+        "n": 600,
+        "population": "Stratified random sample (300 with and 300 without delirium by ED screen) of 27,082 ED visits by patients aged 75+; 40.8% of sampled patients had dementia and/or cognitive impairment",
+        "setting": "hospital",
+        "years": "2021-2023",
+        "us_national": false
+      },
+      "metrics": [
+        {
+          "name": "sensitivity",
+          "label": null,
+          "value": 0.743,
+          "ci": [
+            0.689,
+            0.791
+          ],
+          "subgroup": "Unweighted stratified sample",
+          "quote": "223/300 positive or likely positive delirium cases (sensitivity 74.3%, 95% CI: 68.9-79.1%)",
+          "location": "Results (full text)",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "specificity",
+          "label": null,
+          "value": 0.837,
+          "ci": [
+            0.789,
+            0.876
+          ],
+          "subgroup": "Unweighted stratified sample",
+          "quote": "251/300 negative or likely negative delirium cases (specificity 83.7%, 95% CI: 78.9-87.6%)",
+          "location": "Results (full text)",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "accuracy",
+          "label": null,
+          "value": 0.79,
+          "ci": [
+            0.755,
+            0.821
+          ],
+          "subgroup": "Unweighted stratified sample",
+          "quote": "The chart review method correctly classified 474/600 cases (accuracy 79.0%, 95% CI: 75.5-82.1%)",
+          "location": "Results (full text)",
+          "quote_source": "full_text",
+          "check": "corrected"
+        },
+        {
+          "name": "sensitivity",
+          "label": null,
+          "value": 0.742,
+          "ci": [
+            0.716,
+            0.766
+          ],
+          "subgroup": "Weighted to the ED population",
+          "quote": "a sensitivity of 74.2% (95% CI: 71.6-76.6%) and a specificity of 87.0% (95% CI: 86.6-87.4%).",
+          "location": "Results (full text)",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "specificity",
+          "label": null,
+          "value": 0.87,
+          "ci": [
+            0.866,
+            0.874
+          ],
+          "subgroup": "Weighted to the ED population",
+          "quote": "a sensitivity of 74.2% (95% CI: 71.6-76.6%) and a specificity of 87.0% (95% CI: 86.6-87.4%).",
+          "location": "Results (full text)",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "accuracy",
+          "label": null,
+          "value": 0.864,
+          "ci": [
+            0.86,
+            0.868
+          ],
+          "subgroup": "Weighted to the ED population",
+          "quote": "the chart review method to identify delirium in the ED achieved an accuracy of 86.4% (95% CI: 86.0-86.8%)",
+          "location": "Results (full text)",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "kappa",
+          "label": null,
+          "value": 0.77,
+          "ci": null,
+          "subgroup": "Inter-rater reliability, 67 dual-abstracted charts",
+          "quote": "which is a percent agreement of 91% or a kappa statistic of 0.77.",
+          "location": "Results (full text)",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "other",
+          "label": "Inter-reviewer percent agreement",
+          "value": 0.91,
+          "ci": null,
+          "subgroup": "Inter-rater reliability, 67 dual-abstracted charts (61/67 agreed)",
+          "quote": "Agreement between the reviewers was 91.0 %.",
+          "location": "Abstract",
+          "quote_source": "abstract",
+          "check": "confirmed"
+        }
+      ],
+      "notes": "Emergency department validation of CHART-DEL (Thao 2025). Same instrument as delirium-ehr-inouye-2005 (CHART-DEL) applied to the ED. Accuracy was corrected from 72.5% to 79.0% (474/600). Weighted estimates approximate the full ED population (delirium prevalence 4.4%). Reference standard is the ED two-step screen (DTS then bCAM) documented at one time point, whereas chart review covers the whole ED stay. Full-text quotes were obtained through a web reader and should be spot-checked."
+    }
+  ],
+  "limitations": "Requires manual abstraction by trained reviewers, so it is not scalable. Moderate sensitivity and only moderate agreement with interviewer CAM (kappa 0.41). Misclassification is higher in patients with dementia, severe illness or high baseline delirium risk. Single teaching hospital. An emergency department validation (Thao 2025) found similar accuracy against a bedside delirium screen.",
+  "research_opportunities": "Automate CHART-DEL-type logic with NLP in EHR notes and validate externally; compare CHART-DEL with claims algorithms in the same patients.",
+  "status": "extracted",
+  "extracted_by": "agent:sonnet",
+  "review": {
+    "checked_by": "agent:opus",
+    "checked_on": "2026-12-09",
+    "result": "corrected",
+    "notes": "All four metrics confirmed verbatim in the PubMed abstract; full text not accessible. Removed 'reliability' type (kappa is chart-vs-CAM agreement), removed unverified ICU sensitivity remark, and marked the 70+ age criterion as unconfirmed. Thao 2025 ED validation folded in as V2 (reviewer-checked)."
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "id": "hrs",
+  "name": "Health and Retirement Study",
+  "short_name": "HRS",
+  "source_type": "survey",
+  "steward": "NIA / SSA; University of Michigan",
+  "population": "Nationally representative sample of US adults aged 50+, interviewed every two years.",
+  "us_national": true,
+  "years": "1992–present",
+  "linkages": [
+    "medicare-ffs",
+    "medicaid",
+    "hrs-adams"
+  ],
+  "access": "registration",
+  "url": "https://hrs.isr.umich.edu/",
+  "status": "draft"
+}

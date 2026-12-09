@@ -1,0 +1,36 @@
+{
+  "id": "dementia-care-management-ehr-odenheimer-2013",
+  "outcome": "dementia-care-management",
+  "name": "AAN/AGS/AOTA dementia management quality measurement set (PCPI-approved)",
+  "source_type": "ehr",
+  "data_sources": [
+    "ehr-single-system"
+  ],
+  "settings": [
+    "community"
+  ],
+  "target_population": "Patients with dementia in outpatient and other clinical settings.",
+  "developed_by": "odenheimer-2013",
+  "definition": {
+    "approach": [
+      "combination"
+    ],
+    "description": "Dementia management measurement set from an AAN/AGS/AOTA workgroup, approved by the AAN Board and the AMA-convened Physician Consortium for Performance Improvement on October 31, 2011 (Jennings 2016 counts ten PCPI dementia indicators). Individual measure specifications were not read for this extraction.",
+    "code_systems": [],
+    "code_list_url": null,
+    "lookback": null,
+    "claim_types": [],
+    "instrument": null
+  },
+  "validations": [],
+  "limitations": "No published validation against chart review found, and the measure specifications and testing results were not accessible in the text retrieved. Developed by expert consensus.",
+  "research_opportunities": "Test measure specifications against EHR and claims data and compare with ACOVE-3 indicators.",
+  "status": "extracted",
+  "extracted_by": "agent:sonnet",
+  "review": {
+    "checked_by": "agent:opus",
+    "checked_on": "2026-12-09",
+    "result": "partially_confirmed",
+    "notes": "Citation and October 31, 2011 approval confirmed; the PMC record (PMC3888169) contains only front matter and disclosures and PubMed has no abstract, so measure content and any testing could not be checked. No validations recorded, which matches what was accessible."
+  }
+}

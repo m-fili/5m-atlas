@@ -1,0 +1,17 @@
+{
+  "id": "dementia-care-management",
+  "domain": "mentation",
+  "category": "management",
+  "name": "Dementia care management",
+  "definition": "Structured, dementia-specific care such as care planning, care coordination, and caregiver support programs (for example, the CMS GUIDE model).",
+  "why_it_matters": "Quality of dementia care has repeatedly been found to be low (adherence ranged from 9% to 79% across 18 care processes in one three-system study), and new Medicare pathways (CPT 99483, GUIDE) make delivery of care planning and care management measurable.",
+  "settings": [
+    "community"
+  ],
+  "m_tags": [
+    "mentation"
+  ],
+  "related_outcomes": [],
+  "research_gaps": "No dementia care-process measure found in this extraction has been validated against chart review or another reference standard. Use of 99483 is low, GUIDE data are new, and no standardized, validated fidelity measure for collaborative care models (Care Ecosystem, ACCESS, Aging Brain Care) was found.",
+  "status": "extracted"
+}

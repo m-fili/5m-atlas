@@ -1,0 +1,92 @@
+{
+  "id": "cognitive-assessment-ehr-wang-2025",
+  "outcome": "cognitive-assessment",
+  "name": "NLP-extracted MoCA and MMSE scores from unstructured clinician notes",
+  "source_type": "ehr",
+  "data_sources": [
+    "ehr-single-system",
+    "medicare-ffs",
+    "mds-3",
+    "oasis"
+  ],
+  "settings": [
+    "community",
+    "post_acute",
+    "nursing_home"
+  ],
+  "target_population": "Medicare beneficiaries with a Mass General Brigham EHR record linked to MDS (nursing home) or OASIS (home health) assessments, 2010-2019.",
+  "developed_by": "wang-2025",
+  "definition": {
+    "approach": [
+      "nlp"
+    ],
+    "description": "A natural language processing algorithm applied to unstructured EHR notes identifies documented Montreal Cognitive Assessment (MoCA) and Mini-Mental State Examination (MMSE) scores, capturing tests recorded in free text rather than structured fields.",
+    "code_systems": [],
+    "code_list_url": null,
+    "lookback": null,
+    "claim_types": [],
+    "instrument": "MoCA; MMSE"
+  },
+  "validations": [
+    {
+      "citation": "wang-2025",
+      "level": "reference",
+      "types": [
+        "criterion",
+        "construct"
+      ],
+      "reference_standard": {
+        "type": "chart_review",
+        "name": "Manual chart review of 300 note excerpts (119 with MoCA, 21 with MMSE scores) by three teams, each a physician and a trained research assistant (kappa 0.93-0.97)"
+      },
+      "sample": {
+        "n": 300,
+        "population": "Annotated note excerpts drawn from 44,008 clinical notes for 7419 patients",
+        "setting": "community",
+        "years": "2010-2019",
+        "us_national": false
+      },
+      "metrics": [
+        {
+          "name": "accuracy",
+          "label": null,
+          "value": 0.97,
+          "ci": [
+            0.92,
+            0.99
+          ],
+          "subgroup": "MoCA",
+          "quote": "the NLP algorithm extracted cognitive test scores with 97% accuracy (95% CI: 92-99%) for MoCA",
+          "location": "Abstract (Results)",
+          "quote_source": "abstract",
+          "check": "confirmed"
+        },
+        {
+          "name": "accuracy",
+          "label": null,
+          "value": 1,
+          "ci": [
+            0.84,
+            1
+          ],
+          "subgroup": "MMSE",
+          "quote": "100% accuracy (95% CI: 84-100%) for MMSE",
+          "location": "Abstract (Results)",
+          "quote_source": "abstract",
+          "check": "confirmed"
+        }
+      ],
+      "notes": "Validation covers extraction of a score where a test was mentioned; it does not measure how often tests that were performed were documented at all. MMSE accuracy rests on 21 excerpts, hence the wide interval. The Methods describe each team reviewing 150 excerpts with 50 overlapping, which does not clearly reconcile with 300. The cohort mixes MDS (19.7%) and OASIS (80.3%) patients. Construct validity (vs MDS/OASIS cognitive status, a proxy comparison; abstract): extracted MoCA was lower in MDS-impaired patients (mean difference -5.6, 95% CI -8.7 to -2.4) and MMSE -7.9 (-12.4 to -3.5); in OASIS, severe vs intact cognition, MoCA -4.8 (-9.1 to -0.6) and MMSE -4.5 (-9.5 to -0.5). Precision, recall and F1 not reported."
+    }
+  ],
+  "limitations": "Single health system (Mass General Brigham) and a cohort restricted to people with MDS or OASIS assessments, so not representative of primary care patients. Captures only MoCA and MMSE; Mini-Cog and other instruments were not targeted. Does not link NLP results to AWV or 99483 claims.",
+  "research_opportunities": "Extend NLP to Mini-Cog and other screens in primary care; compare EHR-documented cognitive testing with AWV and 99483 claims to quantify how often billing codes reflect documented assessment.",
+  "status": "extracted",
+  "extracted_by": "agent:sonnet",
+  "review": {
+    "checked_by": "agent:opus",
+    "checked_on": "2026-12-09",
+    "result": "corrected",
+    "notes": "Checked Wang 2025 full text (PMC): US (Mass General Brigham EHR linked to Medicare MDS/OASIS, 2010-2019), 7419 patients, 44,008 notes, and accuracy 97% (92-99%) MoCA and 100% (84-100%) MMSE confirmed. Corrected construct-validity notes (OASIS differences are severe vs intact) and reference-standard description. Measure settings list only 'community' although the cohort is defined by nursing home (MDS) and home health (OASIS) assessments; flagged for human decision."
+  }
+}

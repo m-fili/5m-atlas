@@ -1,0 +1,81 @@
+{
+  "id": "cognitive-trajectory-survey-jones-2024",
+  "outcome": "cognitive-trajectory",
+  "name": "HRS-HCAP neuropsychological battery domain scores",
+  "source_type": "survey",
+  "data_sources": [
+    "hrs",
+    "hrs-hcap"
+  ],
+  "settings": [
+    "community"
+  ],
+  "target_population": "HRS respondents aged 65+ in 2016 (n=3,496 completed HCAP, June 2016-October 2017)",
+  "developed_by": "langa-2020",
+  "definition": {
+    "approach": [
+      "performance_test"
+    ],
+    "description": "About 1-hour in-home battery covering orientation, memory, executive function, language and visuospatial function, plus an approximately 20-minute informant interview; factor analysis supported a five-domain structure (orientation, memory delayed and recognition, executive functioning, language/fluency, visuospatial).",
+    "code_systems": [],
+    "code_list_url": null,
+    "lookback": null,
+    "claim_types": [],
+    "instrument": "Harmonized Cognitive Assessment Protocol (HCAP)"
+  },
+  "validations": [
+    {
+      "citation": "jones-2024",
+      "level": "none",
+      "types": [
+        "construct"
+      ],
+      "reference_standard": {
+        "type": "other",
+        "name": "Confirmatory factor analysis of the HCAP battery (internal structure)"
+      },
+      "sample": {
+        "n": 3347,
+        "population": "HRS-HCAP 2016 participants with evaluable performance data",
+        "setting": "community",
+        "years": "2016",
+        "us_national": true
+      },
+      "metrics": [
+        {
+          "name": "other",
+          "label": "Confirmatory fit index (five-domain model)",
+          "value": 0.94,
+          "ci": null,
+          "subgroup": null,
+          "quote": "standardized root mean square residual = 0.05, root mean square error of approximation = 0.05, confirmatory fit index = 0.94",
+          "location": "Abstract",
+          "quote_source": "abstract",
+          "check": "confirmed"
+        },
+        {
+          "name": "other",
+          "label": "RMSEA (five-domain model)",
+          "value": 0.05,
+          "ci": null,
+          "subgroup": null,
+          "quote": "root mean square error of approximation = 0.05",
+          "location": "Abstract",
+          "quote_source": "abstract",
+          "check": "confirmed"
+        }
+      ],
+      "notes": "Structural validity of domain scores only (CFI 0.94 is just below the authors' 0.95 threshold). Domain-level omega reliability coefficients are reported in the paper but no test-retest reliability or longitudinal measurement invariance."
+    }
+  ],
+  "limitations": "First fielded as a cross-sectional random sample in 2016-2017; Langa 2020 states a 2020 HCAP wave was funded (fielding of later waves not verified here). No test-retest reliability was found. In-person administration is long and costly.",
+  "research_opportunities": "Report test-retest reliability and measurement invariance across waves; compare HCAP-based change to briefer TICS-m change; link to Medicare outcomes.",
+  "status": "extracted",
+  "extracted_by": "agent:sonnet",
+  "review": {
+    "checked_by": "agent:opus",
+    "checked_on": "2026-12-09",
+    "result": "confirmed",
+    "notes": "Checked Jones 2024 full text (PMC10787803) and Langa 2020 (PMC6949364). Metrics, n=3,347 and five-domain model confirmed; added fielding dates and interview lengths. Jones 2024 DOI missing in citations."
+  }
+}

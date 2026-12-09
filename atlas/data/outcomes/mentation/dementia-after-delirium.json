@@ -1,0 +1,17 @@
+{
+  "id": "dementia-after-delirium",
+  "domain": "mentation",
+  "category": "consequences",
+  "name": "Dementia after delirium",
+  "definition": "New dementia or accelerated cognitive decline following an episode of delirium.",
+  "why_it_matters": "Delirium is associated with long-term cognitive decline and dementia, and is potentially preventable, so these measures are used to quantify the downstream burden of delirium and to design prevention and follow-up programs.",
+  "settings": [
+    "hospital"
+  ],
+  "m_tags": [
+    "mentation"
+  ],
+  "related_outcomes": [],
+  "research_gaps": "No study was found that validates the combined delirium-then-dementia construct itself; evidence rests on the separate validation of each component. Claims-defined delirium captures a small fraction of true cases: in kidney transplant recipients, 0.8-0.9% had a delirium claim in national USRDS/Medicare data versus 4.7-4.8% with chart-identified delirium in a single-center cohort (Haugen 2018; Ruck 2024; Chu 2022), so claims-to-claims studies likely include only the most severe or most recognized delirium. No US study was found using HRS or NHATS linked to Medicare to define hospital delirium followed by dementia; prospective surgical cohorts (SAGES) and research registries dominate, and incident dementia in these cohorts is rare, so most use cognitive decline as the outcome. Dementia onset in claims is subject to diagnostic lag and under-recognition, which complicates timing relative to delirium.",
+  "status": "extracted"
+}

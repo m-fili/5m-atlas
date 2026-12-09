@@ -1,0 +1,44 @@
+{
+  "id": "dementia-subtype-claims-nonad-codes-merritt-2025",
+  "outcome": "dementia-subtype",
+  "name": "ICD codes for vascular, Lewy body and frontotemporal dementia in claims/EHR (no standalone validation found)",
+  "source_type": "claims",
+  "data_sources": [
+    "medicare-ffs",
+    "medicaid",
+    "va-cdw"
+  ],
+  "settings": [
+    "community",
+    "nursing_home",
+    "hospital",
+    "post_acute"
+  ],
+  "target_population": "Older adults with dementia diagnosis codes in claims or EHR",
+  "developed_by": null,
+  "definition": {
+    "approach": [
+      "diagnosis_codes"
+    ],
+    "description": "Etiology-specific ICD codes identify subtypes: Lewy body dementia (ICD-9 331.82; ICD-10 G31.83), vascular dementia (ICD-9 290.4; ICD-10 F01.5), frontotemporal dementia (ICD-9 331.1; ICD-10 G31.0), as listed in Merritt 2025 Table 1. The CMS CCW ADRD definition omits the Lewy body codes and includes only the 'other frontotemporal dementia' codes (ICD-9 331.19; ICD-10 G31.09), not the FTD code itself.",
+    "code_systems": [
+      "ICD-9-CM",
+      "ICD-10-CM"
+    ],
+    "code_list_url": null,
+    "lookback": null,
+    "claim_types": [],
+    "instrument": null
+  },
+  "validations": [],
+  "limitations": "No US validation of vascular, Lewy body or frontotemporal codes against a clinical reference standard was found in this search; this is an absence-of-evidence finding limited to the searches run. Code lists are described in Merritt 2025 (Table 1), which only compared code sets.",
+  "research_opportunities": "Chart-review or autopsy/biomarker-linked validation of LBD, FTD and vascular codes in Medicare, VA and large EHR networks, including mixed-etiology handling.",
+  "status": "extracted",
+  "extracted_by": "agent:sonnet",
+  "review": {
+    "checked_by": "agent:opus",
+    "checked_on": "2026-12-09",
+    "result": "corrected",
+    "notes": "No validation entries. Checked codes against Merritt 2025 full text (PMC12937003): FTD ICD-10 code is G31.0 (G31.09 is the CCW 'other FTD' code), corrected. developed_by set to null because Merritt only compares existing code sets and did not develop subtype definitions."
+  }
+}

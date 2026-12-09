@@ -1,0 +1,73 @@
+{
+  "id": "bpsd-ehr-yun-2024",
+  "outcome": "bpsd",
+  "name": "MDS ARBS augmented with nursing home EMR data (INTERACT change-in-condition form and free-text order keywords)",
+  "source_type": "ehr",
+  "data_sources": [
+    "mds-3",
+    "ehr-single-system"
+  ],
+  "settings": [
+    "nursing_home"
+  ],
+  "target_population": "Long-stay (90+ days) nursing home residents with ADRD in 322 nursing homes of one multistate corporation (Genesis Healthcare, PointClickCare EMR), January 2020-August 2022.",
+  "developed_by": "yun-2024",
+  "definition": {
+    "approach": [
+      "combination",
+      "instrument_score",
+      "nlp"
+    ],
+    "description": "Any behavior is defined as MDS ARBS of 1 or higher, or an increase in resident agitation, verbal aggression or physical aggression on the eINTERACT SBAR Change in Condition form (structured EMR), or any of 36 CMAI-derived keywords in free-text physician orders (unstructured EMR), within the resident's MDS assessment month.",
+    "code_systems": [],
+    "code_list_url": null,
+    "lookback": "Monthly, across quarterly and annual assessments",
+    "claim_types": [],
+    "instrument": "MDS 3.0 ARBS; INTERACT Change in Condition form"
+  },
+  "validations": [
+    {
+      "citation": "yun-2024",
+      "level": "reference",
+      "types": [
+        "criterion"
+      ],
+      "reference_standard": {
+        "type": "chart_review",
+        "name": "Manual review by two investigators of a random 5% of physician orders flagged by the keyword algorithm (orders component only)"
+      },
+      "sample": {
+        "n": 302,
+        "population": "Physician orders flagged as agitated behavior by the keyword search",
+        "setting": "nursing_home",
+        "years": "2020-2022",
+        "us_national": false
+      },
+      "metrics": [
+        {
+          "name": "ppv",
+          "label": "Precision of the orders keyword search (1 - error rate of 6.9%)",
+          "value": 0.93,
+          "ci": null,
+          "subgroup": "Unstructured EMR (physician orders) component only",
+          "quote": "We reviewed 302 orders that were identified by the orders keyword algorithm as agitated behaviors. Of these records, 281 orders were confirmed as true agitated behaviors based on manual review, and 21 descriptionswere FPs exhibiting an error rate of 6.9%.",
+          "location": "Results",
+          "quote_source": "full_text",
+          "check": "corrected"
+        }
+      ],
+      "notes": "Added in review (the extraction had no validations). PPV computed as 281/302 = 0.93. Covers only the free-text orders component; MDS and eINTERACT components and the combined measure were not validated, and sensitivity was not assessed. Reviewers were study investigators.",
+      "partial": "Precision (PPV) only: flagged records were checked, but missed cases (recall) were not assessed."
+    }
+  ],
+  "limitations": "Only the orders keyword component was checked (PPV about 0.93 on 302 flagged orders); the combined measure was not validated against CMAI, NPI-NH or chart review. The three sources overlapped little (overlap across all three sources ranged from 0.0% to 0.3% by month; abstract: less than 0.5% consistently), so it is unknown which source is correct. Single nursing home corporation, study period during COVID-19, and EMR use for behaviors varied across facilities.",
+  "research_opportunities": "Validate each EMR-based source against CMAI, NPI-NH or direct observation to learn how much additional capture is true behavior.",
+  "status": "extracted",
+  "extracted_by": "agent:sonnet",
+  "review": {
+    "checked_by": "agent:opus",
+    "checked_on": "2026-12-09",
+    "result": "corrected",
+    "notes": "Full text (PMC11606745) read. Extraction missed a manual review of 302 keyword-flagged orders (281 true positives, error rate 6.9%); added as a precision-only validation of the orders component. Description and population details (322 NHs, 2020-2022, 36 CMAI keywords) updated."
+  }
+}

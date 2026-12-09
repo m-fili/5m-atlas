@@ -1,0 +1,61 @@
+{
+  "id": "caregiver-burden-survey-freedman-2026",
+  "outcome": "caregiver-burden",
+  "name": "NSOC caregiving difficulty (emotional, physical, financial) and hours of care",
+  "source_type": "survey",
+  "data_sources": [
+    "nsoc",
+    "nhats"
+  ],
+  "settings": [
+    "community"
+  ],
+  "target_population": "Family and other unpaid caregivers of NHATS older adults (Medicare beneficiaries age 65+), including those with probable dementia, interviewed by telephone or web.",
+  "developed_by": "freedman-2026",
+  "definition": {
+    "approach": [
+      "self_report"
+    ],
+    "description": "In the Aspects of Caregiving section, caregivers are asked whether helping is emotionally, physically and financially difficult and, if so, to rate the level of difficulty from 1 (a little difficult) to 5 (very difficult); analyses code no difficulty as 0, giving a 0-5 item. In Wolff 2016 these were grouped as little or none (0), some (1-2), and substantial (3-5). Intensity of care is measured by hours of help (the 2011 profile used hours in the previous week; NSOC IV asks days and hours helping in the last month).",
+    "code_systems": [],
+    "code_list_url": "https://nhats.org/sites/default/files/public-documentation/NSOCIV(Rd14)UserGuide_02262026.pdf",
+    "lookback": "Hours: previous week (2011 analysis) or last month (NSOC IV Duration of Care section)",
+    "claim_types": [],
+    "instrument": "NSOC Aspects of Caregiving difficulty items (yes/no items cac#diffemo, cac#diffphy, cac#diffinc with level items cac#diffemlv, cac#diffphlv, cac#diffinlv) and Duration of Care items"
+  },
+  "validations": [
+    {
+      "citation": "wolff-2016",
+      "level": "face",
+      "types": [
+        "content"
+      ],
+      "reference_standard": {
+        "type": "other",
+        "name": "None (no reference standard; items used as published survey measures)"
+      },
+      "sample": {
+        "n": 1739,
+        "population": "Family and unpaid caregivers of 1171 community-dwelling older adults with disabilities, NSOC 2011",
+        "setting": "community",
+        "years": "2011",
+        "us_national": true
+      },
+      "metrics": [],
+      "notes": "Wolff 2016 applies the items and reports caregiver differences by level of health care help (substantial emotional difficulty 34.3% vs 27.2% and 14.6%). It reports no reliability or validity statistics for the difficulty or hours items. Indirect construct evidence for the three difficulty items appears in the NSOC Caregiver Strain Scale measure below."
+    }
+  ],
+  "limitations": "Single-item self-reports with no published item-level reliability. Skip patterns changed across rounds (for example, from Round 11 caregivers who helped last year but not last month were no longer skipped out of the Aspects of Caregiving section). Hours of care could not be computed for 104 caregivers in 2011 and were imputed. The difficulty items are not a burden instrument and are not benchmarked against the Zarit Burden Interview.",
+  "research_opportunities": "Test-retest and criterion validation of single difficulty items against an administered Zarit or Caregiver Strain Index in a US sample; dementia-specific validation; harmonizing item changes across rounds.",
+  "status": "extracted",
+  "extracted_by": "agent:sonnet",
+  "review": {
+    "checked_by": "agent:opus",
+    "checked_on": "2026-12-09",
+    "result": "corrected",
+    "notes": "Checked Wolff 2016 full text (n=1739 caregivers of 1171 older adults; 34.3% vs 27.2% vs 14.6%; 104 imputed hours), the NSOC IV user guide (difficulty rated 1-5 after a yes/no item; Round 11 skip removal) and TP #54 code (level variables, 0-5 coding). Clarified the 0 vs 1-5 scale and variable names; removed an unverified claim about a changed lowest anchor."
+  },
+  "related_citations": [
+    "kasper-2015"
+  ]
+}

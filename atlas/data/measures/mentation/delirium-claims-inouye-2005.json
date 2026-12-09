@@ -1,0 +1,84 @@
+{
+  "id": "delirium-claims-inouye-2005",
+  "outcome": "delirium",
+  "name": "Hospital ICD-9-CM delirium diagnosis codes",
+  "source_type": "claims",
+  "data_sources": [
+    "ehr-single-system"
+  ],
+  "settings": [
+    "hospital"
+  ],
+  "target_population": "Hospitalized older adults at a teaching hospital (same cohort as the CHART-DEL validation).",
+  "developed_by": "inouye-2005",
+  "definition": {
+    "approach": [
+      "diagnosis_codes"
+    ],
+    "description": "Delirium identified from ICD-9-CM diagnosis codes assigned to the hospital stay (administrative coding), compared with interviewer-rated CAM in the same patients.",
+    "code_systems": [
+      "ICD-9-CM"
+    ],
+    "code_list_url": null,
+    "lookback": null,
+    "claim_types": [
+      "inpatient"
+    ],
+    "instrument": null
+  },
+  "validations": [
+    {
+      "citation": "inouye-2005",
+      "level": "reference",
+      "types": [
+        "criterion"
+      ],
+      "reference_standard": {
+        "type": "structured_instrument",
+        "name": "Interviewer-rated Confusion Assessment Method (CAM)"
+      },
+      "sample": {
+        "n": 919,
+        "population": "Older hospitalized patients at a teaching hospital; delirium by interviewer-rated CAM in 115 (12.5%)",
+        "setting": "hospital",
+        "years": null,
+        "us_national": false
+      },
+      "metrics": [
+        {
+          "name": "sensitivity",
+          "value": 0.03,
+          "ci": null,
+          "subgroup": null,
+          "quote": "using International Classification of Diseases, Ninth Revision, Clinical Modification, administrative codes, the sensitivity for delirium was 3%, and specificity was 99%.",
+          "location": "Abstract",
+          "label": null,
+          "quote_source": "abstract",
+          "check": "confirmed"
+        },
+        {
+          "name": "specificity",
+          "value": 0.99,
+          "ci": null,
+          "subgroup": null,
+          "quote": "using International Classification of Diseases, Ninth Revision, Clinical Modification, administrative codes, the sensitivity for delirium was 3%, and specificity was 99%.",
+          "location": "Abstract",
+          "label": null,
+          "quote_source": "abstract",
+          "check": "confirmed"
+        }
+      ],
+      "notes": "Comparison method reported in the CHART-DEL validation paper; abstract only (full text not open access). 'Reliability' type removed (no reliability statistic for codes). Per Kim 2017 Table 4 (secondary source, not verified in the primary paper) the ICD-9 codes were 290.11, 290.3, 290.41, 291.0, 292.81, 293.0, 293.1 and 780.09, with sensitivity 0.03 (95% CI 0.01-0.07), specificity 0.99 (0.99-1.00), PPV 0.38 and NPV 0.88."
+    }
+  ],
+  "limitations": "Administrative delirium codes missed almost all delirium in this cohort (very low sensitivity), so code-based counts greatly underestimate delirium.",
+  "research_opportunities": "Re-validate ICD-10-CM delirium codes in multi-site US data and combine with other signals (medications, notes).",
+  "status": "extracted",
+  "extracted_by": "agent:sonnet",
+  "review": {
+    "checked_by": "agent:opus",
+    "checked_on": "2026-12-09",
+    "result": "corrected",
+    "notes": "Sensitivity 3% and specificity 99% confirmed verbatim in the PubMed abstract; quote extended to the full sentence fragment. Removed 'reliability' validation type (no reliability data for codes). Code list and CIs available only from a secondary source (Kim 2017 Table 4); full text not accessed."
+  }
+}

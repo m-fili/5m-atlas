@@ -1,0 +1,36 @@
+{
+  "id": "delirium-prevention-ehr-sinvani-2017",
+  "outcome": "delirium-prevention",
+  "name": "ACOVE delirium evaluation quality indicator compliance (EHR abstraction)",
+  "source_type": "ehr",
+  "data_sources": [
+    "ehr-single-system"
+  ],
+  "settings": [
+    "hospital"
+  ],
+  "target_population": "Hospitalized patients aged 75+ admitted to medical units.",
+  "developed_by": "sinvani-2017",
+  "definition": {
+    "approach": [
+      "combination"
+    ],
+    "description": "Compliance with an Assessing Care of Vulnerable Elders (ACOVE) quality indicator for delirium evaluation, ascertained by extracting variables from electronic medical records and expressed as the proportion of eligible patients compliant. The same study used ACOVE indicators for venous thromboembolism prophylaxis, indwelling catheters and mobilization as a daily rounds checklist.",
+    "code_systems": [],
+    "code_list_url": null,
+    "lookback": "Hospital stay",
+    "claim_types": [],
+    "instrument": "ACOVE quality indicators (delirium evaluation)"
+  },
+  "validations": [],
+  "limitations": "The exact operational definition of delirium-evaluation compliance and its data fields are not stated in the abstract (full text not accessed). Compliance with the delirium-evaluation indicator was low (27.9% vs 21.7% in intervention vs control units; a performance finding, not validation). No reliability or accuracy check of EHR-abstracted compliance was found. The ACOVE indicator measures delirium evaluation, not delivery of prevention components. Single tertiary hospital (New York metropolitan area), post-test-only design with a nonequivalent retrospective control group.",
+  "research_opportunities": "Specify and validate EHR-computable versions of ACOVE delirium indicators; assess whether indicator compliance tracks actual screening and prevention care.",
+  "status": "extracted",
+  "extracted_by": "agent:sonnet",
+  "review": {
+    "checked_by": "agent:opus",
+    "checked_on": "2026-12-09",
+    "result": "confirmed",
+    "notes": "Checked against the PubMed abstract (PMID 28699939): population (75+, medical units), four-QI checklist, EHR extraction and 27.9% vs 21.7% delirium-evaluation compliance confirmed. No validation exists, so validations [] is correct. Full text not accessed; operational definition of the indicator remains unconfirmed."
+  }
+}

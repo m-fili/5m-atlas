@@ -1,0 +1,16 @@
+{
+  "id": "alz-net",
+  "name": "Alzheimer's Network for Treatment and Diagnostics",
+  "short_name": "ALZ-NET",
+  "source_type": "registry",
+  "steward": "Alzheimer's Association and partners",
+  "population": "Patients evaluated for or treated with new Alzheimer's therapies at participating US sites.",
+  "us_national": false,
+  "years": "2023–present",
+  "linkages": [
+    "medicare-ffs"
+  ],
+  "access": "restricted_dua",
+  "url": "https://www.alz-net.org/",
+  "status": "draft"
+}

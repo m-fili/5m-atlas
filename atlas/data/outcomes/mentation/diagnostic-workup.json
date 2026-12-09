@@ -1,0 +1,18 @@
+{
+  "id": "diagnostic-workup",
+  "domain": "mentation",
+  "category": "diagnosis",
+  "name": "Diagnostic workup",
+  "definition": "Evaluation to establish the cause of cognitive impairment, such as neuroimaging, laboratory tests, specialist visits, or amyloid and blood biomarkers.",
+  "why_it_matters": "Anti-amyloid therapy requires a confirmed diagnosis, baseline MRI and biomarker evidence, so the diagnostic workup is now the gateway to treatment. Measuring it in routine data shows who is evaluated and who is missed.",
+  "settings": [
+    "community",
+    "hospital"
+  ],
+  "m_tags": [
+    "mentation"
+  ],
+  "related_outcomes": [],
+  "research_gaps": "No validation of claims-based workup indicators (imaging, B12/TSH, neuropsychological testing CPT 96132/96136, CSF or plasma biomarker codes) against medical records was found. Published claims analyses are mostly conference abstracts without code lists, and the chart-based quality indicators have not been translated into claims.",
+  "status": "extracted"
+}

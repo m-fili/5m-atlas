@@ -1,0 +1,17 @@
+{
+  "id": "timely-diagnosis",
+  "domain": "mentation",
+  "category": "diagnosis",
+  "name": "Timely diagnosis",
+  "definition": "Whether dementia is diagnosed at an early stage, or the delay between first signs of impairment and a documented diagnosis.",
+  "why_it_matters": "Delayed or missed diagnosis postpones care planning, treatment eligibility and caregiver support, and the delay appears larger for Black and Hispanic older adults.",
+  "settings": [
+    "community"
+  ],
+  "m_tags": [
+    "mentation"
+  ],
+  "related_outcomes": [],
+  "research_gaps": "No claims-only measure of diagnostic delay has been validated against clinically adjudicated onset dates. Existing measures depend on survey algorithms that assign onset only to the year, cover fee-for-service Medicare only, and predate widespread biomarker-based diagnosis.",
+  "status": "extracted"
+}

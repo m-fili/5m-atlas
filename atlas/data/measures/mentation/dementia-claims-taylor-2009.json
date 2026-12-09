@@ -1,0 +1,385 @@
+{
+  "id": "dementia-claims-taylor-2009",
+  "outcome": "dementia",
+  "name": "CMS CCW ADRD claims algorithm (any qualifying claim, 3-year window) and its precursor",
+  "source_type": "claims",
+  "data_sources": [
+    "medicare-ffs"
+  ],
+  "settings": [
+    "community",
+    "nursing_home",
+    "hospital",
+    "post_acute"
+  ],
+  "target_population": "Medicare fee-for-service beneficiaries",
+  "developed_by": "taylor-2009",
+  "definition": {
+    "approach": [
+      "diagnosis_codes"
+    ],
+    "description": "CCW version: flag dementia if at least one eligible Medicare claim (inpatient, SNF, hospital outpatient, home health, or carrier excluding DME and ambulance; hospice not included) carries a qualifying ADRD code within a 3-year window. The Taylor 2009 precursor classified a person as having dementia if any claim in any file (inpatient, outpatient, carrier, home health, SNF, hospice, DME), primary or secondary position, carried a listed ICD-9-CM code, using 1993-2005 claims as of 12/31/2003. ICD-10-CM implementations of the CCW one-claim definition were evaluated by Bhattacharyya 2025 and Gupta 2026.",
+    "code_systems": [
+      "ICD-9-CM",
+      "ICD-10-CM"
+    ],
+    "code_list_url": null,
+    "lookback": "3 years (CCW); cumulative claims 1993-2003 (Taylor 2009)",
+    "claim_types": [
+      "inpatient",
+      "SNF",
+      "outpatient",
+      "home health",
+      "carrier",
+      "hospice (Taylor 2009 only)",
+      "DME (Taylor 2009 only)"
+    ],
+    "instrument": null
+  },
+  "validations": [
+    {
+      "citation": "taylor-2009",
+      "level": "reference",
+      "types": [
+        "criterion"
+      ],
+      "reference_standard": {
+        "type": "clinical_consensus",
+        "name": "ADAMS expert-adjudicated dementia diagnosis (in-person neuropsychological and clinical assessment)"
+      },
+      "sample": {
+        "n": 758,
+        "population": "ADAMS participants aged 71+ with linked Medicare claims",
+        "setting": "community",
+        "years": "ADAMS 2001-2003; claims 1993-2005",
+        "us_national": true
+      },
+      "metrics": [
+        {
+          "name": "sensitivity",
+          "value": 0.85,
+          "ci": null,
+          "subgroup": "weighted",
+          "quote": "estimate the sensitivity (0.86, 0.85 weighted)",
+          "location": "Results (weighted estimate; Table 1a raw 85.5%, weighted 84.8%)",
+          "label": null,
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "specificity",
+          "value": 0.89,
+          "ci": null,
+          "subgroup": "weighted",
+          "quote": "specificity (0.86, 0.89 weighted)",
+          "location": "Results (weighted; Table 1a raw 85.9%, weighted 89.2%)",
+          "label": null,
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "ppv",
+          "value": 0.56,
+          "ci": null,
+          "subgroup": "weighted",
+          "quote": "0.78 (0.56 weighted)",
+          "location": "Results (weighted; Table 1a raw 77.6%, weighted 56.0%)",
+          "label": null,
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "npv",
+          "value": 0.97,
+          "ci": null,
+          "subgroup": "weighted",
+          "quote": "0.91 (0.97 weighted)",
+          "location": "Results (weighted; Table 1a raw 91.2%, weighted 97.3%)",
+          "label": null,
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "kappa",
+          "value": 0.7,
+          "ci": null,
+          "subgroup": null,
+          "quote": "resulting in a kappa statistic of 0.70",
+          "location": "Results (unweighted)",
+          "label": null,
+          "quote_source": "full_text",
+          "check": "confirmed"
+        }
+      ],
+      "notes": "Dementia any-claim definition from earlier work; Alzheimer's disease (code 331.0) subset sensitivity 0.64 and specificity 0.95 weighted. Weighted metrics are national estimates for age 71+. 758 of 856 ADAMS participants (consented to linkage and had any Medicare claims). Algorithm differs from the later CCW flag (claim files and 3-year window). Sample included community-dwelling and nursing home residents."
+    },
+    {
+      "citation": "mccarthy-2022",
+      "level": "proxy",
+      "types": [
+        "criterion"
+      ],
+      "reference_standard": {
+        "type": "survey_algorithm",
+        "name": "HRS Langa-Kabeto-Weir cognitive status (dementia vs CIND/normal), pooled over 4 waves 2006-2012; cutpoints validated against ADAMS"
+      },
+      "sample": {
+        "n": 5315,
+        "population": "HRS 2012 respondents aged 65.5+ in Medicare FFS with 18 months before/after interview",
+        "setting": "community",
+        "years": "HRS 2012; claims 2010-2014",
+        "us_national": true
+      },
+      "metrics": [
+        {
+          "name": "sensitivity",
+          "value": 0.568,
+          "ci": [
+            0.534,
+            0.601
+          ],
+          "subgroup": null,
+          "quote": "56.8 (53.4–60.1)",
+          "location": "Table 3, CCW 3 years",
+          "label": null,
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "specificity",
+          "value": 0.923,
+          "ci": [
+            0.913,
+            0.932
+          ],
+          "subgroup": null,
+          "quote": "92.3 (91.3–93.2)",
+          "location": "Table 3, CCW 3 years",
+          "label": null,
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "ppv",
+          "value": 0.538,
+          "ci": [
+            0.494,
+            0.582
+          ],
+          "subgroup": null,
+          "quote": "53.8 (49.4–58.2)",
+          "location": "Table 3, CCW 3 years",
+          "label": null,
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "npv",
+          "value": 0.931,
+          "ci": [
+            0.923,
+            0.939
+          ],
+          "subgroup": null,
+          "quote": "93.1 (92.3–93.9)",
+          "location": "Table 3, CCW 3 years",
+          "label": null,
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "accuracy",
+          "label": null,
+          "value": 0.874,
+          "ci": null,
+          "subgroup": null,
+          "quote": "87.4%",
+          "location": "Table 3, CCW 3 years (percent agreement)",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        }
+      ],
+      "notes": "CCW algorithm as implemented in 2010-2014 ICD-9 claims; weighted to national FFS estimates; overestimated prevalence (14.5% vs 12.9% HRS). Sample included community-dwelling and nursing home residents."
+    },
+    {
+      "citation": "bhattacharyya-2025",
+      "level": "reference",
+      "types": [
+        "criterion"
+      ],
+      "reference_standard": {
+        "type": "clinical_consensus",
+        "name": "Rush Alzheimer's Disease Center annual cohort evaluation (19-test battery, neuropsychologist review, clinician/neurologist classification)"
+      },
+      "sample": {
+        "n": 5309,
+        "population": "Observations (1,869 participants) from five Rush Alzheimer's Disease Center cohorts with fee-for-service Medicare, mean age 82.9, 21.0% Black; research-based dementia prevalence 9% in the corrected analysis",
+        "setting": "community",
+        "years": "Study visits Oct 2015-Dec 2019; 3-year claims lookback before each visit (per 2026 correction)",
+        "us_national": false
+      },
+      "metrics": [
+        {
+          "name": "accuracy",
+          "label": null,
+          "value": 0.89,
+          "ci": null,
+          "subgroup": null,
+          "quote": "CCW 0.89 0.61 0.91 0.42 0.96",
+          "location": "Corrected Table 3, Overall (Correction, Alzheimers Dement 2026;22(1):e71161)",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "sensitivity",
+          "label": null,
+          "value": 0.61,
+          "ci": null,
+          "subgroup": null,
+          "quote": "CCW 0.89 0.61 0.91 0.42 0.96",
+          "location": "Corrected Table 3, Overall (Correction, Alzheimers Dement 2026;22(1):e71161)",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "specificity",
+          "label": null,
+          "value": 0.91,
+          "ci": null,
+          "subgroup": null,
+          "quote": "CCW 0.89 0.61 0.91 0.42 0.96",
+          "location": "Corrected Table 3, Overall (Correction, Alzheimers Dement 2026;22(1):e71161)",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "ppv",
+          "label": null,
+          "value": 0.42,
+          "ci": null,
+          "subgroup": null,
+          "quote": "CCW 0.89 0.61 0.91 0.42 0.96",
+          "location": "Corrected Table 3, Overall (Correction, Alzheimers Dement 2026;22(1):e71161)",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "npv",
+          "label": null,
+          "value": 0.96,
+          "ci": null,
+          "subgroup": null,
+          "quote": "CCW 0.89 0.61 0.91 0.42 0.96",
+          "location": "Corrected Table 3, Overall (Correction, Alzheimers Dement 2026;22(1):e71161)",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        }
+      ],
+      "notes": "Values are from the corrected Table 3 published in the 2026 correction notice (doi:10.1002/alz.71161), which replaced the original Table 3 after a coding error; the correction also states that a standard 3-year lookback before the index visit was used for all definitions (the original article wrongly said 1 year). Row columns are accuracy, sensitivity, specificity, PPV, NPV; no confidence intervals given. Performance was lower in older age, minoritized race, more depressive symptoms and history of stroke. CCW definition implemented with ICD-10 codes (Table 1 of the article), 1+ inpatient/SNF/HHA/HOP/carrier claim."
+    },
+    {
+      "citation": "gupta-2026",
+      "level": "proxy",
+      "types": [
+        "criterion"
+      ],
+      "reference_standard": {
+        "type": "survey_algorithm",
+        "name": "NHATS probable dementia classification (reported diagnosis, AD8 >=2, or cognitive tests 1.5 SD below mean in >=2 domains) vs possible/no dementia"
+      },
+      "sample": {
+        "n": 2204,
+        "population": "Community-dwelling NHATS 2019 (Round 9) respondents aged 65+ continuously enrolled in Medicare FFS; 259 with probable dementia",
+        "setting": "community",
+        "years": "NHATS 2019; claims 18 months before and after interview",
+        "us_national": true
+      },
+      "metrics": [
+        {
+          "name": "sensitivity",
+          "label": null,
+          "value": 0.705,
+          "ci": [
+            0.643,
+            0.766
+          ],
+          "subgroup": null,
+          "quote": "70.5 (64.3–76.6)",
+          "location": "Table 2, CCW (3 years)",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "specificity",
+          "label": null,
+          "value": 0.915,
+          "ci": [
+            0.9,
+            0.931
+          ],
+          "subgroup": null,
+          "quote": "91.5 (90.0–93.1)",
+          "location": "Table 2, CCW (3 years)",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "ppv",
+          "label": null,
+          "value": 0.422,
+          "ci": [
+            0.356,
+            0.488
+          ],
+          "subgroup": null,
+          "quote": "42.2 (35.6–48.8)",
+          "location": "Table 2, CCW (3 years)",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "npv",
+          "label": null,
+          "value": 0.973,
+          "ci": [
+            0.965,
+            0.98
+          ],
+          "subgroup": null,
+          "quote": "97.3 (96.5–98.0)",
+          "location": "Table 2, CCW (3 years)",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "other",
+          "label": "Youden index",
+          "value": 0.62,
+          "ci": [
+            0.55,
+            0.69
+          ],
+          "subgroup": null,
+          "quote": "0.62 (0.55-0.69)",
+          "location": "Table 2, CCW (3 years)",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        }
+      ],
+      "notes": "CCW one-claim definition with ICD-10 codes in a 3-year window (18 months either side of the interview). Estimates weighted to national FFS population. Reference is a survey-based classification, not clinical diagnosis. The CCW had the highest sensitivity but lowest PPV of the three algorithms compared."
+    }
+  ],
+  "limitations": "Taylor 2009 used older claims (1993-2005) and an any-claim cumulative definition that included hospice and DME claims, so it does not validate the current CCW flag exactly. Against later reference standards specificity is about 0.91-0.92 and PPV about 0.42-0.54; the one-claim rule admits rule-out diagnoses. CMS revised the CCW dementia algorithm in 2020 (2-year window, two outpatient/carrier claims), which is not the version described here. The current CCW definition (CCW-30) is a separate measure, dementia-claims-ccw30.",
+  "research_opportunities": "Direct ICD-10-era validation of the CCW flag against clinical reference standards.",
+  "status": "extracted",
+  "extracted_by": "agent:sonnet",
+  "review": {
+    "checked_by": "agent:opus",
+    "checked_on": "2026-12-09",
+    "result": "corrected",
+    "notes": "Checked against full texts of Taylor 2009, McCarthy 2022, Bhattacharyya 2025 (plus its 2026 correction) and Gupta 2026; all existing metrics confirmed. Fixed the Taylor claim-file description (it also used hospice and DME claims), added CCW percent agreement from McCarthy, and added CCW rows from the corrected Bhattacharyya Table 3 and from Gupta 2026 (NHATS)."
+  },
+  "related_citations": [
+    "bhattacharyya-2026-correction"
+  ]
+}

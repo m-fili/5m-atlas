@@ -1,0 +1,46 @@
+{
+  "id": "att-eligibility-claims-ashford-2026",
+  "outcome": "att-eligibility",
+  "name": "HRS-Medicare claims application of A4 trial medical exclusion criteria to estimate hypothetical eligibility for an anti-amyloid prevention trial",
+  "source_type": "claims",
+  "data_sources": [
+    "hrs",
+    "medicare-ffs"
+  ],
+  "settings": [
+    "community"
+  ],
+  "target_population": "HRS participants aged 67-85 on December 31, 2016 with Medicare fee-for-service Parts A and B coverage for 80% of the two prior years (n = 3695 after exclusions for missing data).",
+  "developed_by": "ashford-2026",
+  "definition": {
+    "approach": [
+      "diagnosis_codes",
+      "instrument_score",
+      "combination"
+    ],
+    "description": "Eight medical exclusion criteria from the A4 (Anti-Amyloid Treatment in Asymptomatic AD) trial were grouped into six categories (dementia, cardiovascular, diabetes, stroke, psychiatric, other current serious or chronic conditions). Conditions were operationalized with ICD-9/ICD-10 code sets from the Elixhauser comorbidity algorithms, the CMS Chronic Conditions Warehouse and HCUP Clinical Classifications Software (supplemented from icd10data.com); a condition was present with at least one inpatient claim diagnosis or the 'last two diagnoses from outpatient claim file or carrier file combined' within a 2-year lookback. Dementia used the HRS Langa-Kabeto-Weir cognitive classification. Anyone with an exclusionary condition was counted as ineligible.",
+    "code_systems": [
+      "ICD-9-CM",
+      "ICD-10-CM"
+    ],
+    "code_list_url": null,
+    "lookback": "2 years for all conditions",
+    "claim_types": [
+      "inpatient",
+      "outpatient",
+      "carrier"
+    ],
+    "instrument": null
+  },
+  "validations": [],
+  "limitations": "Applies a preclinical-AD prevention trial's medical exclusions, not approved-drug eligibility, and covers only claims-detectable conditions plus HRS dementia classification (no amyloid or imaging criteria). No validation of the claims operationalization is reported; the authors note possible underreporting or misclassification, especially for psychiatric conditions. Requires fee-for-service Medicare, so Medicare Advantage enrollees are excluded. Result for context (not a validation metric): 2742 of 3695 (74.2%) were ineligible; the text names cardiovascular conditions (1646, 44.6%) as the most common exclusion, although Table 1 shows 'other serious or chronic conditions' at 2030 (54.9%).",
+  "research_opportunities": "Combine the claims exclusion screen with HRS cognitive classification and biomarker-based prevalence to estimate population eligibility for approved anti-amyloid drugs, and validate code-based exclusions against chart review.",
+  "status": "extracted",
+  "extracted_by": "agent:sonnet",
+  "review": {
+    "checked_by": "agent:opus",
+    "checked_on": "2026-12-09",
+    "result": "corrected",
+    "notes": "Full text accessed via PMC (PMC12851896): sample, 2-year lookback, inpatient/outpatient/carrier files and 2742/3695 (74.2%) confirmed. Added the HCUP CCS code source and the HRS Langa-Kabeto-Weir dementia classification (survey-based, not claims), quoted the ambiguous 'last two diagnoses' rule, and noted the text/table discrepancy on the most common exclusion category."
+  }
+}

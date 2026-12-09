@@ -1,0 +1,80 @@
+{
+  "id": "diagnostic-workup-ehr-jennings-2016",
+  "outcome": "diagnostic-workup",
+  "name": "ACOVE-3 and PCPI dementia quality indicators (assessment and screening domain) abstracted from the medical record",
+  "source_type": "ehr",
+  "data_sources": [
+    "ehr-single-system"
+  ],
+  "settings": [
+    "community"
+  ],
+  "target_population": "Community-dwelling adults with dementia receiving care in the UCLA Alzheimer's and Dementia Care co-management program, July 2012 to July 2014 (n = 797).",
+  "developed_by": "jennings-2016",
+  "definition": {
+    "approach": [
+      "combination"
+    ],
+    "description": "Seventeen combined ACOVE-3 and PCPI indicators across assessment/screening (7), treatment (6) and counseling (4). Assessment indicators include annual cognition assessment, dementia staging, annual functional evaluation, labs (TSH, B12 and HIV/STS testing if risk factors), depression screening, behavioral symptoms screening and medication review. Trained abstractors recorded for each indicator whether the patient was eligible and whether the recommended care was documented within the first three months.",
+    "code_systems": [],
+    "code_list_url": null,
+    "lookback": "First 3 months of program enrollment",
+    "claim_types": [],
+    "instrument": "ACOVE-3 and PCPI dementia quality indicators with chart abstraction form"
+  },
+  "validations": [
+    {
+      "citation": "jennings-2016",
+      "level": "proxy",
+      "types": [
+        "reliability"
+      ],
+      "reference_standard": {
+        "type": "chart_review",
+        "name": "Independent re-abstraction of a 10% random sample of records (inter-abstractor reliability)"
+      },
+      "sample": {
+        "n": null,
+        "population": "10% random sample of the 797 UCLA dementia care program records",
+        "setting": "community",
+        "years": "2012-2014",
+        "us_national": false
+      },
+      "metrics": [
+        {
+          "name": "other",
+          "label": "Inter-abstractor percent agreement on indicator eligibility (reliability, not accuracy)",
+          "value": 0.96,
+          "ci": null,
+          "subgroup": null,
+          "quote": "Overall, 96% of all quality indicators had identical eligibility in abstracted and re-abstracted charts.",
+          "location": "Methods",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "other",
+          "label": "Inter-abstractor percent agreement on indicator pass/fail score among eligible indicators (reliability, not accuracy)",
+          "value": 0.91,
+          "ci": null,
+          "subgroup": null,
+          "quote": "Among eligible quality indicators, 91% had identical quality indicator scores in the abstracted and re-abstracted records.",
+          "location": "Methods",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        }
+      ],
+      "notes": "Inter-abstractor reliability (percent agreement) of the chart abstraction, not accuracy against a clinical reference standard; the number of re-abstracted records is not stated (10% of records). Kappa was not reported. Pass rates for context: labs (TSH, B12, HIV/STS if risk factors) 666/797 (84%); annual cognition assessment 747/793 (94%)."
+    }
+  ],
+  "limitations": "Chart-abstraction based (dementia care manager notes, first 3 months of enrollment), single program, not claims; the program is a comprehensive co-management model, so pass rates may be higher than in usual care. Neuroimaging is not among the indicators. The paper notes adherence to TSH and B12 testing was not scored the same way across earlier studies. Original ACOVE indicator development was not reviewed.",
+  "research_opportunities": "Translate these chart-based indicators into claims or EHR-structured data definitions (labs, imaging, CPT 96132/96136, specialist visits) and test agreement with chart abstraction.",
+  "status": "extracted",
+  "extracted_by": "agent:sonnet",
+  "review": {
+    "checked_by": "agent:opus",
+    "checked_on": "2026-12-09",
+    "result": "corrected",
+    "notes": "Checked against PMC full text (J Am Geriatr Soc 2016;64(8):1724-1730): 10% random re-abstraction, 96% identical eligibility and 91% identical scores confirmed verbatim; relabeled both metrics from 'accuracy' to 'other' (percent agreement, reliability). Added enrollment years 2012-2014; pass rates and abstraction window confirmed."
+  }
+}

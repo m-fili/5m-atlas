@@ -1,0 +1,123 @@
+{
+  "id": "dementia-assessment-niznik-2024",
+  "outcome": "dementia",
+  "name": "MDS 3.0 Section I active diagnosis items for Alzheimer's disease and non-Alzheimer's dementia",
+  "source_type": "assessment",
+  "data_sources": [
+    "mds-3"
+  ],
+  "settings": [
+    "nursing_home"
+  ],
+  "target_population": "Nursing home residents in Medicare- or Medicaid-certified facilities",
+  "developed_by": "niznik-2024",
+  "definition": {
+    "approach": [
+      "diagnosis_codes"
+    ],
+    "description": "Dementia flagged if the MDS 3.0 admission assessment checks Section I active diagnosis item I4200 (Alzheimer's disease) or I4800 (non-Alzheimer's dementia); Section I records active diagnoses in the last 7 days.",
+    "code_systems": [],
+    "code_list_url": null,
+    "lookback": "7-day MDS look-back (active diagnoses)",
+    "claim_types": [],
+    "instrument": "MDS 3.0 Section I active diagnoses"
+  },
+  "validations": [
+    {
+      "citation": "niznik-2024",
+      "level": "proxy",
+      "types": [
+        "criterion"
+      ],
+      "reference_standard": {
+        "type": "other",
+        "name": "MDS Cognitive Function Scale (CFS), at least mild cognitive impairment"
+      },
+      "sample": {
+        "n": 346013,
+        "population": "Non-skilled nursing facility admissions in a 20% random Medicare sample, continuous Parts A, B and D",
+        "setting": "nursing_home",
+        "years": "2018-2019",
+        "us_national": true
+      },
+      "metrics": [
+        {
+          "name": "sensitivity",
+          "label": null,
+          "value": 0.47,
+          "ci": null,
+          "subgroup": null,
+          "quote": "Active diagnosis indicators from the MDS had lower sensitivity (47.0%), but higher specificity (91.0%)",
+          "location": "Abstract",
+          "quote_source": "abstract",
+          "check": "confirmed"
+        },
+        {
+          "name": "specificity",
+          "label": null,
+          "value": 0.91,
+          "ci": null,
+          "subgroup": null,
+          "quote": "Active diagnosis indicators from the MDS had lower sensitivity (47.0%), but higher specificity (91.0%)",
+          "location": "Abstract",
+          "quote_source": "abstract",
+          "check": "confirmed"
+        }
+      ],
+      "notes": "Proxy validation: the reference is the MDS Cognitive Function Scale (any impairment), an assessment-based cognitive measure, not a clinical dementia diagnosis; the authors note CFS is not a true gold standard. Item numbers I4200/I4800 confirmed in Methods. Individually: Alzheimer's item sensitivity 10.9%, specificity 98.8%; non-Alzheimer's item 41.0% / 91.8%. 26.0% of admissions had MDS dementia indicators vs 44.7% CFS and 40.7% CCW. Values also confirmed in Results text."
+    },
+    {
+      "citation": "niznik-2025",
+      "level": "proxy",
+      "types": [
+        "criterion"
+      ],
+      "reference_standard": {
+        "type": "other",
+        "name": "MDS Cognitive Function Scale (CFS), at least mild cognitive impairment"
+      },
+      "sample": {
+        "n": 54234,
+        "population": "VA Community Living Center admissions of Veterans aged 65+ with dual VA and Medicare enrollment (n = 54,234)",
+        "setting": "nursing_home",
+        "years": "2015-2021",
+        "us_national": false
+      },
+      "metrics": [
+        {
+          "name": "sensitivity",
+          "label": null,
+          "value": 0.381,
+          "ci": null,
+          "subgroup": null,
+          "quote": "Active diagnoses from the MDS exhibited poorer sensitivity (38.1%), but higher specificity (92.0%)",
+          "location": "Abstract",
+          "quote_source": "abstract",
+          "check": "confirmed"
+        },
+        {
+          "name": "specificity",
+          "label": null,
+          "value": 0.92,
+          "ci": null,
+          "subgroup": null,
+          "quote": "Active diagnoses from the MDS exhibited poorer sensitivity (38.1%), but higher specificity (92.0%)",
+          "location": "Abstract",
+          "quote_source": "abstract",
+          "check": "confirmed"
+        }
+      ],
+      "notes": "Proxy validation against MDS CFS impairment, as in Niznik 2024. Claims/CDW CCW diagnoses: sensitivity 56.5%, specificity 80.0%. Values confirmed in abstract and Discussion of PMC11972881."
+    }
+  ],
+  "limitations": "MDS diagnosis items have not been validated against a clinical dementia diagnosis; sensitivity relative to cognitive assessment is low and depends on facility documentation. The MDS CFS itself captures impairment, not dementia diagnosis.",
+  "research_opportunities": "Validate MDS diagnosis items and CFS against clinician-adjudicated dementia in nursing home cohorts, and combine MDS with claims.",
+  "status": "extracted",
+  "extracted_by": "agent:sonnet",
+  "review": {
+    "checked_by": "agent:opus",
+    "checked_on": "2026-12-09",
+    "result": "corrected",
+    "notes": "Checked both papers' full text (PMC11323171, PMC11972881). Item numbers I4200 and I4800 are stated in Niznik 2024 Methods; lookback corrected to the 7-day active-diagnosis window. All four metrics confirmed; both validations correctly rated proxy (CFS reference)."
+  }
+}

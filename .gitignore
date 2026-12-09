@@ -1,0 +1,15 @@
+# Local tooling
+.claude/
+
+# Private working notes
+docs/notes.md
+
+# Raw literature-extraction output (superseded by atlas/data after review)
+atlas/data/_extraction/
+atlas/data/_review/archived/
+
+# OS / editor files
+desktop.ini
+Thumbs.db
+.DS_Store
+*.tmp

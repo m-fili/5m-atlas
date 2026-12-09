@@ -1,0 +1,14 @@
+{
+  "status": "draft",
+  "id": "madrc-registry",
+  "name": "Massachusetts Alzheimer's Disease Research Center patient registry",
+  "short_name": "MADRC registry",
+  "source_type": "registry",
+  "steward": "Massachusetts Alzheimer's Disease Research Center",
+  "population": "Patients with Alzheimer disease and related conditions followed longitudinally in the Massachusetts ADRC patient registry, with serial cognitive testing; hospital medical records reviewed for delirium in the published analyses.",
+  "us_national": false,
+  "years": "ADRC founded 1984; published delirium analyses use registry data from 1991-2006",
+  "linkages": [],
+  "access": "institutional",
+  "url": "https://madrc.mgh.harvard.edu/"
+}

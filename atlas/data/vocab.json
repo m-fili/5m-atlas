@@ -1,0 +1,72 @@
+{
+  "source_type": [
+    { "id": "claims", "label": "Claims", "description": "Billing records submitted to payers (e.g., Medicare, Medicaid): diagnosis, procedure, and prescription codes." },
+    { "id": "ehr", "label": "EHR", "description": "Electronic health records: structured fields (problem lists, flowsheets, orders) and clinical notes." },
+    { "id": "survey", "label": "Survey", "description": "Population surveys and cohort studies: self-report, proxy report, and performance-based cognitive tests (e.g., HRS, NHATS)." },
+    { "id": "assessment", "label": "Standardized assessments", "description": "CMS-mandated clinician-completed patient assessments: MDS 3.0 (nursing homes), OASIS (home health), IRF-PAI (inpatient rehab), LCDS (long-term care hospitals)." },
+    { "id": "registry", "label": "Registry", "description": "Disease-, treatment-, or quality-focused registries (e.g., CMS coverage-with-evidence registries, ALZ-NET)." }
+  ],
+  "setting": [
+    { "id": "community", "label": "Community", "description": "Community-dwelling older adults, including primary care and outpatient settings." },
+    { "id": "hospital", "label": "Hospital", "description": "Inpatient stays and emergency department visits." },
+    { "id": "post_acute", "label": "Post-acute", "description": "Skilled nursing facilities, inpatient rehabilitation, long-term care hospitals, and home health." },
+    { "id": "nursing_home", "label": "Nursing home", "description": "Long-stay nursing home residents." }
+  ],
+  "validation_level": [
+    { "id": "reference", "label": "Reference standard", "rank": 4, "description": "Validated against a clinical reference standard (clinical consensus diagnosis, structured chart review, or a structured clinical instrument)." },
+    { "id": "proxy", "label": "Proxy", "rank": 3, "description": "Validated against another data source, algorithm, or survey classification rather than a clinical reference standard." },
+    { "id": "face", "label": "Face/content only", "rank": 2, "description": "Only face or content validity reported (e.g., expert review of items or codes)." },
+    { "id": "none", "label": "Not validated", "rank": 1, "description": "No published US validation found." }
+  ],
+  "validation_type": [
+    { "id": "criterion", "label": "Criterion", "description": "Agreement with a reference standard measured at the same time (e.g., sensitivity, specificity)." },
+    { "id": "construct", "label": "Construct", "description": "Relates to other measures as theory predicts (convergent/discriminant associations)." },
+    { "id": "predictive", "label": "Predictive", "description": "Predicts a later outcome (e.g., incident dementia, mortality)." },
+    { "id": "content", "label": "Content", "description": "Items or codes judged to cover the construct (expert review)." },
+    { "id": "reliability", "label": "Reliability", "description": "Consistency across raters, time, or items (kappa, ICC, Cronbach's alpha)." }
+  ],
+  "reference_standard_type": [
+    { "id": "clinical_consensus", "label": "Clinical consensus diagnosis" },
+    { "id": "chart_review", "label": "Structured chart review" },
+    { "id": "structured_instrument", "label": "Structured clinical instrument" },
+    { "id": "survey_algorithm", "label": "Survey-based classification" },
+    { "id": "registry", "label": "Registry" },
+    { "id": "other", "label": "Other" }
+  ],
+  "approach": [
+    { "id": "diagnosis_codes", "label": "Diagnosis codes" },
+    { "id": "procedure_codes", "label": "Procedure codes" },
+    { "id": "prescriptions", "label": "Prescriptions" },
+    { "id": "instrument_score", "label": "Instrument score" },
+    { "id": "nlp", "label": "Natural language processing" },
+    { "id": "combination", "label": "Combination" },
+    { "id": "self_report", "label": "Self-report" },
+    { "id": "proxy_report", "label": "Proxy report" },
+    { "id": "performance_test", "label": "Performance-based test" }
+  ],
+  "metric": [
+    { "id": "sensitivity", "label": "Sensitivity", "percent": true, "description": "Share of people who truly have the condition that the measure identifies." },
+    { "id": "specificity", "label": "Specificity", "percent": true, "description": "Share of people without the condition that the measure correctly classifies as negative." },
+    { "id": "ppv", "label": "PPV", "percent": true, "description": "Positive predictive value: share of people flagged by the measure who truly have the condition." },
+    { "id": "npv", "label": "NPV", "percent": true, "description": "Negative predictive value: share of people not flagged who truly do not have the condition." },
+    { "id": "c_statistic", "label": "c-statistic", "percent": false, "description": "Area under the ROC curve; 0.5 = chance, 1.0 = perfect discrimination." },
+    { "id": "kappa", "label": "Kappa", "percent": false, "description": "Agreement beyond chance between two classifications." },
+    { "id": "icc", "label": "ICC", "percent": false, "description": "Intraclass correlation: consistency of continuous ratings." },
+    { "id": "accuracy", "label": "Accuracy", "percent": true, "description": "Share of all people classified correctly." },
+    { "id": "f1", "label": "F1", "percent": false, "description": "Harmonic mean of sensitivity and PPV." },
+    { "id": "other", "label": "Other", "percent": false, "description": "Other metric; see label." }
+  ],
+  "status": [
+    { "id": "planned", "label": "Not yet reviewed" },
+    { "id": "draft", "label": "Draft" },
+    { "id": "extracted", "label": "Unverified" },
+    { "id": "verified", "label": "Verified" }
+  ],
+  "m_tag": [
+    { "id": "mentation", "label": "Mentation" },
+    { "id": "mobility", "label": "Mobility" },
+    { "id": "medications", "label": "Medications" },
+    { "id": "multicomplexity", "label": "Multicomplexity" },
+    { "id": "matters_most", "label": "Matters most" }
+  ]
+}

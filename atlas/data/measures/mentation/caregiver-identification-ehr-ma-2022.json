@@ -1,0 +1,69 @@
+{
+  "id": "caregiver-identification-ehr-ma-2022",
+  "outcome": "caregiver-identification",
+  "name": "VA EHR home- and community-based referrals as indicators of an unpaid caregiver",
+  "source_type": "ehr",
+  "data_sources": [
+    "va-cdw"
+  ],
+  "settings": [
+    "community"
+  ],
+  "target_population": "Veterans with homemaker home health care, home-based primary care, adult day health care, respite care or veteran-directed care referrals (hospice excluded) at 8 VA medical centers, identified from the VA Corporate Data Warehouse, April 2018-October 2020.",
+  "developed_by": null,
+  "definition": {
+    "approach": [
+      "combination"
+    ],
+    "description": "In the absence of a discrete caregiver field, veterans likely to have an unpaid caregiver were selected from EHR referrals for home- and community-based supportive care; phone screening of a subset then confirmed whether a caregiver existed.",
+    "code_systems": [],
+    "code_list_url": null,
+    "lookback": null,
+    "claim_types": [],
+    "instrument": null
+  },
+  "validations": [
+    {
+      "citation": "ma-2022",
+      "level": "proxy",
+      "types": [
+        "criterion"
+      ],
+      "reference_standard": {
+        "type": "survey_algorithm",
+        "name": "Phone screening: report by the veteran, their caregiver, or another household member that an unpaid caregiver exists"
+      },
+      "sample": {
+        "n": 1367,
+        "population": "Veterans with qualifying referrals who completed phone screening (1367 of 2134 called; 12,212 flagged)",
+        "setting": "community",
+        "years": "April 2018-October 2020",
+        "us_national": false
+      },
+      "metrics": [
+        {
+          "name": "other",
+          "label": "Unpaid caregiver identification rate among completed phone screens (813/1367)",
+          "value": 0.595,
+          "ci": null,
+          "subgroup": "Veterans with completed phone screen",
+          "quote": "The identification rates of unpaid caregivers were 38.10% (813/2134) and 59.47% (813/1367) among veterans with attempted phone screens and veterans with completed phone screens, respectively.",
+          "location": "Results (Recruitment); Abstract (Results)",
+          "quote_source": "full_text",
+          "check": "corrected"
+        }
+      ],
+      "notes": "The paper reports this as an unpaid caregiver identification rate (yield), not a positive predictive value. It behaves like a lower-bound PPV of the referral flag for an unpaid caregiver: 1126/1367 (82.4%) reported any caregiver (paid or unpaid), and paid/unpaid status was undetermined for 133 caregivers. Sensitivity and specificity cannot be derived because veterans without referrals were not screened. Odds of having an unpaid caregiver were higher if married (adjusted OR 2.69, 95% CI 1.68-4.34)."
+    }
+  ],
+  "limitations": "Only a yield figure among screened veterans; 767 of 2134 called (35.9%) could not be reached and are excluded from the 59.5% figure, and the process was resource intensive. Veteran population and referral-based selection limit generalizability.",
+  "research_opportunities": "Evaluate discrete caregiver fields against survey-reported caregivers in VA and non-VA systems and estimate sensitivity and specificity.",
+  "status": "extracted",
+  "extracted_by": "agent:sonnet",
+  "review": {
+    "checked_by": "agent:opus",
+    "checked_on": "2026-12-09",
+    "result": "corrected",
+    "notes": "Checked full text (PMC XML). The 59.5% value is correct but the paper frames it as an identification rate, not PPV, so the metric was relabeled as other with a note that it is a lower-bound PPV analogue; quote replaced with the full-text sentence. Added study years (2018-2020), CDW source and hospice exclusion."
+  }
+}

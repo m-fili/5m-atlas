@@ -1,0 +1,14 @@
+{
+  "status": "draft",
+  "id": "nacc",
+  "name": "National Alzheimer's Coordinating Center Uniform Data Set",
+  "short_name": "NACC UDS",
+  "source_type": "registry",
+  "steward": "National Alzheimer's Coordinating Center (University of Washington), funded by NIA",
+  "population": "Participants evaluated at NIA-funded Alzheimer's Disease Research Centers (ADRCs) using the standardized Uniform Data Set, including the informant-completed NPI-Q; a volunteer research cohort, not population-representative.",
+  "us_national": false,
+  "years": "2005-present (UDS visits)",
+  "linkages": [],
+  "access": "registration",
+  "url": "https://naccdata.org/"
+}

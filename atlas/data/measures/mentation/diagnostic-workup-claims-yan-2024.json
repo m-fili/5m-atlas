@@ -1,0 +1,37 @@
+{
+  "id": "diagnostic-workup-claims-yan-2024",
+  "outcome": "diagnostic-workup",
+  "name": "Medicare claims-based use of neuroimaging, CSF and blood tests in the year before a new MCI, AD or other dementia diagnosis",
+  "source_type": "claims",
+  "data_sources": [
+    "medicare-ffs"
+  ],
+  "settings": [
+    "community"
+  ],
+  "target_population": "Medicare fee-for-service beneficiaries aged 67 or older newly diagnosed with MCI, Alzheimer disease or other dementia in 2015-2020 (n = 653,420).",
+  "developed_by": "yan-2024",
+  "definition": {
+    "approach": [
+      "diagnosis_codes",
+      "procedure_codes"
+    ],
+    "description": "Index date was the first MCI, AD or other dementia diagnosis in the Medicare 100% Research Identifiable Files (new diagnoses 2015-2020). Use of MRI, CT, PET, CSF and any blood tests within 1 year before the index date was described overall, by cohort (MCI, AD, other dementia) and by index year. The abstract does not give code lists, code systems, claim files or how 'any blood test' was defined.",
+    "code_systems": [],
+    "code_list_url": null,
+    "lookback": "1 year before index diagnosis",
+    "claim_types": [],
+    "instrument": null
+  },
+  "validations": [],
+  "limitations": "Poster abstract only (AAIC 2024); code lists, code systems, claim files and the definition of 'any blood test' are not reported. Authors are mostly from Roche Diagnostics. No validation of the claims-based test indicators against records was found. Pre-index testing may be done for reasons other than cognitive workup. Results for context: in the year before the index date, 71.9% had at least one blood test, 53.9% any neuroimaging, 46.4% CT, 17.7% MRI, 0.7% PET and 2.2% CSF.",
+  "research_opportunities": "Publish code lists and validate claims-based workup indicators against chart-documented cognitive evaluations; add B12, TSH and neuropsychological testing (CPT 96132/96136) indicators and separate the workup from unrelated imaging.",
+  "status": "extracted",
+  "extracted_by": "agent:sonnet",
+  "review": {
+    "checked_by": "agent:opus",
+    "checked_on": "2026-12-09",
+    "result": "corrected",
+    "notes": "Checked against the full abstract (Alzheimers Dement 2024;20(Suppl 2):e086946, PMC11715480). Population, n = 653,420, 1-year pre-index window and all percentages confirmed; removed code systems (ICD-9/10, CPT, HCPCS) and claim types (inpatient, outpatient, carrier) that the abstract does not state, and noted industry authorship."
+  }
+}

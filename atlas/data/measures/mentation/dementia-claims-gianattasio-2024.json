@@ -1,0 +1,192 @@
+{
+  "id": "dementia-claims-gianattasio-2024",
+  "outcome": "dementia",
+  "name": "NORC Dementia DataHub ADRD case definition (highly likely / likely / possible)",
+  "source_type": "claims",
+  "data_sources": [
+    "medicare-ffs",
+    "medicare-part-d",
+    "medicare-advantage-encounter"
+  ],
+  "settings": [
+    "community",
+    "nursing_home",
+    "hospital",
+    "post_acute"
+  ],
+  "target_population": "Medicare beneficiaries, FFS claims and Medicare Advantage encounters",
+  "developed_by": "gianattasio-2024",
+  "definition": {
+    "approach": [
+      "diagnosis_codes",
+      "prescriptions"
+    ],
+    "description": "Codes from a systematic review of ICD-10-CM and drug codes were grouped into 5 tiers. Highly likely ADRD: at least 2 claims or encounters on different dates with a tier 1 or 2 code. Likely ADRD: 1 claim or encounter with a tier 1 or 2 code. Possible ADRD: at least 1 claim or encounter with a tier 3-5 ICD-10-CM or NDC code (tier 5 = ADRD-targeting drug without an ADRD diagnosis), over a 3-year lookback; classification is hierarchical. Codes in any diagnosis position. The authors did not set claim-type or timing rules beyond these counts.",
+    "code_systems": [
+      "ICD-10-CM",
+      "NDC"
+    ],
+    "code_list_url": null,
+    "lookback": "3 years",
+    "claim_types": [
+      "all FFS claim files (inpatient, outpatient, carrier, SNF, home health, hospice)",
+      "MA encounters",
+      "Part D prescription drug events"
+    ],
+    "instrument": null
+  },
+  "validations": [
+    {
+      "citation": "bhattacharyya-2025",
+      "level": "reference",
+      "types": [
+        "criterion"
+      ],
+      "reference_standard": {
+        "type": "clinical_consensus",
+        "name": "Rush Alzheimer's Disease Center annual cohort evaluation (19-test battery, neuropsychologist review, clinician/neurologist classification)"
+      },
+      "sample": {
+        "n": 5309,
+        "population": "Observations (1,869 participants) from five Rush Alzheimer's Disease Center cohorts with fee-for-service Medicare, mean age 82.9, 21.0% Black; research-based dementia prevalence 9% in the corrected analysis",
+        "setting": "community",
+        "years": "Study visits Oct 2015-Dec 2019; 3-year claims lookback before each visit (per 2026 correction)",
+        "us_national": false
+      },
+      "metrics": [
+        {
+          "name": "accuracy",
+          "label": null,
+          "value": 0.9,
+          "ci": null,
+          "subgroup": null,
+          "quote": "NORC Highly Likely and Likely 0.90 0.61 0.93 0.48 0.96",
+          "location": "Corrected Table 3, Overall (Correction, Alzheimers Dement 2026;22(1):e71161)",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "sensitivity",
+          "label": null,
+          "value": 0.61,
+          "ci": null,
+          "subgroup": null,
+          "quote": "NORC Highly Likely and Likely 0.90 0.61 0.93 0.48 0.96",
+          "location": "Corrected Table 3, Overall (Correction, Alzheimers Dement 2026;22(1):e71161)",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "specificity",
+          "label": null,
+          "value": 0.93,
+          "ci": null,
+          "subgroup": null,
+          "quote": "NORC Highly Likely and Likely 0.90 0.61 0.93 0.48 0.96",
+          "location": "Corrected Table 3, Overall (Correction, Alzheimers Dement 2026;22(1):e71161)",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "ppv",
+          "label": null,
+          "value": 0.48,
+          "ci": null,
+          "subgroup": null,
+          "quote": "NORC Highly Likely and Likely 0.90 0.61 0.93 0.48 0.96",
+          "location": "Corrected Table 3, Overall (Correction, Alzheimers Dement 2026;22(1):e71161)",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "npv",
+          "label": null,
+          "value": 0.96,
+          "ci": null,
+          "subgroup": null,
+          "quote": "NORC Highly Likely and Likely 0.90 0.61 0.93 0.48 0.96",
+          "location": "Corrected Table 3, Overall (Correction, Alzheimers Dement 2026;22(1):e71161)",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        }
+      ],
+      "notes": "Values are from the corrected Table 3 published in the 2026 correction notice (doi:10.1002/alz.71161), which replaced the original Table 3 after a coding error; the correction also states that a standard 3-year lookback before the index visit was used for all definitions (the original article wrongly said 1 year). Row columns are accuracy, sensitivity, specificity, PPV, NPV; no confidence intervals given. Performance was lower in older age, minoritized race, more depressive symptoms and history of stroke. The broader NORC highly likely, likely and probably definition gave accuracy 0.86, sensitivity 0.64, specificity 0.89, PPV 0.36, NPV 0.96 (corrected Table 3). Original (uncorrected) highly likely and likely values were 0.90, 0.59, 0.94, 0.48, 0.96."
+    },
+    {
+      "citation": "gianattasio-2026",
+      "level": "proxy",
+      "types": [
+        "criterion"
+      ],
+      "reference_standard": {
+        "type": "survey_algorithm",
+        "name": "HRS Expert Model dementia probability with race/ethnicity-specific cutoffs (developed against ADAMS clinical assessments); LASSO and Modified-Hurd models also applied"
+      },
+      "sample": {
+        "n": 7901,
+        "population": "HRS 2018 respondents aged 65+ with linked Medicare FFS claims or MA encounters (Expert Model sample; represents 45.9 million people)",
+        "setting": "community",
+        "years": "HRS 2018; claims 2016-2018",
+        "us_national": true
+      },
+      "metrics": [
+        {
+          "name": "sensitivity",
+          "label": null,
+          "value": 0.5,
+          "ci": [
+            0.46,
+            0.53
+          ],
+          "subgroup": null,
+          "quote": "Overall 50 (46-53) 97 (96-97) 91 (91-92)",
+          "location": "Table 1, likely-or-higher dementia, overall",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "specificity",
+          "label": null,
+          "value": 0.97,
+          "ci": [
+            0.96,
+            0.97
+          ],
+          "subgroup": null,
+          "quote": "Overall 50 (46-53) 97 (96-97) 91 (91-92)",
+          "location": "Table 1, likely-or-higher dementia, overall",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "accuracy",
+          "label": null,
+          "value": 0.91,
+          "ci": [
+            0.91,
+            0.92
+          ],
+          "subgroup": null,
+          "quote": "Overall 50 (46-53) 97 (96-97) 91 (91-92)",
+          "location": "Table 1, likely-or-higher dementia, overall",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        }
+      ],
+      "notes": "Reference is a survey-based probabilistic classification, not a clinical diagnosis. Table 1 columns are sensitivity, specificity, accuracy (95% CI), in percent. Sensitivity was 52% in FFS vs 46% in Medicare Advantage (specificity 97% in both). Possible-or-higher definition: sensitivity 58%, specificity 93%, accuracy 89% in Table 1 (text says 59%). PPV and NPV deliberately omitted by the authors. Results with LASSO and Modified-Hurd HRS models are also reported. Performance varied by census division and urbanicity."
+    }
+  ],
+  "limitations": "The 2024 definition paper states it needs validation against clinical methods. Accuracy so far comes from Rush cohorts and a survey-algorithm reference (HRS); sensitivity is about 0.5-0.6 with high specificity, so undiagnosed cases are missed. The possible tier mixes less specific diagnosis codes with drug codes.",
+  "research_opportunities": "Validate against clinician-adjudicated cohorts beyond Rush, estimate PPV for the possible tier, and use known error rates for misclassification correction in surveillance.",
+  "status": "extracted",
+  "extracted_by": "agent:sonnet",
+  "review": {
+    "checked_by": "agent:opus",
+    "checked_on": "2026-12-09",
+    "result": "corrected",
+    "notes": "Definition confirmed against Gianattasio 2024 full text; Gianattasio 2026 (HRS Expert Model) metrics confirmed verbatim. Bhattacharyya 2025 values replaced with the corrected Table 3 from the 2026 correction notice (sensitivity 0.61, specificity 0.93)."
+  },
+  "related_citations": [
+    "bhattacharyya-2026-correction"
+  ]
+}

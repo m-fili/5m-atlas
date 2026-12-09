@@ -1,0 +1,16 @@
+{
+  "id": "oasis",
+  "name": "Outcome and Assessment Information Set",
+  "short_name": "OASIS",
+  "source_type": "assessment",
+  "steward": "CMS",
+  "population": "Adult patients of Medicare-certified home health agencies.",
+  "us_national": true,
+  "years": "2000s–present",
+  "linkages": [
+    "medicare-ffs"
+  ],
+  "access": "restricted_dua",
+  "url": "https://resdac.org/",
+  "status": "draft"
+}

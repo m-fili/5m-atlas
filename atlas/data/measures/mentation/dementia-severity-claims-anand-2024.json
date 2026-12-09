@@ -1,0 +1,101 @@
+{
+  "id": "dementia-severity-claims-anand-2024",
+  "outcome": "dementia-severity",
+  "name": "Claims-based model for severe dementia (LASSO logistic regression)",
+  "source_type": "claims",
+  "data_sources": [
+    "medicare-ffs",
+    "medicare-part-d",
+    "mds-3",
+    "oasis"
+  ],
+  "settings": [
+    "nursing_home",
+    "post_acute"
+  ],
+  "target_population": "Medicare beneficiaries aged 65+ with a CCW dementia diagnosis in 2 or more distinct care settings who have an MDS or OASIS assessment",
+  "developed_by": "anand-2024",
+  "definition": {
+    "approach": [
+      "combination"
+    ],
+    "description": "LASSO-selected logistic regression on age, sex, race, region, the Kim CFI and its 93 components, ATC medication classes and health care use over the 365 days before index (278 candidate predictors per Methods; Results says 266, of which 191 were selected) to predict severe dementia, defined as MDS CFS = 4 or OASIS moderate-to-severe cognitive impairment plus dependence in dressing, bathing and toileting and at least one advanced ADL, within 90 days after the index MDS/OASIS assessment. Cohort requires CCW dementia diagnoses in 2 or more distinct settings, age 65+, and 365 days of Part A/B/D enrollment (excludes Parkinson disease, post-stroke paresis, hip fracture).",
+    "code_systems": [
+      "ICD-9-CM",
+      "ICD-10-CM",
+      "CPT",
+      "HCPCS",
+      "ATC"
+    ],
+    "code_list_url": null,
+    "lookback": "365 days",
+    "claim_types": [],
+    "instrument": null
+  },
+  "validations": [
+    {
+      "citation": "anand-2024",
+      "level": "proxy",
+      "types": [
+        "criterion"
+      ],
+      "reference_standard": {
+        "type": "other",
+        "name": "Severe dementia derived from MDS CFS (=4) or OASIS cognitive item plus ADL dependency within 90 days after index"
+      },
+      "sample": {
+        "n": 254410,
+        "population": "Medicare beneficiaries with dementia linked to MDS/OASIS (30% random holdout used for validation)",
+        "setting": "nursing_home",
+        "years": "2014-2018 (index MDS/OASIS assessments)",
+        "us_national": true
+      },
+      "metrics": [
+        {
+          "name": "c_statistic",
+          "label": null,
+          "value": 0.8,
+          "ci": null,
+          "subgroup": "internal validation set",
+          "quote": "The AUROC of our primary model, without SMOTE, was 0.81 in the training and 0.80 in the validation set.",
+          "location": "Abstract",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "sensitivity",
+          "label": null,
+          "value": 0.77,
+          "ci": null,
+          "subgroup": "Youden cut point, unbalanced validation set",
+          "quote": "In the validation set at the optimized Youden Index, the model had a sensitivity of 0.77 and specificity of 0.70.",
+          "location": "Abstract",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "specificity",
+          "label": null,
+          "value": 0.7,
+          "ci": null,
+          "subgroup": "Youden cut point, unbalanced validation set",
+          "quote": "In the validation set at the optimized Youden Index, the model had a sensitivity of 0.77 and specificity of 0.70.",
+          "location": "Abstract",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        }
+      ],
+      "notes": "Internal split-sample validation only (70/30); 17,907 (7.0%) had severe dementia (n is the full cohort). Optimal Youden cut at predicted risk >=0.07; AUPRC 0.24; Hosmer-Lemeshow chi2 48.26, p<0.001. SMOTE-balanced validation reported AUROC 0.83, sensitivity 0.79, specificity 0.74, PPV 0.75, NPV 0.78 (not representative of true prevalence). Setting mixes nursing home (MDS) and home health (OASIS). Reference is an MDS/OASIS-derived definition, hence proxy."
+    }
+  ],
+  "limitations": "Reference standard is an MDS/OASIS-derived definition not designed to stage dementia, and the cohort is limited to people with an MDS or OASIS assessment, so generalizability to community-dwelling beneficiaries without assessments is unknown. No external validation or clinician staging.",
+  "research_opportunities": "External validation in community cohorts with CDR/FAST staging (e.g., NHATS, HRS-HCAP) and over time; calibration across care settings.",
+  "status": "extracted",
+  "extracted_by": "agent:sonnet",
+  "review": {
+    "checked_by": "agent:opus",
+    "checked_on": "2026-12-09",
+    "result": "corrected",
+    "notes": "Full text (PMC11368613) read; AUROC 0.80, sens 0.77, spec 0.70 confirmed verbatim. Added medicare-part-d (Part D enrollment and medication predictors) and clarified the outcome definition; noted the paper's internal 278 vs 266 candidate-predictor inconsistency."
+  }
+}

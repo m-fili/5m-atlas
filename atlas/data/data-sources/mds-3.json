@@ -1,0 +1,16 @@
+{
+  "id": "mds-3",
+  "name": "Minimum Data Set 3.0",
+  "short_name": "MDS 3.0",
+  "source_type": "assessment",
+  "steward": "CMS",
+  "population": "All residents of Medicare- or Medicaid-certified nursing homes, assessed at admission, quarterly, and at discharge.",
+  "us_national": true,
+  "years": "2010–present",
+  "linkages": [
+    "medicare-ffs"
+  ],
+  "access": "restricted_dua",
+  "url": "https://resdac.org/",
+  "status": "draft"
+}

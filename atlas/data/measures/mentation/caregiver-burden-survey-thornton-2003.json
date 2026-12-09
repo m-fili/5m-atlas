@@ -1,0 +1,198 @@
+{
+  "id": "caregiver-burden-survey-thornton-2003",
+  "outcome": "caregiver-burden",
+  "name": "Modified Caregiver Strain Index (MCSI, 13 items)",
+  "source_type": "survey",
+  "data_sources": [],
+  "settings": [
+    "community",
+    "hospital"
+  ],
+  "target_population": "Family caregivers of older adults and persons with dementia, including at hospital discharge.",
+  "developed_by": "thornton-2003",
+  "definition": {
+    "approach": [
+      "instrument_score"
+    ],
+    "description": "A 13-item self-report index adapted from Robinson's original Caregiver Strain Index (CSI) for contemporary long-term family caregivers. Items cover strain domains such as physical, emotional, financial, work and family adjustment; higher totals indicate more strain. The NSOC Caregiver Strain Scale was aligned to the CSI conceptually but is a separate measure.",
+    "code_systems": [],
+    "code_list_url": null,
+    "lookback": null,
+    "claim_types": [],
+    "instrument": "Modified Caregiver Strain Index (Thornton and Travis 2003)"
+  },
+  "validations": [
+    {
+      "citation": "thornton-2003",
+      "level": "proxy",
+      "types": [
+        "reliability"
+      ],
+      "reference_standard": {
+        "type": "other",
+        "name": "No external reference standard; internal consistency and two-week test-retest"
+      },
+      "sample": {
+        "n": 158,
+        "population": "Family caregivers of long-term care recipients, average age 61 years; minority caregivers 25% of sample",
+        "setting": "community",
+        "years": null,
+        "us_national": false
+      },
+      "metrics": [
+        {
+          "name": "other",
+          "label": "Cronbach's alpha",
+          "value": 0.9,
+          "ci": null,
+          "subgroup": null,
+          "quote": "The Modified CSI has slightly better internal reliability (alpha =.90) than the original Index, as reported in 1983 (alpha =.86).",
+          "location": "Abstract (Results)",
+          "quote_source": "abstract",
+          "check": "confirmed"
+        },
+        {
+          "name": "other",
+          "label": "Two-week test-retest reliability coefficient",
+          "value": 0.88,
+          "ci": null,
+          "subgroup": null,
+          "quote": "The two-week test-retest reliability is.88.",
+          "location": "Abstract (Results)",
+          "quote_source": "abstract",
+          "check": "confirmed"
+        }
+      ],
+      "notes": "Original developer study of the modified index (University of North Carolina at Charlotte). The abstract does not state the test-retest sample size (a secondary description gives 53, not verified) or the study state."
+    },
+    {
+      "citation": "kuzmik-2023",
+      "level": "proxy",
+      "types": [
+        "construct"
+      ],
+      "reference_standard": {
+        "type": "other",
+        "name": "Zarit Burden Interview, HADS anxiety and HADS depression subscales (self-reported concurrent measures)"
+      },
+      "sample": {
+        "n": 423,
+        "population": "Family caregivers of hospitalized persons with dementia, 279 non-Hispanic White and 144 non-Hispanic Black (Table 1)",
+        "setting": "hospital",
+        "years": null,
+        "us_national": false
+      },
+      "metrics": [
+        {
+          "name": "other",
+          "label": "CFI, two-factor model",
+          "value": 0.915,
+          "ci": null,
+          "subgroup": null,
+          "quote": "The two-factor model showed better model fit, but RMSEA was still high: CFI = 0.915, RMSEA = 0.084, and SRMR = 0.029.",
+          "location": "Results / Table 2",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "other",
+          "label": "RMSEA, two-factor model",
+          "value": 0.084,
+          "ci": null,
+          "subgroup": null,
+          "quote": "The two-factor model showed better model fit, but RMSEA was still high: CFI = 0.915, RMSEA = 0.084, and SRMR = 0.029.",
+          "location": "Results / Table 2",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "other",
+          "label": "Standardized regression coefficient (beta), MCSI score on ZBI burden",
+          "value": 0.77,
+          "ci": null,
+          "subgroup": null,
+          "quote": "and ZBI (β = .77, t = 23.95(418), p<.001)",
+          "location": "Results (Concurrent Validity); Table 4",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        }
+      ],
+      "notes": "Participants were family caregivers of hospitalized persons with dementia from six medical units in three Pennsylvania hospitals (Methods; the Limitations paragraph says four hospitals), baseline data from a cluster randomized trial. A modified two-factor model had acceptable fit (CFI = 0.932, RMSEA = 0.076, SRMR = 0.027) and was invariant across race. Associations with HADS-A (beta .57) and HADS-D (beta .54) are standardized regression coefficients adjusted for caregiver characteristics, not correlations. The paper does not report its own alpha."
+    },
+    {
+      "citation": "pereira-osorio-2024",
+      "level": "proxy",
+      "types": [
+        "construct"
+      ],
+      "reference_standard": {
+        "type": "other",
+        "name": "PHQ-9, GAD-2 and Care Ecosystem caregiver self-efficacy ratings (self-reported concurrent measures)"
+      },
+      "sample": {
+        "n": 153,
+        "population": "Dyads of persons with dementia and caregivers (88 White, 65 Black) enrolled January-July 2023 at one site (Ochsner Health, New Orleans, Louisiana) of the Care Ecosystem program",
+        "setting": "community",
+        "years": "2023 (January-July)",
+        "us_national": false
+      },
+      "metrics": [
+        {
+          "name": "other",
+          "label": "Pearson correlation of MCSI total with PHQ-9, White caregivers",
+          "value": 0.67,
+          "ci": null,
+          "subgroup": "White caregivers",
+          "quote": "Total MCSI scores were positively correlated with concurrent measures like the PHQ-9 (White: r = 0.67, Black: r = 0.54) and the GAD-2 (White: r = 0.47, Black: r = 0.4), and negatively correlated with self-efficacy ratings (White: r = -0.54, Black: r = -0.55), with a p < .001 for all validity analysis.",
+          "location": "Abstract (Results); Results text",
+          "quote_source": "abstract",
+          "check": "corrected"
+        },
+        {
+          "name": "other",
+          "label": "Pearson correlation of MCSI total with PHQ-9, Black caregivers",
+          "value": 0.54,
+          "ci": null,
+          "subgroup": "Black caregivers",
+          "quote": "Total MCSI scores were positively correlated with concurrent measures like the PHQ-9 (White: r = 0.67, Black: r = 0.54) and the GAD-2 (White: r = 0.47, Black: r = 0.4), and negatively correlated with self-efficacy ratings (White: r = -0.54, Black: r = -0.55), with a p < .001 for all validity analysis.",
+          "location": "Abstract (Results); Results text",
+          "quote_source": "abstract",
+          "check": "corrected"
+        },
+        {
+          "name": "other",
+          "label": "Pearson correlation of MCSI total with self-efficacy, White caregivers",
+          "value": -0.54,
+          "ci": null,
+          "subgroup": "White caregivers",
+          "quote": "Total MCSI scores were positively correlated with concurrent measures like the PHQ-9 (White: r = 0.67, Black: r = 0.54) and the GAD-2 (White: r = 0.47, Black: r = 0.4), and negatively correlated with self-efficacy ratings (White: r = -0.54, Black: r = -0.55), with a p < .001 for all validity analysis.",
+          "location": "Abstract (Results); Results text",
+          "quote_source": "abstract",
+          "check": "confirmed"
+        },
+        {
+          "name": "other",
+          "label": "Pearson correlation of MCSI total with self-efficacy, Black caregivers",
+          "value": -0.55,
+          "ci": null,
+          "subgroup": "Black caregivers",
+          "quote": "Total MCSI scores were positively correlated with concurrent measures like the PHQ-9 (White: r = 0.67, Black: r = 0.54) and the GAD-2 (White: r = 0.47, Black: r = 0.4), and negatively correlated with self-efficacy ratings (White: r = -0.54, Black: r = -0.55), with a p < .001 for all validity analysis.",
+          "location": "Abstract (Results); Results text",
+          "quote_source": "abstract",
+          "check": "confirmed"
+        }
+      ],
+      "notes": "Factor structure differed by race (3-factor model supported; loadings varied). PHQ-9 correlations are reported in the abstract and Results (White r = 0.67, Black r = 0.54); the r = 0.4 previously attributed to the PHQ-9 is the GAD-2 correlation in Black caregivers. GAD-2: White r = 0.47, Black r = 0.4. The paper cites the original MCSI alpha 0.90 and test-retest 0.88; the only alpha computed in this sample is for the self-efficacy scale (0.75)."
+    }
+  ],
+  "limitations": "Reliability evidence comes from one modest sample and two later studies of dementia caregivers show factor structure that is unstable across race and setting (two factors vs three). No criterion validation against a clinical reference standard; cut-offs for high strain are not established in the evidence found. Not collected in NHATS/NSOC.",
+  "research_opportunities": "Establish validated cut-offs, predictive validity for institutionalization and caregiver outcomes, and measurement invariance across more diverse US samples; compare directly with the NSOC Caregiver Strain Scale.",
+  "status": "extracted",
+  "extracted_by": "agent:sonnet",
+  "review": {
+    "checked_by": "agent:opus",
+    "checked_on": "2026-12-09",
+    "result": "corrected",
+    "notes": "Thornton abstract and Kuzmik full text (PMC XML) confirm all stored values. Pereira-Osorio: abstract (PubMed and PMC) plus PMC article text resolve the PHQ-9 discrepancy (0.67/0.54; 0.4 was GAD-2), so PHQ-9 metrics were added and the self-efficacy quotes replaced with the full verbatim abstract sentence; site, n by race and 2023 dates confirmed. Reference-standard type changed to other for both concurrent-validity studies because the comparators are self-report scales."
+  }
+}

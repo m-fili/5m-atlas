@@ -1,0 +1,46 @@
+{
+  "id": "att-eligibility-claims-stettenbauer-2024",
+  "outcome": "att-eligibility",
+  "name": "Claims plus MDS application of lecanemab FDA-label criteria to Medicare skilled nursing facility (SNF) admissions with MCI or Alzheimer disease",
+  "source_type": "claims",
+  "data_sources": [
+    "medicare-ffs",
+    "mds-3",
+    "medicare-part-d"
+  ],
+  "settings": [
+    "post_acute"
+  ],
+  "target_population": "Medicare fee-for-service beneficiaries aged 50 or older newly admitted to a SNF in 2019 with a diagnosis of Alzheimer disease (AD) or mild cognitive impairment (MCI), in a 20% random sample.",
+  "developed_by": "stettenbauer-2024",
+  "definition": {
+    "approach": [
+      "diagnosis_codes",
+      "instrument_score",
+      "combination"
+    ],
+    "description": "Newly admitted SNF patients in 2019 were identified from a 20% random sample of Medicare fee-for-service claims linked to the MDS 3.0 (age 50 or older; continuous Parts A, B and D enrollment in the prior year). AD and MCI were identified from ICD-10 G30.0 and G31.84 in principal and first secondary positions in the MDS, MEDPAR and Carrier files. Mild impairment was defined with the MDS Cognitive Function Scale (scores 3-4, moderate to severe, excluded), and MRI contraindications (e.g., pacemaker, implantable cardiac defibrillator, cochlear implant) were identified from diagnosis and procedure codes in the 3 years before admission. Patients meeting these FDA-label-derived criteria were counted as potential lecanemab candidates. Part D claims were used to describe medications (including anticoagulants) but not as an exclusion.",
+    "code_systems": [
+      "ICD-10-CM",
+      "ICD-10-PCS"
+    ],
+    "code_list_url": null,
+    "lookback": "3 years before admission for MRI contraindications; 1 year continuous Parts A, B and D enrollment before admission",
+    "claim_types": [
+      "inpatient",
+      "carrier"
+    ],
+    "instrument": "MDS 3.0 Cognitive Function Scale"
+  },
+  "validations": [],
+  "limitations": "Not validated against clinical data. The authors note the claims lack patient-level biomarker (amyloid) data and confirmation of MRI compatibility, and they describe eligible patients as potential candidates. Only FDA-label criteria were applied, not the Appropriate Use Recommendations; anticoagulant use was not an exclusion. The files used for MRI contraindications are not specified. Result for context (not a validation metric): 32,133 SNF patients had MCI or AD; 10,085 (31%) remained after exclusions. The text reports 1119 MRI-contraindicated patients in the Methods and 1199 in the Results (Results figure matches the final total).",
+  "research_opportunities": "Validate claims/MDS code lists for amyloid-eligibility components against chart review, and extend the approach to community-dwelling Medicare beneficiaries using Appropriate Use Recommendation criteria.",
+  "status": "extracted",
+  "extracted_by": "agent:sonnet",
+  "review": {
+    "checked_by": "agent:opus",
+    "checked_on": "2026-12-09",
+    "result": "corrected",
+    "notes": "Full text accessed via PMC (PMC11560539): sample, codes, CFS rule, 3-year MRI lookback, 32,133, 10,085 (31%) and the 1119/1199 inconsistency confirmed. Removed the 'upper bound' wording (not the authors'), clarified Part D was descriptive only, and set setting to post_acute (newly admitted SNF patients)."
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "id": "delirium-assessment-kosar-2017",
+  "outcome": "delirium",
+  "name": "MDS 3.0 Section C CAM-based delirium indicator",
+  "source_type": "assessment",
+  "data_sources": [
+    "mds-3"
+  ],
+  "settings": [
+    "nursing_home",
+    "post_acute"
+  ],
+  "target_population": "Residents of Medicare/Medicaid-certified nursing facilities, including new post-acute admissions (assessed at admission and periodically).",
+  "developed_by": null,
+  "definition": {
+    "approach": [
+      "instrument_score"
+    ],
+    "description": "Since October 2010 MDS 3.0 includes CAM-adapted items scored by nursing assessors after the Brief Interview for Mental Status: acute onset or fluctuating course, inattention, and either disorganized thinking or altered level of consciousness. Delirium is flagged when the CAM algorithm is met.",
+    "code_systems": [],
+    "code_list_url": null,
+    "lookback": "Assessment reference period (about 7 days)",
+    "claim_types": [],
+    "instrument": "MDS 3.0 Section C delirium (CAM) items"
+  },
+  "validations": [
+    {
+      "citation": "kosar-2017",
+      "level": "none",
+      "types": [
+        "predictive"
+      ],
+      "reference_standard": {
+        "type": "other",
+        "name": "None (no comparison with a delirium reference standard); association with 30-day mortality and discharge outcomes only"
+      },
+      "sample": {
+        "n": 5588702,
+        "population": "Individuals aged 65+ admitted to US Medicare/Medicaid-certified nursing homes for post-acute care without prior nursing home residence, 2011-2014",
+        "setting": "nursing_home",
+        "years": "2011-2014",
+        "us_national": true
+      },
+      "metrics": [
+        {
+          "name": "other",
+          "label": "Adjusted relative risk of 30-day mortality, delirium vs none",
+          "value": 2.27,
+          "ci": [
+            2.24,
+            2.3
+          ],
+          "subgroup": null,
+          "quote": "Mortality within 30 days of PAC admission was observed in 16.3% of patients with delirium and 5.8% of patients without delirium (aRR=2.27, CI=2.24–2.30).",
+          "location": "Abstract (also Results and Table 2)",
+          "quote_source": "abstract",
+          "check": "confirmed"
+        }
+      ],
+      "notes": "Not a measurement validation: the only evidence is that MDS-CAM delirium predicts 30-day mortality (and readmission, discharge home, functional improvement), i.e., predictive validity with no reference standard, so level is 'none'. Delirium rate 4.3% (a prevalence, not a validation metric). The authors themselves state the primary limitation is 'the seemingly low sensitivity of the MDS-based CAM diagnosis' compared with about 15% delirium by research CAM in Boston-area post-acute facilities (Marcantonio et al.). No study comparing MDS 3.0 CAM items with an independent clinical delirium diagnosis was identified by the extractor; not independently searched in this review."
+    }
+  ],
+  "limitations": "No published criterion validation against clinician-diagnosed or research-CAM delirium was found. Kosar et al. report 4.3% delirium at PAC admission versus about 15% by research CAM in a prior Boston-area PAC study, and conclude MDS-based CAM likely misses cases (MDS assessors are not trained to research standards and adherence to the scoring protocol is unknown); it may preferentially capture more severe delirium. Applies only to nursing facility residents with an MDS assessment.",
+  "research_opportunities": "Validation of MDS 3.0 CAM items against research CAM or chart review in SNFs; linkage to hospital delirium records; examination of facility variation in screening.",
+  "status": "extracted",
+  "extracted_by": "agent:sonnet",
+  "review": {
+    "checked_by": "agent:opus",
+    "checked_on": "2026-12-09",
+    "result": "corrected",
+    "notes": "Checked against PubMed abstract and PMC full text (PMC5515080): n, years, aRR 2.27 (2.24-2.30) and quote confirmed. Level kept 'none' with type 'predictive' (outcome association, no reference standard); notes and limitations rewritten to reflect the authors' own statement of low sensitivity (vs ~15% research-CAM rate) instead of the unsourced 10-30% expectation."
+  }
+}

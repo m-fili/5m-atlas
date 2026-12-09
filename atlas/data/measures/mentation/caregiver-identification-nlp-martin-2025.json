@@ -1,0 +1,92 @@
+{
+  "id": "caregiver-identification-nlp-martin-2025",
+  "outcome": "caregiver-identification",
+  "name": "EHR known contacts plus NLP of notes and portal messages to find caregiver names",
+  "source_type": "ehr",
+  "data_sources": [
+    "ehr-single-system"
+  ],
+  "settings": [
+    "community"
+  ],
+  "target_population": "People living with dementia with behavioral disturbances aged 60 and older enrolled in Kaiser Permanente Colorado, 2020-2022.",
+  "developed_by": null,
+  "definition": {
+    "approach": [
+      "nlp",
+      "combination"
+    ],
+    "description": "Caregiver names are taken from structured known-contact fields, then name-matched in unstructured notes and patient portal messages, and finally an NLP entity model identifies additional names near caregiver terms that are not listed as contacts.",
+    "code_systems": [],
+    "code_list_url": null,
+    "lookback": null,
+    "claim_types": [],
+    "instrument": null
+  },
+  "validations": [
+    {
+      "citation": "martin-2025",
+      "level": "proxy",
+      "types": [
+        "criterion"
+      ],
+      "reference_standard": {
+        "type": "chart_review",
+        "name": "Manual annotation by 4 study team members of person-name entities (any person: caregiver, patient or provider) in a random sample of 200 full-text palliative care notes"
+      },
+      "sample": {
+        "n": null,
+        "population": "200 manually annotated palliative care notes from the KPCO dementia cohort (cohort n=789); train/test split not reported",
+        "setting": "community",
+        "years": "January 2020-November 2022",
+        "us_national": false
+      },
+      "metrics": [
+        {
+          "name": "f1",
+          "label": null,
+          "value": 0.85,
+          "ci": null,
+          "subgroup": "Person-name entity recognition (not caregiver status); F1",
+          "quote": "The natural language processing model identified 7556 “new” names in the unstructured EHR text containing caregiver terms among 99% of the cohort with high accuracy and reliability (F1-score=.85; precision=.89; recall=.82).",
+          "location": "Abstract (Results)",
+          "quote_source": "abstract",
+          "check": "confirmed"
+        },
+        {
+          "name": "ppv",
+          "label": null,
+          "value": 0.89,
+          "ci": null,
+          "subgroup": "Person-name entity recognition (not caregiver status); precision",
+          "quote": "(F1-score=.85; precision=.89; recall=.82)",
+          "location": "Abstract (Results)",
+          "quote_source": "abstract",
+          "check": "confirmed"
+        },
+        {
+          "name": "sensitivity",
+          "label": null,
+          "value": 0.82,
+          "ci": null,
+          "subgroup": "Person-name entity recognition (not caregiver status); recall",
+          "quote": "(F1-score=.85; precision=.89; recall=.82)",
+          "location": "Abstract (Results)",
+          "quote_source": "abstract",
+          "check": "confirmed"
+        }
+      ],
+      "notes": "The F1, precision and recall evaluate the spaCy model's recognition of any person name (caregiver, patient or provider) in notes against manual annotation; they do not measure whether identified people are caregivers. Size of the test set was not reported. Known-contact name matching was checked in 100 notes: all 50 notes with an algorithm-identified known contact were verified, and 1 of 50 notes without a match contained a known contact's name. 95% of the cohort (749 of 789) had at least 1 known contact in structured fields (prevalence, not validation). Graded proxy (lead decision): the annotation reference labeled any person name in notes, so the metrics validate name recognition rather than caregiver identification itself."
+    }
+  ],
+  "limitations": "Single US health system (Kaiser Permanente Colorado). The reported accuracy is for person-name recognition, not caregiver identification; identified names were not validated against caregiver self-report or a survey of actual caregiving, and many may be non-caregivers.",
+  "research_opportunities": "External validation across health systems; comparison against survey-confirmed caregivers; linking identified caregivers to portal proxy use.",
+  "status": "extracted",
+  "extracted_by": "agent:sonnet",
+  "review": {
+    "checked_by": "agent:opus",
+    "checked_on": "2026-12-09",
+    "result": "corrected",
+    "notes": "Checked full text (PMC XML): US (KPCO), cohort 789, F1 .85, precision .89, recall .82 confirmed. Clarified that the reference standard is annotation of any person name in 200 palliative care notes, so the metrics validate name recognition rather than caregiver identification; level left as reference but flagged for human review. Level changed from reference to proxy by the lead reviewer."
+  }
+}

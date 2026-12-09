@@ -1,0 +1,81 @@
+{
+  "id": "dementia-severity-assessment-thomas-2017",
+  "outcome": "dementia-severity",
+  "name": "MDS 3.0 Cognitive Function Scale (CFS)",
+  "source_type": "assessment",
+  "data_sources": [
+    "mds-3"
+  ],
+  "settings": [
+    "nursing_home",
+    "post_acute"
+  ],
+  "target_population": "Nursing home residents (long-stay and post-acute SNF admissions) with an MDS 3.0 assessment",
+  "developed_by": "thomas-2017",
+  "definition": {
+    "approach": [
+      "instrument_score"
+    ],
+    "description": "Four-level hierarchical scale (intact, mildly, moderately, severely impaired) combining the resident-interview BIMS score when completed with the staff-assessed Cognitive Performance Scale (CPS) when the BIMS is not completed. Intact = BIMS 13-15; mild = BIMS 8-12 or CPS 0-2; moderate = BIMS 0-7 or CPS 3-4; severe = no BIMS and CPS 5-6 (as stated by the authors).",
+    "code_systems": [],
+    "code_list_url": null,
+    "lookback": "Current MDS assessment",
+    "claim_types": [],
+    "instrument": "BIMS and staff cognitive items in MDS 3.0 Section C, with CPS algorithm"
+  },
+  "validations": [
+    {
+      "citation": "thomas-2017",
+      "level": "proxy",
+      "types": [
+        "construct"
+      ],
+      "reference_standard": {
+        "type": "other",
+        "name": "MDS 2.0 Cognitive Performance Scale and concurrent MDS 3.0 measures (ADL, communication, wandering)"
+      },
+      "sample": {
+        "n": 688511,
+        "population": "Residents with MDS 2.0 (Jul-Aug 2010) and MDS 3.0 within 100 days",
+        "setting": "nursing_home",
+        "years": "2010 (MDS 2.0 Jul-Aug 2010; MDS 3.0 within 100 days, Oct-Dec 2010); distribution cohorts 2011-2012",
+        "us_national": true
+      },
+      "metrics": [
+        {
+          "name": "other",
+          "label": "Correlation of MDS 2.0 CPS with MDS 3.0 CFS (type not specified)",
+          "value": 0.72,
+          "ci": null,
+          "subgroup": null,
+          "quote": "CPS scores on the MDS 2.0 were highly correlated with individuals' MDS 3.0 CFS scores (r=0.72, P <.001; Table 2).",
+          "location": "Results (cohort with MDS 2.0 and MDS 3.0)",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "other",
+          "label": "Correlation of MDS 3.0 CFS with MDS 3.0 ADL scale score (MDS 2.0 CPS with ADL: r=0.455)",
+          "value": 0.457,
+          "ci": null,
+          "subgroup": null,
+          "quote": "The new MDS 3.0 CFS score is similarly correlated with residents' ADL scale scores (r=0.457, p<.001).",
+          "location": "Results",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        }
+      ],
+      "notes": "Construct validity only: compared with the prior MDS 2.0 CPS (another MDS-derived scale) and concurrent MDS 3.0 function/behavior items, so level is proxy, not reference. Not validated against a clinical cognitive test or dementia diagnosis; the authors call for testing against MMSE, MoCA or SLUMS. CFS distribution: long-stay 28% intact, 22% mild, 33% moderate, 17% severe (n=941,077); admissions 56%/23%/17%/4% (n=2,066,580). 72% of residents with MDS 2.0 CPS 5-6 were rated CFS severe."
+    }
+  ],
+  "limitations": "Validation is construct-only and against another MDS-derived scale; sensitivity to non-standard MDS administration is unknown. Applies only to nursing home residents, and impairment category names are not equivalent to clinical dementia stages.",
+  "research_opportunities": "Validate CFS against clinical dementia staging (CDR, FAST) and cognitive tests; examine change in CFS over time; link to claims-based dementia diagnoses to calibrate severity among residents with dementia.",
+  "status": "extracted",
+  "extracted_by": "agent:sonnet",
+  "review": {
+    "checked_by": "agent:opus",
+    "checked_on": "2026-12-09",
+    "result": "confirmed",
+    "notes": "Full text (PMC4567556) read: CFS definition, cohorts and r=0.72 (CPS 2.0 vs CFS) and r=0.457 (CFS vs ADL) confirmed verbatim. Level proxy/construct is correct (comparison with another MDS scale, no clinical reference). Sample years narrowed to 2010 for the MDS 2.0-3.0 cohort."
+  }
+}

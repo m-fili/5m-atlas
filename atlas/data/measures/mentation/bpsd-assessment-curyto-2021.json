@@ -1,0 +1,127 @@
+{
+  "id": "bpsd-assessment-curyto-2021",
+  "outcome": "bpsd",
+  "name": "MDS 3.0 Distress Behavior in Dementia Indicator (DBDI)",
+  "source_type": "assessment",
+  "data_sources": [
+    "mds-3"
+  ],
+  "settings": [
+    "nursing_home"
+  ],
+  "target_population": "VA Community Living Center (nursing home) residents with dementia and distress behaviors.",
+  "developed_by": "curyto-2021",
+  "definition": {
+    "approach": [
+      "instrument_score"
+    ],
+    "description": "Factor-analysis-derived indicator using 10 MDS 3.0 Section E items: the four ARBS frequency items plus six items rating the impact of behaviors on the resident and on others. Wandering loaded on a separate factor.",
+    "code_systems": [],
+    "code_list_url": null,
+    "lookback": "7 days (MDS behavior items)",
+    "claim_types": [],
+    "instrument": "MDS 3.0 Section E behavior frequency and impact items"
+  },
+  "validations": [
+    {
+      "citation": "curyto-2021",
+      "level": "proxy",
+      "types": [
+        "reliability",
+        "criterion",
+        "construct",
+        "predictive"
+      ],
+      "reference_standard": {
+        "type": "structured_instrument",
+        "name": "Cohen-Mansfield Agitation Inventory - Short Form (CMAI-SF), completed by the STAR-VA behavioral coordinator with input from the CLC team"
+      },
+      "sample": {
+        "n": 302,
+        "population": "VA Community Living Center residents with dementia and distress behaviors enrolled in STAR-VA at 72 CLCs (n=280 with DBDI and CMAI at baseline; factor analysis and alpha on n=182)",
+        "setting": "nursing_home",
+        "years": "2014-2017 (abstract says 2013-2017)",
+        "us_national": false
+      },
+      "metrics": [
+        {
+          "name": "other",
+          "label": "Cronbach's alpha",
+          "value": 0.83,
+          "ci": null,
+          "subgroup": null,
+          "quote": "The internal consistency of the DBDI factor (α = 0.83; Table 2) was determined to be good.",
+          "location": "Results, Internal Reliability; Table 2 (n=182)",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "other",
+          "label": "McDonald's omega-h",
+          "value": 0.92,
+          "ci": null,
+          "subgroup": null,
+          "quote": "The degree to which the items loading on the DBDI factor measured a single latent variable was excellent (ω = 0.92).",
+          "location": "Results, Internal Reliability; Table 2 (n=182)",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "other",
+          "label": "Correlation of DBDI with CMAI total (type not stated), baseline",
+          "value": 0.55,
+          "ci": null,
+          "subgroup": "Baseline",
+          "quote": "CMAI total | 0.55 | 0.00 | 280 | 0.59 | 0.00 | 214",
+          "location": "Table 3 (DBDI column, baseline)",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "other",
+          "label": "Correlation of DBDI with CMAI aggressive subscale (type not stated), baseline",
+          "value": 0.62,
+          "ci": null,
+          "subgroup": "Baseline",
+          "quote": "CMAI aggressive behavior | 0.62 | 0.00 | 280 | 0.64 | 0.00 | 214",
+          "location": "Table 3 (DBDI column, baseline)",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "other",
+          "label": "Correlation of change in DBDI with change in CMAI total (type not stated)",
+          "value": 0.4,
+          "ci": null,
+          "subgroup": "Change, n=253",
+          "quote": "CMAI total | 0.40 | 0.00 | 253 | 0.53 | 0.00 | 168",
+          "location": "Table 3 (DBDI column, change)",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "other",
+          "label": "Cohen's d (sensitivity to change)",
+          "value": 0.63,
+          "ci": null,
+          "subgroup": null,
+          "quote": "The effect sizes (Cohen’s d) for the ARBS were 0.69 and 0.63 for the DBDI.",
+          "location": "Results, Effect Size",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        }
+      ],
+      "notes": "Correlation type is not stated (Table 3 column header 'Corr'). Under the atlas rules, correlation with another scale is proxy-level validation. Per Methods, the STAR-VA evaluation measures were completed by the behavioral coordinator with input from the CLC team, so the DBDI items and the CMAI may share a rater. Indicator derived and tested in the same sample. At baseline the DBDI was not better than the ARBS (0.55 vs 0.59 with CMAI total); post-intervention it correlated more strongly (0.60 vs 0.32), and it identified 16% more cases with reliable change."
+    }
+  ],
+  "limitations": "Derived and tested in one selected VA sample (primarily male, White Veterans) enrolled in an uncontrolled intervention evaluation; the authors state it would need validation in a broader population, including community nursing homes. Correlation type not stated, and the MDS items and CMAI may have been rated by the same staff.",
+  "research_opportunities": "Replicate in national MDS data and non-VA nursing homes; compare against the ARBS as a trial outcome.",
+  "status": "extracted",
+  "extracted_by": "agent:sonnet",
+  "review": {
+    "checked_by": "agent:opus",
+    "checked_on": "2026-12-09",
+    "result": "corrected",
+    "notes": "Full text (PMC7990020) read; all 6 metric values and Table 3 values confirmed. Level changed reference->proxy (correlation with another scale, CMAI-SF); years corrected to 2014-2017 (Methods/Table 1; abstract says 2013-2017); noted shared-rater issue and n=182 for alpha/omega."
+  }
+}

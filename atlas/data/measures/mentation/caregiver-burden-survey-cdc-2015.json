@@ -1,0 +1,39 @@
+{
+  "id": "caregiver-burden-survey-cdc-2015",
+  "outcome": "caregiver-burden",
+  "name": "BRFSS Caregiver Module (caregiving status, hours of care per week, duration, care-recipient condition)",
+  "source_type": "survey",
+  "data_sources": [
+    "brfss"
+  ],
+  "settings": [
+    "community"
+  ],
+  "target_population": "US adults 18 and older who report providing regular care or assistance to a family member or friend with a health condition (states choose to field the optional module).",
+  "developed_by": null,
+  "definition": {
+    "approach": [
+      "self_report"
+    ],
+    "description": "An optional BRFSS module (9 questions in the 2015 questionnaire) that asks whether the respondent provided regular care or assistance to a friend or family member with a health problem or disability during the past 30 days, then records the recipient's relationship and main health problem, duration of caregiving, average hours of care per week in bands (up to 8, 9-19, 20-39, 40 or more), whether care included personal care or household tasks, the support service most needed, and (for non-caregivers) expected caregiving in the next 2 years. It captures caregiving intensity but not a strain or burden score.",
+    "code_systems": [],
+    "code_list_url": null,
+    "lookback": "Past 30 days",
+    "claim_types": [],
+    "instrument": "BRFSS Caregiver Module (CDC Healthy Brain Initiative)"
+  },
+  "validations": [],
+  "limitations": "No peer-reviewed validation of the BRFSS Caregiver Module items (for example against time diaries or a strain scale) was found. Fielding is optional so state coverage varies by year, hour bands are coarse, and wording has changed across years, limiting trend analysis. Goodwin 2024 reviewed 14 US population-based datasets, including the BRFSS Caregiver Module, and found that few caregiving measures in these datasets were validated.",
+  "research_opportunities": "Cognitive testing and criterion validation of the hours-of-care items; linking BRFSS caregiving measures to strain instruments in a subsample.",
+  "status": "extracted",
+  "extracted_by": "agent:sonnet",
+  "review": {
+    "checked_by": "agent:opus",
+    "checked_on": "2026-12-09",
+    "result": "corrected",
+    "notes": "Checked the 2015 BRFSS questionnaire (Module 4: Caregiver): 9 questions, past-30-day lookback and weekly hour bands confirmed; description expanded to the actual item list. Removed the unverified claim that the module was cut from 10 to 9 questions in 2015, and restated the Goodwin 2024 finding to match the paper."
+  },
+  "related_citations": [
+    "goodwin-2024"
+  ]
+}

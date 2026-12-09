@@ -1,0 +1,17 @@
+{
+  "id": "subjective-cognitive-decline",
+  "domain": "mentation",
+  "category": "identification",
+  "name": "Subjective cognitive decline",
+  "definition": "Self-reported worsening of memory or thinking, with or without related functional difficulties.",
+  "why_it_matters": "SCD is among the earliest noticeable symptoms of Alzheimer disease and is the main cognitive-risk indicator available at scale in state-level US surveillance; 11.2% of adults aged 45+ reported SCD in BRFSS 2015-2016 (Taylor 2018).",
+  "settings": [
+    "community"
+  ],
+  "m_tags": [
+    "mentation"
+  ],
+  "related_outcomes": [],
+  "research_gaps": "No published test-retest reliability or clinical validation of the BRFSS module was found. Predictive evidence comes mostly from non-national cohorts, and prognostic value differs by race and ethnicity.",
+  "status": "extracted"
+}

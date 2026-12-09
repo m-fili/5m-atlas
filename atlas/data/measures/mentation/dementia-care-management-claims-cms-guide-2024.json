@@ -1,0 +1,43 @@
+{
+  "id": "dementia-care-management-claims-cms-guide-2024",
+  "outcome": "dementia-care-management",
+  "name": "CMS GUIDE Model participation and care components",
+  "source_type": "claims",
+  "data_sources": [
+    "medicare-ffs"
+  ],
+  "settings": [
+    "community"
+  ],
+  "target_population": "Medicare beneficiaries with a clinician-attested dementia diagnosis, enrolled in Parts A and B (not Medicare Advantage or PACE), Medicare as primary payer, not in hospice and not residing in a long-term nursing home, aligned to a GUIDE participant; and their caregivers.",
+  "developed_by": "cms-guide-2024",
+  "definition": {
+    "approach": [
+      "procedure_codes"
+    ],
+    "description": "Receipt of GUIDE dementia care management in the voluntary, nationwide Guiding an Improved Dementia Experience Model. CMS says the model began on July 1, 2024 and will run for 8 years; participants receive tiered monthly per-patient dementia care management payments (DCMP), billed with DCMP HCPCS G-codes for beneficiaries on the GUIDE alignment file, and must offer caregiver training and support, round-the-clock support lines, and respite (reimbursed up to $2,500 per eligible patient per year). Per the CMS MLN fact sheet MLN7172818 (July 2026), the monthly DCMP is billed with 12 G-codes by model tier: patients with a caregiver G0519-G0521 (first 6 months; low, moderate, high complexity dyad tier) and G0524-G0526 (after 6 months); patients without a caregiver G0522-G0523 (first 6 months) and G0527-G0528 (after); patients in residential care communities G0574 (first 6 months) and G0575 (after). Respite is billed with G0529 (in-home, 4-hour unit), G0530 (adult day center, daily) and G0531 (facility-based, 24-hour unit). GUIDE G-codes must be billed on standalone claims with no other HCPCS codes. The MLN fact sheet gives a respite cap of $2,625 per patient for PY 2026 (the $2,500 figure is from the CMS model page).",
+    "code_systems": [
+      "HCPCS"
+    ],
+    "code_list_url": "https://www.cms.gov/files/document/mln7172818-guiding-improved-dementia-experience-model.pdf",
+    "lookback": null,
+    "claim_types": [
+      "Part B carrier/professional"
+    ],
+    "instrument": null
+  },
+  "validations": [],
+  "limitations": "No published validation. The CMS page states payments are 'adjusted as a result of participant performance across quality measures' but does not name the measures. The model started in 2024, so research data are limited.",
+  "research_opportunities": "Characterize which GUIDE components are delivered (care plan, caregiver training, respite) from claims; develop and validate fidelity measures for navigation and caregiver support.",
+  "status": "extracted",
+  "extracted_by": "agent:sonnet",
+  "review": {
+    "checked_by": "agent:opus",
+    "checked_on": "2026-12-09",
+    "result": "corrected",
+    "notes": "Checked against the CMS GUIDE page (start July 1, 2024; 8 years; voluntary, nationwide; tiered monthly per-patient payments; up to $2,500 respite; round-the-clock support lines; caregiver training; payments adjusted by quality performance) and CMS fact sheet search results (beneficiary eligibility; DCMP billed with G-codes). Target population corrected (community wording replaced by CMS eligibility criteria); G-code values unverified. G-codes confirmed against the CMS MLN fact sheet MLN7172818 (July 2026, Tables 1-4): DCMP G0519-G0528, G0574-G0575; respite G0529-G0531; added to the definition with the standalone-claim rule and the PY 2026 respite cap ($2,625). code_list_url now points to that fact sheet."
+  },
+  "related_citations": [
+    "cms-guide-mln-2026"
+  ]
+}

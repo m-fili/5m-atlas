@@ -1,0 +1,42 @@
+{
+  "id": "dementia-after-delirium-ehr-chu-2022",
+  "outcome": "dementia-after-delirium",
+  "name": "Chart-review delirium with cognitive test trajectory and Medicare claims-defined dementia",
+  "source_type": "ehr",
+  "data_sources": [
+    "ehr-single-system",
+    "medicare-ffs",
+    "usrds"
+  ],
+  "settings": [
+    "hospital",
+    "community"
+  ],
+  "target_population": "Adult (18+) kidney transplant recipients in a single-center prospective cohort at Johns Hopkins (enrolled January 2009-August 2021); the dementia analysis is limited to the 497 (55.6%) linked to USRDS Medicare data.",
+  "developed_by": "chu-2022",
+  "definition": {
+    "approach": [
+      "combination"
+    ],
+    "description": "Post-transplant delirium identified retrospectively by trained, blinded abstractors using a validated chart-review instrument (CAM-based; sensitivity 74%, specificity 83% vs interview CAM); cognition measured with the Modified Mini-Mental State Exam (3MS) and, from 2014, Trail Making Test (B minus A) at transplant, 1, 3 and 6 months, 1 year and annually; diagnosed all-cause dementia ascertained from Medicare claims (2011-2018) linked through USRDS using listed ICD-9 and ICD-10 dementia codes, analyzed with Fine and Gray competing-risk models.",
+    "code_systems": [
+      "ICD-9-CM",
+      "ICD-10-CM"
+    ],
+    "code_list_url": null,
+    "lookback": "Delirium: transplant hospitalization; dementia claims 2011-2018",
+    "claim_types": [],
+    "instrument": "Chart-based delirium instrument (Inouye 2005); 3MS; Trail Making Test Part B minus A"
+  },
+  "validations": [],
+  "limitations": "Only 43 of 894 recipients (4.8%) had delirium, and only 12 of the 497 Medicare-linked recipients developed dementia, giving wide intervals (adjusted subdistribution hazard ratio for dementia 7.84, 95% CI 1.22 to 50.40). The authors note imperfect sensitivity of chart-based delirium ascertainment could cause misclassification (missed cases often hypoactive), and that claims-based dementia diagnosis underestimates true incidence. Claim types used for dementia are not specified in the paper. Component validation is documented elsewhere: chart-based delirium in delirium-ehr-inouye-2005 (sensitivity 0.74, specificity 0.83 vs CAM), and claims dementia in dementia-claims-taylor-2009. No test of the combined construct. Single center, transplant-specific.",
+  "research_opportunities": "Use the same hybrid design (chart or NLP delirium plus claims dementia) in other surgical or medical populations; estimate agreement between claims dementia onset and cohort-adjudicated onset.",
+  "status": "extracted",
+  "extracted_by": "agent:sonnet",
+  "review": {
+    "checked_by": "agent:opus",
+    "checked_on": "2026-12-09",
+    "result": "corrected",
+    "notes": "Full text (PMC10138281) read: chart-review method, 3MS/TMT schedule, 894 recipients (2009-2021), 43 (4.8%) delirium, Medicare dementia claims 2011-2018 and aSHR 7.84 (1.22-50.40) confirmed. Added that the dementia analysis covers only 497 linked recipients with 12 dementia cases; removed claim types not stated in the paper. source_type 'ehr' kept (chart-abstracted delirium plus claims dementia), although the cognitive testing is research-cohort data."
+  }
+}

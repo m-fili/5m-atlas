@@ -1,0 +1,318 @@
+{
+  "id": "dementia-claims-ccw30",
+  "outcome": "dementia",
+  "name": "CMS CCW-30 ADRD claims algorithm (2020 revision: 2-year window, 1 inpatient/SNF/HHA or 2 HOP/carrier claims)",
+  "source_type": "claims",
+  "data_sources": [
+    "medicare-ffs",
+    "medicare-advantage-encounter"
+  ],
+  "settings": [
+    "community",
+    "nursing_home",
+    "hospital",
+    "post_acute"
+  ],
+  "target_population": "Medicare fee-for-service beneficiaries (CMS produces the flags from FFS claims, 2017 onward); researchers have applied the same rule to Medicare Advantage encounter data",
+  "developed_by": "cms-ccw-2020",
+  "definition": {
+    "approach": [
+      "diagnosis_codes"
+    ],
+    "description": "ADRD is flagged when a beneficiary meets either of two separate 30 CCW Chronic Conditions flags, Alzheimer's Disease (G30.0, G30.1, G30.8, G30.9) or Non-Alzheimer's Dementia (F01.x, F02.x, F03.x, F05, G13.8, G31.01, G31.09, G31.1, G31.2, G31.83, G94, R41.81), each requiring at least 1 inpatient/SNF/HHA claim or 2 hospital outpatient/carrier claims with a qualifying code in any diagnosis position within a 2-year reference period. When two claims are required they must have different claim through dates (at least one day apart). The 2020 revision replaced the CCW-27 'Alzheimer's Disease, Related Disorders, or Senile Dementia' flag (3-year window, 1 claim of any type); there is no single combined ADRD flag in the 30-condition file.",
+    "code_systems": [
+      "ICD-10-CM"
+    ],
+    "code_list_url": "https://www2.ccwdata.org/documents/10280/19139421/chr-chronic-condition-algorithms.pdf",
+    "lookback": "2 years",
+    "claim_types": [
+      "inpatient",
+      "SNF",
+      "home health",
+      "hospital outpatient",
+      "carrier (excluding DME and ambulance)"
+    ],
+    "instrument": null
+  },
+  "validations": [
+    {
+      "citation": "wu-2026",
+      "level": "proxy",
+      "types": [
+        "criterion"
+      ],
+      "reference_standard": {
+        "type": "survey_algorithm",
+        "name": "NHATS probable dementia classification (reported diagnosis, AD8 >=2, or cognitive tests 1.5 SD below mean in >=2 domains) vs possible/no dementia"
+      },
+      "sample": {
+        "n": 2169,
+        "population": "Community-dwelling NHATS participants continuously enrolled in Medicare FFS for 2 years before the interview: 2,169 (Round 9) and 1,530 (Round 11)",
+        "setting": "community",
+        "years": "NHATS 2019 and 2021-2022; 2-year claims lookback",
+        "us_national": true
+      },
+      "metrics": [
+        {
+          "name": "sensitivity",
+          "label": null,
+          "value": 0.569,
+          "ci": [
+            0.515,
+            0.623
+          ],
+          "subgroup": "FFS, Round 9 (2019), 2-year lookback",
+          "quote": "56.9(51.5, 62.3)",
+          "location": "Table 2, Round 9 (2019), 2-year, CCW, fee-for-service",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "specificity",
+          "label": null,
+          "value": 0.973,
+          "ci": [
+            0.966,
+            0.981
+          ],
+          "subgroup": "FFS, Round 9 (2019), 2-year lookback",
+          "quote": "97.3(96.6, 98.1)",
+          "location": "Table 2, Round 9 (2019), 2-year, CCW, fee-for-service",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "ppv",
+          "label": null,
+          "value": 0.666,
+          "ci": [
+            0.583,
+            0.749
+          ],
+          "subgroup": "FFS, Round 9 (2019), 2-year lookback",
+          "quote": "66.6(58.3, 74.9)",
+          "location": "Table 2, Round 9 (2019), 2-year, CCW, fee-for-service",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "npv",
+          "label": null,
+          "value": 0.96,
+          "ci": [
+            0.952,
+            0.968
+          ],
+          "subgroup": "FFS, Round 9 (2019), 2-year lookback",
+          "quote": "96.0(95.2, 96.8)",
+          "location": "Table 2, Round 9 (2019), 2-year, CCW, fee-for-service",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "sensitivity",
+          "label": null,
+          "value": 0.537,
+          "ci": [
+            0.462,
+            0.613
+          ],
+          "subgroup": "FFS, Round 11 (2021-2022), 2-year lookback",
+          "quote": "53.7(46.2, 61.3)",
+          "location": "Table 2, Round 11 (2021-2022), 2-year, CCW, fee-for-service",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "specificity",
+          "label": null,
+          "value": 0.982,
+          "ci": [
+            0.974,
+            0.991
+          ],
+          "subgroup": "FFS, Round 11 (2021-2022), 2-year lookback",
+          "quote": "98.2(97.4, 99.1)",
+          "location": "Table 2, Round 11 (2021-2022), 2-year, CCW, fee-for-service",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "ppv",
+          "label": null,
+          "value": 0.735,
+          "ci": [
+            0.629,
+            0.842
+          ],
+          "subgroup": "FFS, Round 11 (2021-2022), 2-year lookback",
+          "quote": "73.5(62.9, 84.2)",
+          "location": "Table 2, Round 11 (2021-2022), 2-year, CCW, fee-for-service",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "npv",
+          "label": null,
+          "value": 0.959,
+          "ci": [
+            0.949,
+            0.969
+          ],
+          "subgroup": "FFS, Round 11 (2021-2022), 2-year lookback",
+          "quote": "95.9(94.9, 96.9)",
+          "location": "Table 2, Round 11 (2021-2022), 2-year, CCW, fee-for-service",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        }
+      ],
+      "notes": "Recorded rows are Wu's secondary 2-year analysis, which matches the standard CCW-30 reference period; AD and Non-Alzheimer's Dementia flags combined. The primary analysis used a 1-year lookback (FFS sensitivity 42.2%, 46.9% and 49.3%; specificity 97.9-98.6%; PPV 67.0-76.4% in Rounds 7, 9 and 11; Table 2). Estimates are survey-weighted national estimates; nursing home residents were excluded. Claims-based CCW prevalence (4.8-5.9% in FFS) was below NHATS probable dementia (8.1-8.5%)."
+    },
+    {
+      "citation": "wu-2026",
+      "level": "proxy",
+      "types": [
+        "criterion"
+      ],
+      "reference_standard": {
+        "type": "survey_algorithm",
+        "name": "NHATS probable dementia classification (reported diagnosis, AD8 >=2, or cognitive tests 1.5 SD below mean in >=2 domains) vs possible/no dementia"
+      },
+      "sample": {
+        "n": 1676,
+        "population": "Community-dwelling NHATS participants continuously enrolled in Medicare Advantage (Part C) for 2 years before the interview: 1,676 (Round 9) and 1,453 (Round 11)",
+        "setting": "community",
+        "years": "NHATS 2019 and 2021-2022; 2-year MA encounter lookback",
+        "us_national": true
+      },
+      "metrics": [
+        {
+          "name": "sensitivity",
+          "label": null,
+          "value": 0.411,
+          "ci": [
+            0.346,
+            0.476
+          ],
+          "subgroup": "MA, Round 9 (2019), 2-year lookback",
+          "quote": "41.1(34.6, 47.6)",
+          "location": "Table 2, Round 9 (2019), 2-year, CCW, Medicare Advantage",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "specificity",
+          "label": null,
+          "value": 0.982,
+          "ci": [
+            0.975,
+            0.989
+          ],
+          "subgroup": "MA, Round 9 (2019), 2-year lookback",
+          "quote": "98.2(97.5, 98.9)",
+          "location": "Table 2, Round 9 (2019), 2-year, CCW, Medicare Advantage",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "ppv",
+          "label": null,
+          "value": 0.678,
+          "ci": [
+            0.581,
+            0.774
+          ],
+          "subgroup": "MA, Round 9 (2019), 2-year lookback",
+          "quote": "67.8(58.1, 77.4)",
+          "location": "Table 2, Round 9 (2019), 2-year, CCW, Medicare Advantage",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "npv",
+          "label": null,
+          "value": 0.948,
+          "ci": [
+            0.938,
+            0.959
+          ],
+          "subgroup": "MA, Round 9 (2019), 2-year lookback",
+          "quote": "94.8(93.8, 95.9)",
+          "location": "Table 2, Round 9 (2019), 2-year, CCW, Medicare Advantage",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "sensitivity",
+          "label": null,
+          "value": 0.398,
+          "ci": [
+            0.32,
+            0.476
+          ],
+          "subgroup": "MA, Round 11 (2021-2022), 2-year lookback",
+          "quote": "39.8(32.0, 47.6)",
+          "location": "Table 2, Round 11 (2021-2022), 2-year, CCW, Medicare Advantage",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "specificity",
+          "label": null,
+          "value": 0.982,
+          "ci": [
+            0.974,
+            0.991
+          ],
+          "subgroup": "MA, Round 11 (2021-2022), 2-year lookback",
+          "quote": "98.2(97.4, 99.1)",
+          "location": "Table 2, Round 11 (2021-2022), 2-year, CCW, Medicare Advantage",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "ppv",
+          "label": null,
+          "value": 0.69,
+          "ci": [
+            0.56,
+            0.821
+          ],
+          "subgroup": "MA, Round 11 (2021-2022), 2-year lookback",
+          "quote": "69.0(56.0, 82.1)",
+          "location": "Table 2, Round 11 (2021-2022), 2-year, CCW, Medicare Advantage",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "npv",
+          "label": null,
+          "value": 0.943,
+          "ci": [
+            0.928,
+            0.958
+          ],
+          "subgroup": "MA, Round 11 (2021-2022), 2-year lookback",
+          "quote": "94.3(92.8, 95.8)",
+          "location": "Table 2, Round 11 (2021-2022), 2-year, CCW, Medicare Advantage",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        }
+      ],
+      "notes": "Same CCW-30 rule applied by the investigators to MA encounter data (not a CMS-produced flag); chart-review records were not available. Sensitivity was significantly lower in MA than FFS in both rounds (2-year p=0.0014 Round 9, p=0.0205 Round 11). Primary 1-year MA results: sensitivity 40.4%, 30.8% and 35.0%; PPV 76.3%, 63.4% and 68.5% in Rounds 7, 9 and 11 (Table 2)."
+    }
+  ],
+  "limitations": "The only validation found is against a survey-based classification (NHATS probable dementia), not a clinical diagnosis, and excludes nursing home residents. Sensitivity was low (about 0.40-0.57 with the 2-year window), so the flag misses many people with probable dementia, especially in Medicare Advantage. The Non-Alzheimer's Dementia code list includes nonspecific codes such as delirium (F05), other disorders of brain (G94) and R41.81. CMS-produced flags exist only for FFS beneficiaries and only from 2017 onward (ICD-10-CM era); earlier years require the CCW-27 definition.",
+  "research_opportunities": "Validate the CCW-30 rule against a clinical reference standard (e.g., HRS-HCAP or cohort consensus diagnoses), including nursing home residents, and compare it head-to-head with the CCW-27 one-claim, 3-year definition.",
+  "status": "extracted",
+  "extracted_by": "agent:opus",
+  "review": {
+    "checked_by": "agent:opus",
+    "checked_on": "2026-12-09",
+    "result": "confirmed",
+    "notes": "Definition checked against the CMS '30 CCW Chronic Conditions Algorithms' PDF (revised 08/2026) and the March 2022 CCW 27-to-30 transition white paper; all metrics checked against Wu 2026 full text (Table 2). Gupta 2026 was not included because it applied the older one-claim, 3-year CCW rule (recorded under dementia-claims-taylor-2009)."
+  },
+  "related_citations": [
+    "cms-ccw-2022-transition"
+  ]
+}

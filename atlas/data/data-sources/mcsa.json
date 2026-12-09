@@ -1,0 +1,16 @@
+{
+  "id": "mcsa",
+  "name": "Mayo Clinic Study of Aging",
+  "short_name": "MCSA",
+  "source_type": "survey",
+  "steward": "Mayo Clinic; NIA",
+  "population": "Population-based cohort of Olmsted County, Minnesota, residents with clinical cognitive assessments and biomarkers.",
+  "us_national": false,
+  "years": "2004–present",
+  "linkages": [
+    "rochester-epidemiology-project"
+  ],
+  "access": "institutional",
+  "url": "https://www.mayo.edu/research/centers-programs/alzheimers-disease-research-center/research-activities/mayo-clinic-study-aging",
+  "status": "draft"
+}

@@ -1,0 +1,154 @@
+{
+  "id": "dementia-ehr-vassilaki-2024-combined",
+  "outcome": "dementia",
+  "name": "Combined electronic dementia algorithm (ADRD codes, dementia medications, imaging with compatible code), adapted from Nori",
+  "source_type": "ehr",
+  "data_sources": [
+    "rochester-epidemiology-project"
+  ],
+  "settings": [
+    "community"
+  ],
+  "target_population": "Residents of southern Minnesota in the Rochester Epidemiology Project",
+  "developed_by": "vassilaki-2024",
+  "definition": {
+    "approach": [
+      "diagnosis_codes",
+      "prescriptions",
+      "procedure_codes",
+      "combination"
+    ],
+    "description": "Modified from Nori et al. (2019). Dementia if any of: (a) two ADRD codes 31-540 days apart (specified ICD-9/ICD-10 lists); (b) a single prescription for a cholinesterase inhibitor (donepezil, rivastigmine, galantamine, tacrine, or memantine/donepezil combination); (c) memantine followed by an ADRD code; or (d) a brain imaging procedure with a compatible symptom/diagnosis code followed by a confirming ADRD code within 180 days.",
+    "code_systems": [
+      "ICD-9-CM",
+      "ICD-10-CM",
+      "HCPCS/CPT",
+      "ICD-10-PCS"
+    ],
+    "code_list_url": null,
+    "lookback": "Full medical history (no window)",
+    "claim_types": [
+      "EHR diagnoses",
+      "prescriptions",
+      "procedures"
+    ],
+    "instrument": null
+  },
+  "validations": [
+    {
+      "citation": "vassilaki-2024",
+      "level": "reference",
+      "types": [
+        "criterion"
+      ],
+      "reference_standard": {
+        "type": "chart_review",
+        "name": "Complete inpatient/outpatient medical record review by trained nurse abstractors applying DSM-IV criteria (questionable cases adjudicated by the PI)"
+      },
+      "sample": {
+        "n": 2050,
+        "population": "1,025 adults aged 50+ with incident RA and 1,025 age-, sex- and county-matched adults without RA, 8-county southern Minnesota (REP)",
+        "setting": "community",
+        "years": "RA incidence 1980-2018 (Olmsted County) / 2010-2014 (other 7 counties); complete medical history used",
+        "us_national": false
+      },
+      "metrics": [
+        {
+          "name": "sensitivity",
+          "label": null,
+          "value": 0.756,
+          "ci": [
+            0.673,
+            0.827
+          ],
+          "subgroup": "With rheumatoid arthritis",
+          "quote": "75.6 (67.3-82.7)",
+          "location": "Table 2 (RA cohort), Combined Electronic algorithm without a time window",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "specificity",
+          "label": null,
+          "value": 0.974,
+          "ci": [
+            0.962,
+            0.984
+          ],
+          "subgroup": "With rheumatoid arthritis",
+          "quote": "97.4 (96.2-98.4)",
+          "location": "Table 2 (RA cohort), Combined Electronic algorithm without a time window",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "ppv",
+          "label": null,
+          "value": 0.811,
+          "ci": [
+            0.731,
+            0.877
+          ],
+          "subgroup": "With rheumatoid arthritis",
+          "quote": "81.1 (73.1-87.7)",
+          "location": "Table 2 (RA cohort), Combined Electronic algorithm without a time window",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "sensitivity",
+          "label": null,
+          "value": 0.762,
+          "ci": [
+            0.685,
+            0.828
+          ],
+          "subgroup": "Without rheumatoid arthritis",
+          "quote": "76.2 (68.5-82.8)",
+          "location": "Table 3 (non-RA cohort), Combined Electronic algorithm without a time window",
+          "quote_source": "full_text",
+          "check": "corrected"
+        },
+        {
+          "name": "specificity",
+          "label": null,
+          "value": 0.966,
+          "ci": [
+            0.952,
+            0.977
+          ],
+          "subgroup": "Without rheumatoid arthritis",
+          "quote": "96.6 (95.2-97.7)",
+          "location": "Table 3 (non-RA cohort), Combined Electronic algorithm without a time window",
+          "quote_source": "full_text",
+          "check": "corrected"
+        },
+        {
+          "name": "ppv",
+          "label": null,
+          "value": 0.789,
+          "ci": [
+            0.712,
+            0.853
+          ],
+          "subgroup": "Without rheumatoid arthritis",
+          "quote": "78.9 (71.2-85.3)",
+          "location": "Table 3 (non-RA cohort), Combined Electronic algorithm without a time window",
+          "quote_source": "full_text",
+          "check": "corrected"
+        }
+      ],
+      "notes": "All six values match Tables 2 (RA) and 3 (non-RA) of PMC11444897; non-RA values are in Table 3. Algorithm components adapted from Nori et al. 2019 (not separately read)."
+    }
+  ],
+  "limitations": "Does not outperform the simpler 2-code definition on sensitivity or PPV in this sample, while needing medication and imaging data that many datasets lack.",
+  "research_opportunities": "Test the same algorithm in other EHR networks and against prospective cohort diagnosis.",
+  "status": "extracted",
+  "extracted_by": "agent:sonnet",
+  "review": {
+    "checked_by": "agent:opus",
+    "checked_on": "2026-12-09",
+    "result": "corrected",
+    "notes": "Re-checked all six metrics against Tables 2 and 3 of the PMC full text: values and CIs match; corrected location of non-RA values to Table 3. Fixed medication criterion (single cholinesterase-inhibitor fill; memantine alone needs a subsequent ADRD code) and code systems."
+  }
+}

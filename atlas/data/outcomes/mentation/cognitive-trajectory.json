@@ -1,0 +1,17 @@
+{
+  "id": "cognitive-trajectory",
+  "domain": "mentation",
+  "category": "consequences",
+  "name": "Cognitive trajectory",
+  "definition": "Change in cognitive function over time, measured with repeated cognitive tests.",
+  "why_it_matters": "Trajectories separate accelerated decline from stable aging and serve as outcomes in risk-factor and intervention studies, but change scores are noisier than level scores.",
+  "settings": [
+    "community"
+  ],
+  "m_tags": [
+    "mentation"
+  ],
+  "related_outcomes": [],
+  "research_gaps": "Published reliability and reliable-change thresholds for HRS and NHATS cognitive scores are scarce. Practice effects and selective attrition can bias trends (Hale 2020; Lee 2021), and few studies validate change against clinical decline.",
+  "status": "extracted"
+}

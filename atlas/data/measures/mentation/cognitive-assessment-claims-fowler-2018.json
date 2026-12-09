@@ -1,0 +1,40 @@
+{
+  "id": "cognitive-assessment-claims-fowler-2018",
+  "outcome": "cognitive-assessment",
+  "name": "Medicare Annual Wellness Visit claim (G0438/G0439) as a marker of cognitive detection opportunity",
+  "source_type": "claims",
+  "data_sources": [
+    "medicare-ffs"
+  ],
+  "settings": [
+    "community"
+  ],
+  "target_population": "Medicare Part B beneficiaries; AWV initial (G0438) and subsequent (G0439) visits.",
+  "developed_by": "fowler-2018",
+  "definition": {
+    "approach": [
+      "procedure_codes"
+    ],
+    "description": "Billing of HCPCS G0438 (initial AWV) or G0439 (subsequent AWV). CMS requires detection of cognitive impairment at each AWV, but the visit is billed as a whole, so the claim shows that an AWV occurred and not that a particular cognitive test was done. Fowler 2018 used claims-based follow-up measures (new ADRD diagnoses, ADRD medications, neurobehavioral testing and lab tests) as downstream indicators of cognitive care.",
+    "code_systems": [
+      "HCPCS"
+    ],
+    "code_list_url": "https://www.cms.gov/medicare/coverage/preventive-services/medicare-wellness-visits/annual-wellness-visit",
+    "lookback": "12 months before and after index visit",
+    "claim_types": [
+      "Part B carrier/professional"
+    ],
+    "instrument": null
+  },
+  "validations": [],
+  "limitations": "No validation of the AWV code against chart documentation of a cognitive assessment was found. A validated cognitive instrument is not mandated at the AWV (a subjective assessment suffices), so documentation varies. In survey data only about one-third of AWV recipients report structured cognitive testing (see the survey-based measure), suggesting AWV claims overstate cognitive assessment.",
+  "research_opportunities": "Link AWV claims to EHR documentation to estimate how often a structured test is documented; evaluate G0438/G0439 plus other cognitive testing codes as a combined claims measure.",
+  "status": "extracted",
+  "extracted_by": "agent:sonnet",
+  "review": {
+    "checked_by": "agent:opus",
+    "checked_on": "2026-12-09",
+    "result": "partially_confirmed",
+    "notes": "Abstract only (no open full text): 5% FFS Medicare sample, claims-based 12-month post-index outcomes and AWV vs control design confirmed. The 12-month pre-index window and the G0438/G0439 code list as used by Fowler were not verified in the paper; no validations to check."
+  }
+}

@@ -1,0 +1,189 @@
+{
+  "id": "undiagnosed-dementia-ehr-barnes-2019",
+  "outcome": "undiagnosed-dementia",
+  "name": "eRADAR: EHR risk score for unrecognized dementia",
+  "source_type": "ehr",
+  "data_sources": [
+    "ehr-single-system"
+  ],
+  "settings": [
+    "community"
+  ],
+  "target_population": "Adults aged 65+ in an integrated health system (Kaiser Permanente Washington; externally validated also at UCSF Health primary care) without prior EHR dementia diagnosis or dementia medication.",
+  "developed_by": "barnes-2019",
+  "definition": {
+    "approach": [
+      "combination",
+      "diagnosis_codes",
+      "prescriptions"
+    ],
+    "description": "A 31-predictor risk score computed from EHR data (mostly the prior 2 years; vital signs 3 years) covering demographics, diagnoses, vital signs, utilization and medications, that flags patients likely to have dementia that has not yet been documented. In development, an ACT dementia diagnosis was 'unrecognized' if the KPWA EHR had no dementia or memory-complaint diagnosis code and no dementia medication fill in the 2 years before the ACT visit.",
+    "code_systems": [
+      "ICD-9-CM",
+      "ICD-10-CM"
+    ],
+    "code_list_url": null,
+    "lookback": "2 years of EHR data before the index date (3 years for vital signs)",
+    "claim_types": [],
+    "instrument": null
+  },
+  "validations": [
+    {
+      "citation": "barnes-2019",
+      "level": "reference",
+      "types": [
+        "criterion",
+        "predictive"
+      ],
+      "reference_standard": {
+        "type": "clinical_consensus",
+        "name": "Adult Changes in Thought (ACT) study: biennial CASI screening, in-depth evaluation of those screening positive, and multidisciplinary consensus diagnosis using standard research criteria"
+      },
+      "sample": {
+        "n": null,
+        "population": "4330 ACT participants (16,665 visits per abstract; 16,655 in the text) aged 65+, community-dwelling KPWA members dementia-free at enrollment; random 70/30 development/validation split",
+        "setting": "community",
+        "years": "1995-2015",
+        "us_national": false
+      },
+      "metrics": [
+        {
+          "name": "c_statistic",
+          "label": null,
+          "value": 0.81,
+          "ci": [
+            0.78,
+            0.84
+          ],
+          "subgroup": null,
+          "quote": "Discrimination was good in the development (C statistic = .78; 95% confidence interval [CI] = .76-.81) and validation (C statistic = .81; 95% CI = .78-.84) samples",
+          "location": "Abstract",
+          "quote_source": "abstract",
+          "check": "confirmed"
+        },
+        {
+          "name": "sensitivity",
+          "label": null,
+          "value": 0.22,
+          "ci": null,
+          "subgroup": "Test sample, 95th percentile risk cutoff",
+          "quote": "using a 95th percentile cut-off in the training sample yielded a sensitivity of 22%, specificity of 96%, positive predictive value (PPV) of 16% and negative predictive value (NPV) of 98% in the test sample",
+          "location": "Results; Table 3 (PMC7094818)",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "specificity",
+          "label": null,
+          "value": 0.96,
+          "ci": null,
+          "subgroup": "Test sample, 95th percentile risk cutoff",
+          "quote": "using a 95th percentile cut-off in the training sample yielded a sensitivity of 22%, specificity of 96%, positive predictive value (PPV) of 16% and negative predictive value (NPV) of 98% in the test sample",
+          "location": "Results; Table 3 (PMC7094818)",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "ppv",
+          "label": null,
+          "value": 0.16,
+          "ci": null,
+          "subgroup": "Test sample, 95th percentile risk cutoff",
+          "quote": "using a 95th percentile cut-off in the training sample yielded a sensitivity of 22%, specificity of 96%, positive predictive value (PPV) of 16% and negative predictive value (NPV) of 98% in the test sample",
+          "location": "Results; Table 3 (PMC7094818)",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        }
+      ],
+      "notes": "Of 1015 ACT visits with incident dementia, 498 (49%) were unrecognized in the EHR. Development-sample c-statistic 0.78 (0.76-0.81) for the 31-predictor model. Size of the 30% validation sample was not reported. Table 3 (validation sample, read via a summarizing fetch, not verbatim): at the 95th-percentile cut point sensitivity 22.5%, specificity 96.4%, PPV 15.7%; at the 85th percentile sensitivity 47.1%, specificity 87.2%, PPV 10.0% (not entered as metrics)."
+    },
+    {
+      "citation": "coley-2023",
+      "level": "proxy",
+      "types": [
+        "predictive",
+        "criterion"
+      ],
+      "reference_standard": {
+        "type": "other",
+        "name": "Incident EHR-documented dementia diagnosis (ICD-9/ICD-10 codes) within 12 months of January 1 of the index year, used as a proxy for undiagnosed dementia"
+      },
+      "sample": {
+        "n": 129315,
+        "population": "Kaiser Permanente Washington members aged 65+ without prior dementia documentation, 2010-2020 (UCSF Health primary care cohort of 13,444, 2014-2019, reported separately)",
+        "setting": "community",
+        "years": "KPWA 2010-2020; UCSF 2014-2019",
+        "us_national": false
+      },
+      "metrics": [
+        {
+          "name": "c_statistic",
+          "label": null,
+          "value": 0.84,
+          "ci": [
+            0.84,
+            0.85
+          ],
+          "subgroup": "Kaiser Permanente Washington",
+          "quote": "The area under the curve was 0.84 (95% confidence interval: 0.84-0.85) at KPWA and 0.79 (0.76-0.82) at UCSF.",
+          "location": "Abstract",
+          "quote_source": "abstract",
+          "check": "confirmed"
+        },
+        {
+          "name": "c_statistic",
+          "label": null,
+          "value": 0.79,
+          "ci": [
+            0.76,
+            0.82
+          ],
+          "subgroup": "UCSF Health",
+          "quote": "The area under the curve was 0.84 (95% confidence interval: 0.84-0.85) at KPWA and 0.79 (0.76-0.82) at UCSF.",
+          "location": "Abstract",
+          "quote_source": "abstract",
+          "check": "confirmed"
+        },
+        {
+          "name": "sensitivity",
+          "label": null,
+          "value": 0.54,
+          "ci": [
+            0.53,
+            0.56
+          ],
+          "subgroup": "KPWA, 90th percentile cut point",
+          "quote": "Using the 90th percentile as the cut point for identifying high-risk patients, sensitivity was 54% (53-56%) at KPWA and 44% (38-51%) at UCSF.",
+          "location": "Abstract",
+          "quote_source": "abstract",
+          "check": "confirmed"
+        },
+        {
+          "name": "sensitivity",
+          "label": null,
+          "value": 0.44,
+          "ci": [
+            0.38,
+            0.51
+          ],
+          "subgroup": "UCSF, 90th percentile cut point",
+          "quote": "Using the 90th percentile as the cut point for identifying high-risk patients, sensitivity was 54% (53-56%) at KPWA and 44% (38-51%) at UCSF.",
+          "location": "Abstract",
+          "quote_source": "abstract",
+          "check": "confirmed"
+        }
+      ],
+      "notes": "External validation against later EHR-documented dementia diagnosis, not clinically adjudicated dementia; the authors note the outcome may be documented without formal cognitive assessment and that PPV is likely underestimated. n=129,315 is the KPWA sample (n=13,444 at UCSF); 7631 diagnoses at KPWA and 216 at UCSF. Table 3 (read via summarizing fetch, not entered as metrics): at the 90th percentile, specificity 89.9% (KPWA) and 89.8% (UCSF); PPV 4.8% and 2.0%. Performance was similar across the ICD-9 to ICD-10 transition and racial/ethnic groups."
+    }
+  ],
+  "limitations": "Developed in one integrated health system's research cohort (ACT); external validation outcome is a later EHR dementia diagnosis, which is itself subject to under-recognition. Sensitivity at the 90th percentile cut point is modest (44%-54%) and PPV is low (2%-5%). Requires comprehensive EHR data; the UCSF sample had few outcome events (216).",
+  "research_opportunities": "Test eRADAR in claims-based or multi-system data, in Medicare Advantage and safety-net settings, and prospectively compare flagged patients against clinical assessment.",
+  "status": "extracted",
+  "extracted_by": "agent:sonnet",
+  "review": {
+    "checked_by": "agent:opus",
+    "checked_on": "2026-12-09",
+    "result": "corrected",
+    "notes": "Checked Barnes 2019 and Coley 2023 full texts (PMC). Reference standard for development is ACT consensus diagnosis (level reference correct); Coley's outcome is EHR diagnosis within 12 months (level proxy correct). All c-statistics and sensitivities confirmed; fixed the 'unrecognized' definition (2-year window, memory-complaint codes), lookback, years, and added cut-point specificity/PPV to notes."
+  }
+}

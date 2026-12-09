@@ -1,0 +1,45 @@
+{
+  "id": "caregiver-identification-claims-cms-2024",
+  "outcome": "caregiver-identification",
+  "name": "Medicare caregiver training service (CTS) codes (CPT 97550, 97551, 97552; CPT 96202, 96203; HCPCS G0539-G0543)",
+  "source_type": "claims",
+  "data_sources": [
+    "medicare-ffs"
+  ],
+  "settings": [
+    "community",
+    "post_acute"
+  ],
+  "target_population": "Medicare beneficiaries whose caregiver received billed caregiver training from a physician or qualified health professional.",
+  "developed_by": null,
+  "definition": {
+    "approach": [
+      "procedure_codes"
+    ],
+    "description": "A claim with a CTS code indicates that a caregiver of the beneficiary was trained, with patient (or representative) consent documented in the medical record. CPT 97550, 97551 (individual, initial 30 minutes and each additional 15 minutes), 97552 (group), 96202 and 96203 (group behavior management/modification) are payable from January 1, 2024; HCPCS G0539-G0540 (individual behavior management) and G0541-G0543 (direct care strategies) from January 1, 2025. The CMS FAQ defines a caregiver as an adult family member or other individual with a significant relationship who provides a broad range of assistance, and as a family member, friend or neighbor who provides unpaid assistance.",
+    "code_systems": [
+      "CPT",
+      "HCPCS"
+    ],
+    "code_list_url": "https://www.cms.gov/files/document/health-related-social-needs-faq.pdf",
+    "lookback": null,
+    "claim_types": [
+      "Part B professional claims"
+    ],
+    "instrument": null
+  },
+  "validations": [],
+  "limitations": "No validation study was found. Codes capture only billed training sessions, not whether a caregiver exists, so sensitivity for identifying caregivers will be very low. One claim is billed per beneficiary regardless of how many caregivers attend, so claims cannot count caregivers. CTS codes were added to the Medicare telehealth list for 2025. Early utilization (Q1 2024-Q2 2025 Part B claims) is described in a 2026 slide deck that could not be read in detail.",
+  "research_opportunities": "Evaluate the positive predictive value of CTS claims for an active caregiver against NHATS/NSOC-linked Medicare claims, and describe who receives billed training.",
+  "status": "extracted",
+  "extracted_by": "agent:sonnet",
+  "review": {
+    "checked_by": "agent:opus",
+    "checked_on": "2026-12-09",
+    "result": "corrected",
+    "notes": "Checked the CMS CTS FAQ PDF: codes and effective dates (96202, 96203, 97550-97552 from 2024; G0539-G0543 from 2025), caregiver definition and consent requirement. Removed an unsupported statement that 2025 timed codes must be delivered face to face without the patient present (the FAQ instead says CTS were added to the telehealth list)."
+  },
+  "related_citations": [
+    "cms-cts-faq-2025"
+  ]
+}

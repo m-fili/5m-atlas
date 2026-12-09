@@ -1,0 +1,48 @@
+{
+  "id": "undiagnosed-dementia-claims-gianattasio-2019",
+  "outcome": "undiagnosed-dementia",
+  "name": "HRS algorithmic dementia without a Medicare claims dementia diagnosis ('underdiagnosed')",
+  "source_type": "claims",
+  "data_sources": [
+    "hrs",
+    "medicare-ffs"
+  ],
+  "settings": [
+    "community"
+  ],
+  "target_population": "HRS participants aged 70+ in fee-for-service Medicare (excluded if in Medicare Advantage at any time in the 4-year claims window), waves 2000-2010; primary analysis non-Hispanic white and Black participants.",
+  "developed_by": "gianattasio-2019b",
+  "definition": {
+    "approach": [
+      "combination",
+      "diagnosis_codes",
+      "instrument_score"
+    ],
+    "description": "Dementia status is assigned in each HRS wave by the published 'Expert Model' algorithm (cognitive tests, proxy reports and function), using race/ethnicity-specific probability thresholds. A person is 'underdiagnosed' if the algorithm is positive but no Medicare claim carries a dementia ICD-9-CM code (primary or secondary) in the window from 3 years before to 1 year after the HRS interview month.",
+    "code_systems": [
+      "ICD-9-CM"
+    ],
+    "code_list_url": null,
+    "lookback": "3 years before and 1 year after the HRS interview month",
+    "claim_types": [
+      "Part A",
+      "Part B outpatient/carrier",
+      "home health",
+      "skilled nursing facility",
+      "hospice",
+      "durable medical equipment"
+    ],
+    "instrument": "HRS 'Expert Model' algorithmic dementia classification (logistic regression trained on ADAMS, race/ethnicity-specific probability thresholds)"
+  },
+  "validations": [],
+  "limitations": "The 'underdiagnosed' classification was not validated against a clinical reference standard in this paper, and the authors note that algorithm-claims discordance is not equivalent to absolute rates of under- and overdiagnosis. The underlying Expert Model algorithm is described as having 75%-78% sensitivity and 89%-93% specificity across racial/ethnic groups (from the algorithm paper, gianattasio-2019), so some 'undiagnosed' cases are algorithm false positives. Restricted to FFS Medicare and the ICD-9 era; Hispanic participants appear only in sensitivity analyses because the authors were less confident in the algorithm for that group.",
+  "research_opportunities": "Extend to ICD-10 and Medicare Advantage encounter data; test sensitivity to look-back and look-forward windows; validate the combined undiagnosed definition against ADAMS clinical diagnoses with linked claims.",
+  "status": "extracted",
+  "extracted_by": "agent:sonnet",
+  "review": {
+    "checked_by": "agent:opus",
+    "checked_on": "2026-12-09",
+    "result": "corrected",
+    "notes": "Checked against Gianattasio 2019b full text (Europe PMC XML): claims window, ICD-9 primary/secondary, claim files, MA exclusion and algorithm accuracy confirmed. Fixed developed_by (was null; now gianattasio-2019b) and named the algorithm (Expert Model). No validations to check."
+  }
+}

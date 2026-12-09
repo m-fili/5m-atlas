@@ -1,0 +1,126 @@
+{
+  "id": "cognitive-trajectory-survey-crimmins-2011",
+  "outcome": "cognitive-trajectory",
+  "name": "HRS 27-point adapted TICS cognition score across waves",
+  "source_type": "survey",
+  "data_sources": [
+    "hrs",
+    "hrs-adams"
+  ],
+  "settings": [
+    "community"
+  ],
+  "target_population": "HRS self-respondents aged 50+",
+  "developed_by": "crimmins-2011",
+  "definition": {
+    "approach": [
+      "performance_test"
+    ],
+    "description": "27-point score from immediate and delayed 10-word recall, serial 7s subtraction and backward counting (adapted Telephone Interview for Cognitive Status), collected in each biennial HRS interview; change is the difference between waves. Proxy respondents are scored on a separate 11-point scale.",
+    "code_systems": [],
+    "code_list_url": null,
+    "lookback": null,
+    "claim_types": [],
+    "instrument": "HRS adapted Telephone Interview for Cognitive Status (TICS-m)"
+  },
+  "validations": [
+    {
+      "citation": "crimmins-2011",
+      "level": "reference",
+      "types": [
+        "construct"
+      ],
+      "reference_standard": {
+        "type": "clinical_consensus",
+        "name": "ADAMS expert diagnosis (normal / CIND / dementia)"
+      },
+      "sample": {
+        "n": 620,
+        "population": "ADAMS participants aged 70+ drawn from HRS; this metric uses self-respondents only (n=620)",
+        "setting": "community",
+        "years": "HRS 2000/2002; ADAMS 2001-2003",
+        "us_national": true
+      },
+      "metrics": [
+        {
+          "name": "accuracy",
+          "label": null,
+          "value": 0.692,
+          "ci": null,
+          "subgroup": "Multinomial model 2 (LW 27-point grouping) predicting ADAMS normal/CIND/dementia, self-respondents, weighted (unweighted 55.5%)",
+          "quote": "Table 5, Model 2 (Langa-Weir grouping), N=620: unweighted 55.5, weighted 69.2 percent correctly classified",
+          "location": "Table 5 (percent correctly classified, self-respondents)",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        }
+      ],
+      "notes": "Cross-sectional three-category agreement with a clinical consensus diagnosis; says nothing about reliability or validity of change. Weighted 69.2% vs unweighted 55.5% (Table 5, read via page reader; quote is a table-row rendering, not running text)."
+    },
+    {
+      "citation": "hale-2020",
+      "level": "none",
+      "types": [
+        "construct"
+      ],
+      "reference_standard": {
+        "type": "other",
+        "name": "Sensitivity of estimated trends to practice effects (no external reference)"
+      },
+      "sample": {
+        "n": 32784,
+        "population": "HRS adults aged 50+ in 1996-2014",
+        "setting": "community",
+        "years": "1996-2014",
+        "us_national": true
+      },
+      "metrics": [],
+      "notes": "Shows that practice effects matter for repeated HRS cognition testing: 'Models not controlling for test experience suggest that risk of cognitive impairment and dementia decreased over the study period. Controlling for test experience reverses the trend.' (Abstract). Lee 2021 argues that adjusting for test number alone ignores selective attrition (not re-checked in this review). Neither reports a reliability coefficient."
+    },
+    {
+      "citation": "kobayashi-2021",
+      "level": "none",
+      "types": [
+        "construct"
+      ],
+      "reference_standard": {
+        "type": "other",
+        "name": "Confirmatory factor analysis across HRS and international partner studies (no external clinical reference)"
+      },
+      "sample": {
+        "n": 155690,
+        "population": "12 studies in 26 countries including HRS; first time point per study",
+        "setting": "community",
+        "years": "varies",
+        "us_national": false
+      },
+      "metrics": [
+        {
+          "name": "other",
+          "label": "Number of 12 studies in which the bifactor model fit at reasonable thresholds",
+          "value": 12,
+          "ci": null,
+          "subgroup": null,
+          "quote": "The data fit the models at reasonable thresholds for single-factor models in 6 of the 12 studies and for the bifactor models in all 12 of the 12 studies.",
+          "location": "Abstract",
+          "quote_source": "abstract",
+          "check": "confirmed"
+        }
+      ],
+      "notes": "N=155,690 is the total across all 12 studies, not HRS alone. Supports that brief HRS items measure a latent cognitive construct with a memory-specific factor. Chan 2015 (HRS N=9,471; ELSA N=5,444) found that 'Three common items (day of date, immediate word recall, and delayed word recall) demonstrated DIF by survey', which affects cross-survey comparison of change."
+    }
+  ],
+  "limitations": "No test-retest reliability coefficient or minimal detectable change for the HRS 27-point score was found. Practice effects and panel conditioning bias change estimates (Hale 2020), brief tests have ceiling effects among healthy adults, and proxy interviews switch the scale as respondents decline. Component list confirmed from Crimmins 2011; HRS scoring documentation (start number for backward counting, item scoring) could not be accessed.",
+  "research_opportunities": "Estimate reliability and reliable-change thresholds using HCAP repeat testing; use IRT-based factor scores to reduce ceiling effects; model practice effects and attrition jointly; validate change against clinician-diagnosed decline.",
+  "status": "extracted",
+  "extracted_by": "agent:sonnet",
+  "review": {
+    "checked_by": "agent:opus",
+    "checked_on": "2026-12-09",
+    "result": "partially_confirmed",
+    "notes": "Confirmed Table 5 weighted 69.2% for the LW grouping in self-respondents (n=620, so n corrected from 819) and component list from Crimmins 2011; confirmed Hale 2020 and Kobayashi 2021 abstracts. Removed unverified 'from 20' and mode details; Lee 2021 and Chan 2015 statements were not re-checked."
+  },
+  "related_citations": [
+    "chan-2015",
+    "lee-m-2021"
+  ]
+}

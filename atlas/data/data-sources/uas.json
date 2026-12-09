@@ -1,0 +1,14 @@
+{
+  "status": "draft",
+  "id": "uas",
+  "name": "Understanding America Study",
+  "short_name": "UAS",
+  "source_type": "survey",
+  "steward": "Center for Economic and Social Research, University of Southern California",
+  "population": "Probability-based internet panel of US adults 18 and older (about 8,000 members in 2019), weighted to be nationally representative; cognitive assessment studies used members aged 65+",
+  "us_national": true,
+  "years": "2014-present (AWV surveys fielded April-May 2019 and December 2023-February 2024)",
+  "linkages": [],
+  "access": "registration",
+  "url": "https://uasdata.usc.edu"
+}

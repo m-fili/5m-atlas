@@ -1,0 +1,16 @@
+{
+  "linkages": [
+    "medicare-ffs"
+  ],
+  "status": "draft",
+  "id": "mcbs",
+  "name": "Medicare Current Beneficiary Survey",
+  "short_name": "MCBS",
+  "source_type": "survey",
+  "steward": "Centers for Medicare & Medicaid Services",
+  "population": "Nationally representative rotating-panel sample of Medicare beneficiaries, linked to Medicare claims",
+  "us_national": true,
+  "years": null,
+  "access": "restricted_dua",
+  "url": "https://www.cms.gov/data-research/research/medicare-current-beneficiary-survey"
+}

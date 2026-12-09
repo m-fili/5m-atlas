@@ -1,0 +1,16 @@
+{
+  "id": "medicaid",
+  "name": "Medicaid (T-MSIS Analytic Files)",
+  "short_name": "Medicaid TAF",
+  "source_type": "claims",
+  "steward": "CMS",
+  "population": "Medicaid and CHIP enrollees, including dual-eligible older adults.",
+  "us_national": true,
+  "years": "2014–present",
+  "linkages": [
+    "medicare-ffs"
+  ],
+  "access": "restricted_dua",
+  "url": "https://resdac.org/",
+  "status": "draft"
+}

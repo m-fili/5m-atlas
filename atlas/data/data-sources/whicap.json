@@ -1,0 +1,14 @@
+{
+  "status": "draft",
+  "id": "whicap",
+  "name": "Washington Heights-Inwood Columbia Aging Project",
+  "short_name": "WHICAP",
+  "source_type": "survey",
+  "steward": "Columbia University Irving Medical Center (Taub Institute; Gertrude H. Sergievsky Center)",
+  "population": "Community-based multiethnic cohort of older adults (65+) in northern Manhattan (non-Latinx White, non-Latinx Black, Latinx) with in-person neuropsychological and medical assessments every 18-24 months and consensus dementia diagnosis.",
+  "us_national": false,
+  "years": "1992-present (enrollment cohorts 1992, 1999, 2009)",
+  "linkages": [],
+  "access": "institutional",
+  "url": null
+}

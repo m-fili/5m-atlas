@@ -1,0 +1,41 @@
+{
+  "id": "cognitive-assessment-claims-gao-2023",
+  "outcome": "cognitive-assessment",
+  "name": "Medicare claim for cognitive assessment and care planning (CPT 99483)",
+  "source_type": "claims",
+  "data_sources": [
+    "medicare-ffs"
+  ],
+  "settings": [
+    "community"
+  ],
+  "target_population": "Medicare fee-for-service beneficiaries with cognitive impairment (billed visit requires an independent historian).",
+  "developed_by": "gao-2023",
+  "definition": {
+    "approach": [
+      "procedure_codes"
+    ],
+    "description": "Presence of CPT 99483 on a Part B claim. CMS describes the visit as a separate face-to-face service (typically 60 minutes) with an independent historian, including a cognition-focused exam, functional assessment, staging with standardized instruments (e.g., FAST, CDR), medication reconciliation, safety evaluation and care plan.",
+    "code_systems": [
+      "CPT",
+      "HCPCS"
+    ],
+    "code_list_url": "https://www.cms.gov/cognitive",
+    "lookback": null,
+    "claim_types": [
+      "Part B carrier/professional"
+    ],
+    "instrument": null
+  },
+  "validations": [],
+  "limitations": "No study validating 99483 claims against chart documentation was found. Because the code requires specific elements, a claim likely reflects a real assessment, but the code is rarely used: GAO reported that use tripled from 2018 through 2022, yet a relatively small number of beneficiaries diagnosed with cognitive impairment received the service (GAO's upper-bound estimate: about 2.4% of traditional Medicare beneficiaries with an Alzheimer's or related dementia diagnosis in 2021). It misses assessments done outside this billing code (e.g., during the AWV or other E/M visits).",
+  "research_opportunities": "Audit 99483 claims against chart documentation; combine with other cognitive testing codes for broader claims measures; study Medicare Advantage encounter data.",
+  "status": "extracted",
+  "extracted_by": "agent:sonnet",
+  "review": {
+    "checked_by": "agent:opus",
+    "checked_on": "2026-12-09",
+    "result": "confirmed",
+    "notes": "Checked the GAO product page (published Dec 11, 2023): tripling 2018-2022 and the 2021 upper-bound 2.4% figure confirmed; clarified its denominator. CMS element list not re-checked. No validations."
+  }
+}

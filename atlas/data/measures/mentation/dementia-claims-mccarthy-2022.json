@@ -1,0 +1,880 @@
+{
+  "id": "dementia-claims-mccarthy-2022",
+  "outcome": "dementia",
+  "name": "Bynum-Standard ADRD claims algorithm (1-year, 2 claims >=7 days apart)",
+  "source_type": "claims",
+  "data_sources": [
+    "medicare-ffs"
+  ],
+  "settings": [
+    "community",
+    "nursing_home",
+    "hospital",
+    "post_acute"
+  ],
+  "target_population": "Medicare fee-for-service beneficiaries aged 65 and older",
+  "developed_by": "mccarthy-2022",
+  "definition": {
+    "approach": [
+      "diagnosis_codes"
+    ],
+    "description": "Flag dementia if there is at least one inpatient, SNF, home health or hospice claim with a qualifying ADRD diagnosis code, or at least two Carrier/qualifying hospital-outpatient claims with a qualifying code at least 7 days apart, within a 1-year observation window. Codes are the CCW list plus 331.82, 331.89 and 290.8 (and without 294.8). A sister algorithm (Bynum-EM) accepts one evaluation-and-management Carrier claim. Later studies (Grodstein 2022, Chen 2026, Wu 2026, Gupta 2026, Bhattacharyya 2025) applied ICD-10-CM versions of the same rules.",
+    "code_systems": [
+      "ICD-9-CM",
+      "ICD-10-CM"
+    ],
+    "code_list_url": null,
+    "lookback": "1 year (3-year variant also evaluated)",
+    "claim_types": [
+      "inpatient",
+      "SNF",
+      "home health",
+      "hospice",
+      "carrier",
+      "hospital outpatient (FQHC/RHC/CAH option II only)"
+    ],
+    "instrument": null
+  },
+  "validations": [
+    {
+      "citation": "mccarthy-2022",
+      "level": "proxy",
+      "types": [
+        "criterion"
+      ],
+      "reference_standard": {
+        "type": "survey_algorithm",
+        "name": "HRS Langa-Kabeto-Weir cognitive status (dementia vs CIND/normal), pooled over 4 waves 2006-2012; cutpoints validated against ADAMS"
+      },
+      "sample": {
+        "n": 5784,
+        "population": "HRS 2012 respondents aged 65.5+ continuously enrolled in Medicare FFS Parts A and B for 6 months before and after interview",
+        "setting": "community",
+        "years": "HRS 2012; claims 2010-2014",
+        "us_national": true
+      },
+      "metrics": [
+        {
+          "name": "sensitivity",
+          "value": 0.313,
+          "ci": [
+            0.275,
+            0.35
+          ],
+          "subgroup": null,
+          "quote": "31.3 (27.5–35.0)",
+          "location": "Table 3, Bynum-Standard 1 year",
+          "label": null,
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "specificity",
+          "value": 0.98,
+          "ci": [
+            0.977,
+            0.984
+          ],
+          "subgroup": null,
+          "quote": "98.0 (97.7–98.4)",
+          "location": "Table 3, Bynum-Standard 1 year",
+          "label": null,
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "ppv",
+          "value": 0.703,
+          "ci": [
+            0.65,
+            0.756
+          ],
+          "subgroup": null,
+          "quote": "70.3 (65.0–75.6)",
+          "location": "Table 3, Bynum-Standard 1 year",
+          "label": null,
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "npv",
+          "value": 0.906,
+          "ci": [
+            0.895,
+            0.916
+          ],
+          "subgroup": null,
+          "quote": "90.6 (89.5–91.6)",
+          "location": "Table 3, Bynum-Standard 1 year",
+          "label": null,
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "accuracy",
+          "value": 0.894,
+          "ci": null,
+          "subgroup": null,
+          "quote": "89.4%",
+          "location": "Table 3, Bynum-Standard 1 year (percent agreement)",
+          "label": null,
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "other",
+          "value": 0.293,
+          "ci": null,
+          "subgroup": null,
+          "quote": "0.293",
+          "location": "Table 3, Bynum-Standard 1 year",
+          "label": "Youden index",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        }
+      ],
+      "notes": "Primary variant is the highest-PPV algorithm (Bynum-Standard, 1 year). Weighted to national Medicare FFS estimates. Alternates: Bynum-EM 1 year sens 35.4, spec 97.1, PPV 64.5; Bynum-EM 3 years sens 52.2, spec 93.5, PPV 56.2; Bynum-Standard 3 years sens 48.8, spec 94.9, PPV 60.2. Algorithm prevalence 5.8% vs HRS 12.9%. Sensitivity lower in self-respondents and ages 65-74; PPV higher among Black beneficiaries and proxy-represented persons. ICD-9 era only. Sample included community-dwelling and nursing home residents."
+    },
+    {
+      "citation": "grodstein-2022",
+      "level": "reference",
+      "types": [
+        "criterion"
+      ],
+      "reference_standard": {
+        "type": "clinical_consensus",
+        "name": "Rush Alzheimer's Disease Center annual cohort evaluation (structured battery of 21 cognitive tests, neuropsychologist judgment, clinician final classification using NINCDS/ADRDA criteria)"
+      },
+      "sample": {
+        "n": 1118,
+        "population": "Participants of 5 Rush cohorts (ROS, MAP, MARS, African American Clinical Core, Latino Core) enrolled in Medicare FFS Parts A and B for the 1-year window around the 2016 evaluation; mean age 83, 20% African American; 144 with prevalent dementia (3-year window: n=1,054, 136 cases)",
+        "setting": "community",
+        "years": "Cohort evaluation 2016; claims 2014-2018 (mostly ICD-10)",
+        "us_national": false
+      },
+      "metrics": [
+        {
+          "name": "sensitivity",
+          "label": null,
+          "value": 0.64,
+          "ci": [
+            0.56,
+            0.72
+          ],
+          "subgroup": "1-year window",
+          "quote": "64% (56, 72%)",
+          "location": "Table 1, 1-y window",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "specificity",
+          "label": null,
+          "value": 0.93,
+          "ci": [
+            0.92,
+            0.95
+          ],
+          "subgroup": "1-year window",
+          "quote": "93% (92, 95%)",
+          "location": "Table 1, 1-y window",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "ppv",
+          "label": null,
+          "value": 0.58,
+          "ci": [
+            0.51,
+            0.66
+          ],
+          "subgroup": "1-year window",
+          "quote": "58% (51, 66%)",
+          "location": "Table 1, 1-y window",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "npv",
+          "label": null,
+          "value": 0.95,
+          "ci": [
+            0.93,
+            0.96
+          ],
+          "subgroup": "1-year window",
+          "quote": "95% (93, 96%)",
+          "location": "Table 1, 1-y window",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "accuracy",
+          "label": null,
+          "value": 0.89,
+          "ci": [
+            0.88,
+            0.91
+          ],
+          "subgroup": "1-year window",
+          "quote": "89% (88, 91%)",
+          "location": "Table 1, 1-y window",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "kappa",
+          "label": null,
+          "value": 0.55,
+          "ci": [
+            0.48,
+            0.62
+          ],
+          "subgroup": "1-year window",
+          "quote": "0.55 (0.48, 0.62)",
+          "location": "Table 1, 1-y window",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "sensitivity",
+          "label": null,
+          "value": 0.79,
+          "ci": [
+            0.73,
+            0.86
+          ],
+          "subgroup": "3-year window (n=1,054)",
+          "quote": "79% (73, 86%)",
+          "location": "Table 1, 3-y window",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "specificity",
+          "label": null,
+          "value": 0.88,
+          "ci": [
+            0.86,
+            0.9
+          ],
+          "subgroup": "3-year window (n=1,054)",
+          "quote": "88% (86, 90%)",
+          "location": "Table 1, 3-y window",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "ppv",
+          "label": null,
+          "value": 0.5,
+          "ci": [
+            0.43,
+            0.56
+          ],
+          "subgroup": "3-year window (n=1,054)",
+          "quote": "50% (43, 56%)",
+          "location": "Table 1, 3-y window",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "npv",
+          "label": null,
+          "value": 0.97,
+          "ci": [
+            0.95,
+            0.98
+          ],
+          "subgroup": "3-year window (n=1,054)",
+          "quote": "97% (95, 98%)",
+          "location": "Table 1, 3-y window",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "accuracy",
+          "label": null,
+          "value": 0.87,
+          "ci": [
+            0.85,
+            0.89
+          ],
+          "subgroup": "3-year window (n=1,054)",
+          "quote": "87% (85, 89%)",
+          "location": "Table 1, 3-y window",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "kappa",
+          "label": null,
+          "value": 0.54,
+          "ci": [
+            0.47,
+            0.61
+          ],
+          "subgroup": "3-year window (n=1,054)",
+          "quote": "0.54 (0.47, 0.61)",
+          "location": "Table 1, 3-y window",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        }
+      ],
+      "notes": "Bynum-Standard applied with ICD-9 or ICD-10 codes (99% of 1-year flags from ICD-10 codes). A 2012 index-date analysis (ICD-9 only) gave 1-year sensitivity 54%, specificity 94%, PPV 57%, NPV 93%. Detected cases were more severe (lower MMSE) and more often White than missed cases; false positives had more MCI, memory complaints and comorbidity."
+    },
+    {
+      "citation": "chen-2026",
+      "level": "reference",
+      "types": [
+        "criterion"
+      ],
+      "reference_standard": {
+        "type": "clinical_consensus",
+        "name": "Rush Alzheimer's Disease Center cohort evaluation (19-test battery, neuropsychologist, clinician classification using NINCDS-ADRDA criteria)"
+      },
+      "sample": {
+        "n": 1190,
+        "population": "Traditional Medicare enrollees aged 65.5+ in four Rush cohorts (MAP, ROS, MARS, Clinical Core) with 2018 evaluation; 126 with cohort-assessed dementia",
+        "setting": "community",
+        "years": "Cohort evaluation 2018; claims 2017-2019",
+        "us_national": false
+      },
+      "metrics": [
+        {
+          "name": "sensitivity",
+          "label": null,
+          "value": 0.63,
+          "ci": [
+            0.54,
+            0.71
+          ],
+          "subgroup": null,
+          "quote": "63% (54%, 71%)",
+          "location": "Table 2, Traditional Medicare claims",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "specificity",
+          "label": null,
+          "value": 0.96,
+          "ci": [
+            0.95,
+            0.97
+          ],
+          "subgroup": null,
+          "quote": "96% (95%, 97%)",
+          "location": "Table 2, Traditional Medicare claims",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "ppv",
+          "label": null,
+          "value": 0.66,
+          "ci": [
+            0.57,
+            0.74
+          ],
+          "subgroup": null,
+          "quote": "66% (57%, 74%)",
+          "location": "Table 2, Traditional Medicare claims",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "npv",
+          "label": null,
+          "value": 0.96,
+          "ci": [
+            0.94,
+            0.97
+          ],
+          "subgroup": null,
+          "quote": "96% (94%, 97%)",
+          "location": "Table 2, Traditional Medicare claims",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "accuracy",
+          "label": null,
+          "value": 0.93,
+          "ci": [
+            0.91,
+            0.94
+          ],
+          "subgroup": null,
+          "quote": "93% (91%, 94%)",
+          "location": "Table 2, Traditional Medicare claims",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "kappa",
+          "label": null,
+          "value": 0.64,
+          "ci": [
+            0.57,
+            0.71
+          ],
+          "subgroup": null,
+          "quote": "0.64 (0.57, 0.71)",
+          "location": "Table 2, Traditional Medicare claims",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        }
+      ],
+      "notes": "Traditional Medicare comparison arm of a study focused on Medicare Advantage encounters; ICD-10-CM codes, 1-year window (6 months either side of the 2018 evaluation)."
+    },
+    {
+      "citation": "bhattacharyya-2025",
+      "level": "reference",
+      "types": [
+        "criterion"
+      ],
+      "reference_standard": {
+        "type": "clinical_consensus",
+        "name": "Rush Alzheimer's Disease Center annual cohort evaluation (19-test battery, neuropsychologist review, clinician/neurologist classification)"
+      },
+      "sample": {
+        "n": 5309,
+        "population": "Observations (1,869 participants) from five Rush Alzheimer's Disease Center cohorts with fee-for-service Medicare, mean age 82.9, 21.0% Black; research-based dementia prevalence 9% in the corrected analysis",
+        "setting": "community",
+        "years": "Study visits Oct 2015-Dec 2019; 3-year claims lookback before each visit (per 2026 correction)",
+        "us_national": false
+      },
+      "metrics": [
+        {
+          "name": "accuracy",
+          "label": null,
+          "value": 0.92,
+          "ci": null,
+          "subgroup": null,
+          "quote": "Bynum Standard 0.92 0.57 0.95 0.54 0.96",
+          "location": "Corrected Table 3, Overall (Correction, Alzheimers Dement 2026;22(1):e71161)",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "sensitivity",
+          "label": null,
+          "value": 0.57,
+          "ci": null,
+          "subgroup": null,
+          "quote": "Bynum Standard 0.92 0.57 0.95 0.54 0.96",
+          "location": "Corrected Table 3, Overall (Correction, Alzheimers Dement 2026;22(1):e71161)",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "specificity",
+          "label": null,
+          "value": 0.95,
+          "ci": null,
+          "subgroup": null,
+          "quote": "Bynum Standard 0.92 0.57 0.95 0.54 0.96",
+          "location": "Corrected Table 3, Overall (Correction, Alzheimers Dement 2026;22(1):e71161)",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "ppv",
+          "label": null,
+          "value": 0.54,
+          "ci": null,
+          "subgroup": null,
+          "quote": "Bynum Standard 0.92 0.57 0.95 0.54 0.96",
+          "location": "Corrected Table 3, Overall (Correction, Alzheimers Dement 2026;22(1):e71161)",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "npv",
+          "label": null,
+          "value": 0.96,
+          "ci": null,
+          "subgroup": null,
+          "quote": "Bynum Standard 0.92 0.57 0.95 0.54 0.96",
+          "location": "Corrected Table 3, Overall (Correction, Alzheimers Dement 2026;22(1):e71161)",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        }
+      ],
+      "notes": "Values are from the corrected Table 3 published in the 2026 correction notice (doi:10.1002/alz.71161), which replaced the original Table 3 after a coding error; the correction also states that a standard 3-year lookback before the index visit was used for all definitions (the original article wrongly said 1 year). Row columns are accuracy, sensitivity, specificity, PPV, NPV; no confidence intervals given. Performance was lower in older age, minoritized race, more depressive symptoms and history of stroke. Applied with ICD-10 codes and a 3-year lookback before the visit (not the 1-year window of the primary Bynum-Standard variant). The original article reported sensitivity 0.80 and specificity 0.88 for Bynum Standard; the correction attributes this to an error in coding its lookback."
+    },
+    {
+      "citation": "wu-2026",
+      "level": "proxy",
+      "types": [
+        "criterion"
+      ],
+      "reference_standard": {
+        "type": "survey_algorithm",
+        "name": "NHATS probable dementia classification (reported diagnosis, AD8 >=2, or cognitive tests 1.5 SD below mean in >=2 domains) vs possible/no dementia"
+      },
+      "sample": {
+        "n": 2980,
+        "population": "Community-dwelling NHATS participants continuously enrolled in Medicare FFS for 1 year before the interview: 2,980 (Round 7), 2,208 (Round 9), 1,543 (Round 11)",
+        "setting": "community",
+        "years": "NHATS 2017, 2019, 2021-2022; 1-year lookback",
+        "us_national": true
+      },
+      "metrics": [
+        {
+          "name": "sensitivity",
+          "label": null,
+          "value": 0.291,
+          "ci": [
+            0.241,
+            0.342
+          ],
+          "subgroup": "FFS, Round 7 (2017)",
+          "quote": "29.1(24.1, 34.2)",
+          "location": "Table 2, Round 7 (2017), 1-year, Bynum, fee-for-service",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "specificity",
+          "label": null,
+          "value": 0.989,
+          "ci": [
+            0.985,
+            0.993
+          ],
+          "subgroup": "FFS, Round 7 (2017)",
+          "quote": "98.9(98.5, 99.3)",
+          "location": "Table 2, Round 7 (2017), 1-year, Bynum, fee-for-service",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "ppv",
+          "label": null,
+          "value": 0.704,
+          "ci": [
+            0.612,
+            0.796
+          ],
+          "subgroup": "FFS, Round 7 (2017)",
+          "quote": "70.4(61.2, 79.6)",
+          "location": "Table 2, Round 7 (2017), 1-year, Bynum, fee-for-service",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "npv",
+          "label": null,
+          "value": 0.941,
+          "ci": [
+            0.932,
+            0.949
+          ],
+          "subgroup": "FFS, Round 7 (2017)",
+          "quote": "94.1(93.2, 94.9)",
+          "location": "Table 2, Round 7 (2017), 1-year, Bynum, fee-for-service",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "sensitivity",
+          "label": null,
+          "value": 0.364,
+          "ci": [
+            0.31,
+            0.419
+          ],
+          "subgroup": "FFS, Round 9 (2019)",
+          "quote": "36.4(31.0, 41.9)",
+          "location": "Table 2, Round 9 (2019), 1-year, Bynum, fee-for-service",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "specificity",
+          "label": null,
+          "value": 0.98,
+          "ci": [
+            0.972,
+            0.987
+          ],
+          "subgroup": "FFS, Round 9 (2019)",
+          "quote": "98.0(97.2, 98.7)",
+          "location": "Table 2, Round 9 (2019), 1-year, Bynum, fee-for-service",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "ppv",
+          "label": null,
+          "value": 0.621,
+          "ci": [
+            0.517,
+            0.726
+          ],
+          "subgroup": "FFS, Round 9 (2019)",
+          "quote": "62.1(51.7, 72.6)",
+          "location": "Table 2, Round 9 (2019), 1-year, Bynum, fee-for-service",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "npv",
+          "label": null,
+          "value": 0.944,
+          "ci": [
+            0.935,
+            0.953
+          ],
+          "subgroup": "FFS, Round 9 (2019)",
+          "quote": "94.4(93.5, 95.3)",
+          "location": "Table 2, Round 9 (2019), 1-year, Bynum, fee-for-service",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "sensitivity",
+          "label": null,
+          "value": 0.239,
+          "ci": [
+            0.168,
+            0.31
+          ],
+          "subgroup": "FFS, Round 11 (2021-2022)",
+          "quote": "23.9(16.8, 31.0)",
+          "location": "Table 2, Round 11 (2021-2022), 1-year, Bynum, fee-for-service",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "specificity",
+          "label": null,
+          "value": 0.989,
+          "ci": [
+            0.982,
+            0.995
+          ],
+          "subgroup": "FFS, Round 11 (2021-2022)",
+          "quote": "98.9(98.2, 99.5)",
+          "location": "Table 2, Round 11 (2021-2022), 1-year, Bynum, fee-for-service",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "ppv",
+          "label": null,
+          "value": 0.66,
+          "ci": [
+            0.509,
+            0.811
+          ],
+          "subgroup": "FFS, Round 11 (2021-2022)",
+          "quote": "66.0(50.9, 81.1)",
+          "location": "Table 2, Round 11 (2021-2022), 1-year, Bynum, fee-for-service",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "npv",
+          "label": null,
+          "value": 0.934,
+          "ci": [
+            0.92,
+            0.947
+          ],
+          "subgroup": "FFS, Round 11 (2021-2022)",
+          "quote": "93.4(92.0, 94.7)",
+          "location": "Table 2, Round 11 (2021-2022), 1-year, Bynum, fee-for-service",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        }
+      ],
+      "notes": "Survey-weighted national estimates; reference is a survey-based classification, not clinical diagnosis. Bynum-Standard applied with ICD-10-CM codes and a 1-year lookback. Medicare Advantage results are recorded on the Chen 2026 MA measure. 2-year lookback (Rounds 9 and 11) gave modestly higher sensitivity."
+    },
+    {
+      "citation": "gupta-2026",
+      "level": "proxy",
+      "types": [
+        "criterion"
+      ],
+      "reference_standard": {
+        "type": "survey_algorithm",
+        "name": "NHATS probable dementia classification (reported diagnosis, AD8 >=2, or cognitive tests 1.5 SD below mean in >=2 domains) vs possible/no dementia"
+      },
+      "sample": {
+        "n": 2204,
+        "population": "Community-dwelling NHATS 2019 (Round 9) respondents aged 65+ continuously enrolled in Medicare FFS; 259 with probable dementia",
+        "setting": "community",
+        "years": "NHATS 2019; claims 6 months before and after interview",
+        "us_national": true
+      },
+      "metrics": [
+        {
+          "name": "sensitivity",
+          "label": null,
+          "value": 0.488,
+          "ci": [
+            0.419,
+            0.557
+          ],
+          "subgroup": null,
+          "quote": "48.8 (41.9–55.7)",
+          "location": "Table 2, Bynum Standard 1-year",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "specificity",
+          "label": null,
+          "value": 0.978,
+          "ci": [
+            0.97,
+            0.985
+          ],
+          "subgroup": null,
+          "quote": "97.8 (97.0–98.5)",
+          "location": "Table 2, Bynum Standard 1-year",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "ppv",
+          "label": null,
+          "value": 0.656,
+          "ci": [
+            0.569,
+            0.744
+          ],
+          "subgroup": null,
+          "quote": "65.6 (56.9–74.4)",
+          "location": "Table 2, Bynum Standard 1-year",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "npv",
+          "label": null,
+          "value": 0.956,
+          "ci": [
+            0.947,
+            0.965
+          ],
+          "subgroup": null,
+          "quote": "95.6 (94.7–96.5)",
+          "location": "Table 2, Bynum Standard 1-year",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "other",
+          "label": "Youden index",
+          "value": 0.47,
+          "ci": [
+            0.4,
+            0.53
+          ],
+          "subgroup": null,
+          "quote": "0.47 (0.40-0.53)",
+          "location": "Table 2, Bynum Standard 1-year",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        }
+      ],
+      "notes": "Weighted to national FFS population. Bynum Standard 3-year: sensitivity 65.8%, specificity 95.4%, PPV 55.3%, NPV 97.0%. Bynum 1-year had the highest PPV of the three algorithms compared."
+    },
+    {
+      "citation": "wang-2025b",
+      "level": "reference",
+      "types": [
+        "criterion"
+      ],
+      "reference_standard": {
+        "type": "clinical_consensus",
+        "name": "ARIC syndromic dementia classification (neurocognitive battery with expert review)"
+      },
+      "sample": {
+        "n": 1679,
+        "population": "ARIC participants dementia-free at Visit 5 with dementia status at Visit 6 and >=1 year Medicare FFS Parts A/B; 94 incident dementia cases",
+        "setting": "community",
+        "years": "Visit 5 2011-2013 to Visit 6 2016-2017",
+        "us_national": false
+      },
+      "metrics": [
+        {
+          "name": "sensitivity",
+          "label": null,
+          "value": 0.277,
+          "ci": [
+            0.186,
+            0.367
+          ],
+          "subgroup": "incident dementia, 1-year lookback",
+          "quote": "27.7 (18.6−36.7)",
+          "location": "Table 5, 1-year lookback window (sensitivity analysis), both ICD-9 and ICD-10, Bynum",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "specificity",
+          "label": null,
+          "value": 0.992,
+          "ci": [
+            0.988,
+            0.997
+          ],
+          "subgroup": "incident dementia, 1-year lookback",
+          "quote": "99.2 (98.8−99.7)",
+          "location": "Table 5, 1-year lookback window (sensitivity analysis), both ICD-9 and ICD-10, Bynum",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "ppv",
+          "label": null,
+          "value": 0.684,
+          "ci": [
+            0.536,
+            0.832
+          ],
+          "subgroup": "incident dementia, 1-year lookback",
+          "quote": "68.4 (53.6−83.2)",
+          "location": "Table 5, 1-year lookback window (sensitivity analysis), both ICD-9 and ICD-10, Bynum",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "npv",
+          "label": null,
+          "value": 0.959,
+          "ci": [
+            0.949,
+            0.968
+          ],
+          "subgroup": "incident dementia, 1-year lookback",
+          "quote": "95.9 (94.9−96.8)",
+          "location": "Table 5, 1-year lookback window (sensitivity analysis), both ICD-9 and ICD-10, Bynum",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        }
+      ],
+      "notes": "Bynum algorithm used as a comparator for INCIDENT dementia at Visit 6, not prevalent dementia. With an all-available lookback it gave sensitivity 39.4%, specificity 98.4%, PPV 58.7%, NPV 96.5%. The 2026 correction (Am J Epidemiol 2026;195(8):2325, doi:10.1093/aje/kwag142, PMC13437066) was read: it fixes only a typographical error in Table 1 and Supplementary Tables S1-S2 (Algorithm 1 code ‘294.0’ had been printed as ‘290.40’) and states results are unaffected; Table 5 values are unchanged."
+    }
+  ],
+  "limitations": "Sensitivity varies with the reference standard and window: about 0.25-0.36 against survey-based classifications (HRS, NHATS) and incident ARIC dementia, and 0.57-0.79 against Rush clinical evaluations. Specificity is consistently high (0.88-0.99). The original validation used ICD-9 claims and the HRS survey classification rather than clinical diagnosis; ICD-10 and Medicare Advantage performance has since been reported.",
+  "research_opportunities": "Validate against clinician-adjudicated dementia outside Rush and ARIC, report subgroup performance in ICD-10 data, and combine claims with Part D and MDS/OASIS information to raise sensitivity.",
+  "status": "extracted",
+  "extracted_by": "agent:sonnet",
+  "review": {
+    "checked_by": "agent:opus",
+    "checked_on": "2026-12-09",
+    "result": "corrected",
+    "notes": "All McCarthy 2022 Table 3 values confirmed against full text. Added head-to-head validations from full text: Grodstein 2022 (Rush), Chen 2026 Traditional Medicare arm, Bhattacharyya 2025 corrected Table 3, Wu 2026 and Gupta 2026 (NHATS), and Wang 2025 ARIC (incident dementia); updated limitations to reflect them. Wang 2025 correction kwag142 (PMC13437066) read: Table 1/S1/S2 typo only; the Wang 2025 Table 5 comparator values recorded here are unaffected."
+  },
+  "related_citations": [
+    "bhattacharyya-2026-correction",
+    "wang-2025b-correction"
+  ]
+}

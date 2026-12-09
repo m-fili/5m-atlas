@@ -1,0 +1,94 @@
+{
+  "id": "caregiver-identification-ehr-green-2024",
+  "outcome": "caregiver-identification",
+  "name": "EHR structured contacts and clinical-note mentions of caregivers (Epic contact tabs)",
+  "source_type": "ehr",
+  "data_sources": [
+    "ehr-single-system"
+  ],
+  "settings": [
+    "community"
+  ],
+  "target_population": "People aged 65 and older living with dementia (ICD-10 codes or dementia medications, confirmed in clinic notes) and polypharmacy, seen in primary care or memory clinics of two Epic-based health systems (Johns Hopkins, Maryland and Kaiser Permanente Colorado), and their self-identified caregivers.",
+  "developed_by": null,
+  "definition": {
+    "approach": [
+      "combination"
+    ],
+    "description": "Caregivers are located by chart abstraction in the 'contact information' or 'patient contacts' tab (name and relationship, not role), in clinical notes, and by whether the caregiver has registered for proxy access to the patient portal. The Epic tabs and fields differed between the two systems.",
+    "code_systems": [],
+    "code_list_url": null,
+    "lookback": null,
+    "claim_types": [],
+    "instrument": null
+  },
+  "validations": [
+    {
+      "citation": "green-2024",
+      "level": "proxy",
+      "types": [
+        "criterion"
+      ],
+      "reference_standard": {
+        "type": "other",
+        "name": "Self-identified caregivers recruited by mailed letters and phone calls to the homes of people with dementia and interviewed; their charts were then reviewed"
+      },
+      "sample": {
+        "n": 22,
+        "population": "22 self-identified caregivers of people living with dementia who were interviewed, matched to chart review of the care recipient",
+        "setting": "community",
+        "years": "2022 (March-May recruitment)",
+        "us_national": false
+      },
+      "metrics": [
+        {
+          "name": "other",
+          "label": "Documentation completeness: interviewed caregiver named in contact information/patient contacts tab (20/22)",
+          "value": 0.91,
+          "ci": null,
+          "subgroup": null,
+          "quote": "Caregivers of people with dementia (N=22) were usually identified in the “contact information” or “patient contacts” tab (n=20, 91%) by their name and relation to the people with dementia; this tab did not specify the caregiver’s role.",
+          "location": "Abstract (Results); Table 2",
+          "quote_source": "full_text",
+          "check": "corrected"
+        },
+        {
+          "name": "other",
+          "label": "Documentation completeness: interviewed caregiver mentioned in clinical notes (21/22)",
+          "value": 0.96,
+          "ci": null,
+          "subgroup": null,
+          "quote": "Caregivers were also mentioned, and their roles were described to a varying degree in clinical notes (n=21, 96%).",
+          "location": "Abstract (Results); Table 2",
+          "quote_source": "full_text",
+          "check": "corrected"
+        },
+        {
+          "name": "other",
+          "label": "Documentation completeness: interviewed caregiver had proxy access to the patient portal (1/22)",
+          "value": 0.05,
+          "ci": null,
+          "subgroup": null,
+          "quote": "Only 1 caregiver had proxy access to the patient portal.",
+          "location": "Results; Table 2 (Yes 1 (5))",
+          "quote_source": "full_text",
+          "check": "corrected"
+        }
+      ],
+      "notes": "These are documentation-completeness proportions among 22 interviewed caregivers, not sensitivity estimates of a defined identification algorithm: the contact tab records a name and relationship but not caregiving role, and no specificity or non-caregiver comparison exists. The portal-proxy value (5%) is the paper's Table 2 figure. Interviewed caregivers reported additional caregivers in 17/22 (77%); chart review suggested multiple caregivers in 16/22 (73%). A 'lay caregiver' field identified caregivers in 3 cases (27%, one system)."
+    }
+  ],
+  "limitations": "Small exploratory sample from two Epic systems. Caregivers were recruited through the homes of chart-identified patients and self-selected, so they were likely more engaged and more visible in the chart; specificity cannot be calculated. The contact tab does not record caregiver role, and other contact entries may not be caregivers.",
+  "research_opportunities": "Population-level comparison of EHR caregiver fields with survey-reported caregiving, including specificity; test of structured caregiver role fields.",
+  "status": "extracted",
+  "extracted_by": "agent:sonnet",
+  "review": {
+    "checked_by": "agent:opus",
+    "checked_on": "2026-12-09",
+    "result": "corrected",
+    "notes": "Checked full text (PMC XML). Values confirmed, but metric names changed from sensitivity to other (documentation completeness) per the study design; the extractor-computed 0.045 was replaced by the paper-reported 5% (Table 2). Fixed the limitation that recruits were identified through the chart (they were recruited by mailed letters and self-identified), the reference-standard type, and added 2022 recruitment dates."
+  },
+  "related_citations": [
+    "ku-2025"
+  ]
+}

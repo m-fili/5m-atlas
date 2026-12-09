@@ -1,0 +1,107 @@
+{
+  "id": "dementia-survey-kasper-2013",
+  "outcome": "dementia",
+  "name": "NHATS probable/possible/no dementia classification",
+  "source_type": "survey",
+  "data_sources": [
+    "nhats"
+  ],
+  "settings": [
+    "community"
+  ],
+  "target_population": "NHATS participants (Medicare beneficiaries aged 65+) living in the community or residential care settings other than nursing homes; nursing home residents are not interviewed and cannot be classified by this scheme",
+  "developed_by": "kasper-2013",
+  "definition": {
+    "approach": [
+      "self_report",
+      "proxy_report",
+      "performance_test"
+    ],
+    "description": "Probable dementia if (1) self or proxy reports a doctor's diagnosis of dementia/Alzheimer's disease, (2) proxy AD8 score of 2 or higher, or (3) scores at or below 1.5 SD below the self-respondent mean in at least two of three domains (memory: immediate/delayed 10-word recall; orientation: date, President/Vice President naming; executive function: clock drawing). Possible dementia is impairment in one domain; otherwise no dementia.",
+    "code_systems": [],
+    "code_list_url": "https://nhats.org/nhats/methods-documentation/archive",
+    "lookback": null,
+    "claim_types": [],
+    "instrument": "AD8 informant interview; 10-word recall; orientation items; clock drawing test"
+  },
+  "validations": [
+    {
+      "citation": "kasper-2013",
+      "level": "reference",
+      "types": [
+        "criterion"
+      ],
+      "reference_standard": {
+        "type": "clinical_consensus",
+        "name": "ADAMS Wave E consensus research diagnosis (3-4 hour in-home clinical assessment; DSM-III-R/DSM-IV-anchored; dementia, CIND, normal)"
+      },
+      "sample": {
+        "n": 121,
+        "population": "ADAMS Wave E participants aged 65+ drawn from HRS (35 dementia, 43 CIND, 43 normal); NHATS criteria applied to their data, including an added clock drawing test",
+        "setting": "community",
+        "years": "2010",
+        "us_national": true
+      },
+      "metrics": [
+        {
+          "name": "sensitivity",
+          "label": null,
+          "value": 0.657,
+          "ci": null,
+          "subgroup": "Narrow definition (probable dementia) vs ADAMS dementia",
+          "quote": "Sensitivity for the narrow NHATS definition (proportion correctly identified among ADAMS dementia diagnosis cases) is 65.7%.",
+          "location": "NHATS Technical Paper #5, p. 8-9; Table 6",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "specificity",
+          "label": null,
+          "value": 0.872,
+          "ci": null,
+          "subgroup": "Narrow definition vs ADAMS CIND + normal (75/86)",
+          "quote": "Possible +No dementia 34.3% (12) 87.2% (75) 56.4% (44) 100.0% (43)",
+          "location": "NHATS Technical Paper #5, Table 6 (column CIND+ Normal (86))",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "sensitivity",
+          "label": null,
+          "value": 0.857,
+          "ci": null,
+          "subgroup": "Broad definition (probable + possible) vs ADAMS dementia",
+          "quote": "If a broader definition of probable or possible dementia is used, sensitivity improves—85.7% against a dementia diagnosis in ADAMS",
+          "location": "NHATS Technical Paper #5, p. 9; Table 6",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "specificity",
+          "label": null,
+          "value": 0.616,
+          "ci": null,
+          "subgroup": "Broad definition vs ADAMS CIND + normal",
+          "quote": "Specificity declines against persons classified as normal or CIND by ADAMS (61.6%)",
+          "location": "NHATS Technical Paper #5, p. 9; Table 6",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        }
+      ],
+      "notes": "Primary source read (Technical Paper #5, July 2013, in the NHATS dementia classification package on nhats.org). Small sample (n = 121, 35 dementia); no CIs reported. The narrative text assigns 87.2% to 'normal' and 100% to 'normal plus CIND', but Table 6 shows 87.2% (75/86) against CIND+normal and 100% (43/43) against normal only; values here follow the table. Chyr et al. 2024 repeats the 65.7%/87.2% figures."
+    }
+  ],
+  "limitations": "Validated in a single small ADAMS wave (n = 121, 35 dementia cases) without CIs; narrow definition misses about one-third of ADAMS dementia; broad definition has low specificity against CIND. Cut-points are sample-relative (1.5 SD below round-1 self-respondent means). Nursing home residents are not classified; proxy cases without cognitive tests rely on diagnosis report and AD8.",
+  "research_opportunities": "Validation in larger samples, later rounds and by race/ethnicity; comparison with HCAP-based classification (NHATS/HCAP linkage) and with claims.",
+  "status": "extracted",
+  "extracted_by": "agent:sonnet",
+  "review": {
+    "checked_by": "agent:opus",
+    "checked_on": "2026-12-09",
+    "result": "corrected",
+    "notes": "Located and read the primary NHATS Technical Paper #5 (nhats.org dementia classification package). Replaced the secondary Chyr 2024 citation with kasper-2013; confirmed 65.7%/87.2% against Table 6 and added n=121, ADAMS Wave E 2010 and the broad-definition values. Removed nursing_home setting (NH residents not classified)."
+  },
+  "related_citations": [
+    "chyr-2024"
+  ]
+}

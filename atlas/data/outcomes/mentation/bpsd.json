@@ -1,0 +1,18 @@
+{
+  "id": "bpsd",
+  "domain": "mentation",
+  "category": "management",
+  "name": "Behavioral and psychological symptoms (BPSD)",
+  "definition": "Behavioral and psychological symptoms of dementia, such as agitation, aggression, psychosis, apathy, and sleep disturbance.",
+  "why_it_matters": "BPSD affect most people with dementia over the disease course, drive caregiver distress and nursing home placement, and are a target of non-drug care programs.",
+  "settings": [
+    "community",
+    "nursing_home"
+  ],
+  "m_tags": [
+    "mentation"
+  ],
+  "related_outcomes": [],
+  "research_gaps": "The best-characterized US measures are the MDS 3.0 behavior items (ARBS) in nursing homes and the NPI-Q in research cohorts, and neither has been validated against a clinical reference standard in a representative sample. MDS appears to under-detect behaviors. Claims and EHR/NLP approaches have little or no validation, and no national community survey has a verified BPSD measure.",
+  "status": "extracted"
+}

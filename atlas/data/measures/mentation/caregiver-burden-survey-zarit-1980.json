@@ -1,0 +1,115 @@
+{
+  "id": "caregiver-burden-survey-zarit-1980",
+  "outcome": "caregiver-burden",
+  "name": "Zarit Burden Interview (22-item full version and 14-item brief version)",
+  "source_type": "survey",
+  "data_sources": [],
+  "settings": [
+    "community"
+  ],
+  "target_population": "Family caregivers of older adults, most often those with dementia (developed in US family caregivers of impaired elderly; brief 14-item version tested in Black and White dementia caregivers in Los Angeles County).",
+  "developed_by": "zarit-1980",
+  "definition": {
+    "approach": [
+      "instrument_score"
+    ],
+    "description": "A 22-item self-report scale in which caregivers rate how often they experience feelings of burden (for example strain, embarrassment, loss of control, social and financial impact) on a 5-point scale; items are summed to a total score. A 14-item brief version (Knight three-factor model: embarrassment/anger, patient dependency, self-criticism) has been tested in US dementia caregivers. It is not part of NHATS/NSOC and is administered in research cohorts and trials.",
+    "code_systems": [],
+    "code_list_url": null,
+    "lookback": null,
+    "claim_types": [],
+    "instrument": "Zarit Burden Interview (ZBI-22; brief 14-item version)"
+  },
+  "validations": [
+    {
+      "citation": "flynn-longmire-2011",
+      "level": "proxy",
+      "types": [
+        "construct",
+        "reliability"
+      ],
+      "reference_standard": {
+        "type": "other",
+        "name": "No external reference standard; internal consistency and confirmatory factor analysis of the 14-item three-factor model, tested for invariance across Black and White caregivers"
+      },
+      "sample": {
+        "n": 400,
+        "population": "Black (n=175) and White (n=225) family caregivers of persons with dementia, pooled from an Alzheimer's Disease Research Center convenience sample (1990-1996) and a probability sample from the Stress, Ethnicity, and Caregiving study (2001-2003)",
+        "setting": "community",
+        "years": "1990-2003",
+        "us_national": false
+      },
+      "metrics": [
+        {
+          "name": "other",
+          "label": "Cronbach's alpha, 22 items, Black caregivers",
+          "value": 0.92,
+          "ci": null,
+          "subgroup": "Black caregivers",
+          "quote": "The internal consistency for all 22 items for the Black sample in this study is α = .92, and α = .93 for the White sample.",
+          "location": "Methods, Measures (Burden)",
+          "quote_source": "full_text",
+          "check": "corrected"
+        },
+        {
+          "name": "other",
+          "label": "Cronbach's alpha, 22 items, White caregivers",
+          "value": 0.93,
+          "ci": null,
+          "subgroup": "White caregivers",
+          "quote": "The internal consistency for all 22 items for the Black sample in this study is α = .92, and α = .93 for the White sample.",
+          "location": "Methods, Measures (Burden)",
+          "quote_source": "full_text",
+          "check": "corrected"
+        },
+        {
+          "name": "other",
+          "label": "Cronbach's alpha, 14-item brief version, Black caregivers",
+          "value": 0.88,
+          "ci": null,
+          "subgroup": "Black caregivers",
+          "quote": "the α was .88 for the Black caregivers and .90 for the White caregivers.",
+          "location": "Methods, Measures (Burden)",
+          "quote_source": "full_text",
+          "check": "corrected"
+        },
+        {
+          "name": "other",
+          "label": "Cronbach's alpha, 14-item brief version, White caregivers",
+          "value": 0.9,
+          "ci": null,
+          "subgroup": "White caregivers",
+          "quote": "the α was .88 for the Black caregivers and .90 for the White caregivers.",
+          "location": "Methods, Measures (Burden)",
+          "quote_source": "full_text",
+          "check": "corrected"
+        },
+        {
+          "name": "other",
+          "label": "RMSEA, 14-item three-factor model, Hypothesis 1 test (90% CI)",
+          "value": 0.062,
+          "ci": [
+            0.055,
+            0.07
+          ],
+          "subgroup": null,
+          "quote": "The RMSEA was good at .062 and fell within a CI that ranged from .055 to .070.",
+          "location": "Results, Factor Analysis Results (Hypothesis 1)",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        }
+      ],
+      "notes": "The three-factor model fit and was invariant across the two racial groups for number of factors, loadings, and covariances. CFI was .903, .901 and .902 for the three hypothesis tests (not recorded as metrics). The RMSEA CI is a 90% interval. Sample was drawn from two Los Angeles County studies (USC ADRC convenience sample 1990-1996 and the SECS probability sample 2001-2003), not REACH."
+    }
+  ],
+  "limitations": "Psychometric evidence located for the US is limited to one factor-analytic and reliability study in a Los Angeles sample; no US criterion validation against a clinical reference standard and no predictive validation (for example institutionalization) was found. The 22-item version is long for routine use. Not collected in NHATS/NSOC, so it cannot be used in national survey linkages.",
+  "research_opportunities": "Test the ZBI in nationally representative or REACH II samples; evaluate predictive validity for caregiver health, care-recipient institutionalization and health care use; compare against NSOC-derived strain measures.",
+  "status": "extracted",
+  "extracted_by": "agent:sonnet",
+  "review": {
+    "checked_by": "agent:opus",
+    "checked_on": "2026-12-09",
+    "result": "corrected",
+    "notes": "Flynn Longmire 2011: abstract confirmed from PubMed/PMC XML; body text (OUP, not open access in Europe PMC XML) was read from the PMC HTML page with a verbatim-quote request, and all five stored quotes matched word for word. Fixed the alpha locations (Methods, Measures) and added subgroups; noted the 90% CI."
+  }
+}

@@ -1,0 +1,136 @@
+{
+  "id": "bpsd-survey-gonzalez-2025",
+  "outcome": "bpsd",
+  "name": "Neuropsychiatric Inventory Questionnaire (NPI-Q) in the NACC Uniform Data Set",
+  "source_type": "registry",
+  "data_sources": [
+    "nacc"
+  ],
+  "settings": [
+    "community"
+  ],
+  "target_population": "Individuals evaluated at NIA Alzheimer's Disease Research Centers with a knowledgeable informant (cognitively normal, MCI and dementia).",
+  "developed_by": "gonzalez-2025",
+  "definition": {
+    "approach": [
+      "proxy_report",
+      "instrument_score"
+    ],
+    "description": "Informant-completed 12-item questionnaire covering delusions, hallucinations, agitation/aggression, depression, anxiety, elation, apathy, disinhibition, irritability, aberrant motor behavior, sleep and appetite; total severity score 0-36 collected at each UDS visit. Gonzalez 2025 derives a total severity cutoff (4 or more for clear behavioral disturbance) and four subscales.",
+    "code_systems": [],
+    "code_list_url": "https://naccdata.org/",
+    "lookback": "Informant report (recall window not verified)",
+    "claim_types": [],
+    "instrument": "NPI-Q"
+  },
+  "validations": [
+    {
+      "citation": "gonzalez-2025",
+      "level": "reference",
+      "types": [
+        "criterion",
+        "construct",
+        "reliability"
+      ],
+      "reference_standard": {
+        "type": "structured_instrument",
+        "name": "Clinician rating of behavioral disturbance from the CDR Dementia Staging Instrument plus NACC FTLD Behavior and Language Domains (scored independently of other UDS data, including the NPI-Q); CDR global stage for cognitive criterion"
+      },
+      "sample": {
+        "n": 45274,
+        "population": "Participants with a collateral completing the NPI-Q at the initial visit at 46 ADRCs (reliability subset n=29,679 with a second NPI-Q; mean retest interval 4.84 years)",
+        "setting": "community",
+        "years": "June 2005-June 2023",
+        "us_national": false
+      },
+      "metrics": [
+        {
+          "name": "c_statistic",
+          "label": null,
+          "value": 0.87,
+          "ci": [
+            0.86,
+            0.87
+          ],
+          "subgroup": "NPI-Q total severity vs. clearly disturbed behavior rating",
+          "quote": "behavioral disturbance (clearly disturbed vs. not; AUC = .87, 95% CI [.86, .87])",
+          "location": "Results, Criterion validity",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "sensitivity",
+          "label": null,
+          "value": 0.76,
+          "ci": null,
+          "subgroup": "Total severity 4 or more vs. clear behavioral disturbance",
+          "quote": "an optimal cutoff of ≥3 for dementia (sensitivity = .74, specificity = .74) and ≥4 for clear behavioral disturbance (sensitivity = .76, specificity = .82)",
+          "location": "Results, Criterion validity",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "specificity",
+          "label": null,
+          "value": 0.82,
+          "ci": null,
+          "subgroup": "Total severity 4 or more vs. clear behavioral disturbance",
+          "quote": "an optimal cutoff of ≥3 for dementia (sensitivity = .74, specificity = .74) and ≥4 for clear behavioral disturbance (sensitivity = .76, specificity = .82)",
+          "location": "Results, Criterion validity",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "c_statistic",
+          "label": null,
+          "value": 0.8,
+          "ci": [
+            0.8,
+            0.81
+          ],
+          "subgroup": "NPI-Q total severity vs. CDR dementia stage",
+          "quote": "cognitive stage (demented vs. not; AUC = .80, 95% CI [.80, .81])",
+          "location": "Results, Criterion validity",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "icc",
+          "label": null,
+          "value": 0.79,
+          "ci": [
+            0.79,
+            0.8
+          ],
+          "subgroup": "Test-retest, mean 4.84 years between visits",
+          "quote": "The temporal consistency was good for the total severity score (ICC = .79, 95% CI [.79, .80]",
+          "location": "Results, Reliability",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "other",
+          "label": "McDonald's omega",
+          "value": 0.86,
+          "ci": null,
+          "subgroup": null,
+          "quote": "The NPI-Q total severity had good internal consistency (total ω = .86) at a single time point",
+          "location": "Results, Reliability",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        }
+      ],
+      "notes": "The criterion is a structured clinician rating (CDR plus NACC FTLD behavior domain), which the authors state is scored independently of the NPI-Q; it counts as a structured clinical instrument but it is not a consensus BPSD diagnosis, is made at the same visit and likely draws on the same informant. 'Clearly disturbed vs. not' cut point for the criterion is not further defined in the text read. Most participants (78.6%) had no behavioral disturbance on the criterion rating. Retest within a year (n=5,615): ICC .78 (.77-.79). ADRC volunteer cohort."
+    }
+  ],
+  "limitations": "Instrument is informant-based, some items are double-barreled (for example sleep), and the NACC cohort is a research volunteer population that is not representative of US community-dwelling people with dementia. NPI-Q is not available in national surveys or claims.",
+  "research_opportunities": "Evaluate NPI-Q cutoffs in clinical (non-research) samples; harmonize NPI-Q with MDS and EHR behavior measures across settings.",
+  "status": "extracted",
+  "extracted_by": "agent:sonnet",
+  "review": {
+    "checked_by": "agent:opus",
+    "checked_on": "2026-12-09",
+    "result": "corrected",
+    "notes": "Full text (PMC11903187) read; AUC .87 [.86,.87], sens .76/spec .82 at >=4, AUC .80, ICC .79 [.79,.80], omega .86 all confirmed verbatim. source_type changed survey->registry (NACC UDS; id kept); years set to June 2005-June 2023; notes clarify the clinician-rating criterion (structured, independent of NPI-Q, but same visit/informant)."
+  }
+}

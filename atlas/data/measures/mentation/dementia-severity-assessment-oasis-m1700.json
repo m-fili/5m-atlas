@@ -1,0 +1,37 @@
+{
+  "id": "dementia-severity-assessment-oasis-m1700",
+  "outcome": "dementia-severity",
+  "name": "OASIS cognitive functioning item (M1700)",
+  "source_type": "assessment",
+  "data_sources": [
+    "oasis"
+  ],
+  "settings": [
+    "post_acute",
+    "community"
+  ],
+  "target_population": "Medicare home health patients receiving skilled home care",
+  "developed_by": null,
+  "definition": {
+    "approach": [
+      "instrument_score"
+    ],
+    "description": "Clinician-rated ordinal item on the patient's cognitive functioning in the Medicare home health OASIS. M1700 was carried forward unchanged into OASIS-E (effective 1 January 2023), which added the BIMS (C0100-C0500) alongside it in Section C. Researchers often dichotomize it into low vs high cognitive symptom severity.",
+    "code_systems": [],
+    "code_list_url": null,
+    "lookback": "Current OASIS assessment",
+    "claim_types": [],
+    "instrument": "OASIS M1700 (OASIS-C through OASIS-E; BIMS items added in OASIS-E)"
+  },
+  "validations": [],
+  "limitations": "No stand-alone validation of the OASIS cognitive functioning item against a clinical reference was found. It is a component of the severe-dementia outcome in Anand 2024 (MDS/OASIS-based) and a severity stratifier in Burgdorf 2026 (abstract only reviewed). Item wording and response categories were not extracted from the OASIS manual.",
+  "research_opportunities": "Validate the OASIS cognitive item and OASIS-E BIMS against clinical staging and against the MDS CFS where residents move between SNF and home health; study consistency across the 2023 item change.",
+  "status": "extracted",
+  "extracted_by": "agent:sonnet",
+  "review": {
+    "checked_by": "agent:opus",
+    "checked_on": "2026-12-09",
+    "result": "corrected",
+    "notes": "No validation entries to check. Corrected the claim that M1700 was superseded by BIMS in OASIS-E: CMS OASIS-E materials list M1700 as retained (used for quality measures, risk adjustment and HHVBP), with BIMS items added alongside. Item wording/response levels still not extracted from the CMS guidance manual."
+  }
+}

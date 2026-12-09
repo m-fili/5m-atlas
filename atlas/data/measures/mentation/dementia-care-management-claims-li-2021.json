@@ -1,0 +1,41 @@
+{
+  "id": "dementia-care-management-claims-li-2021",
+  "outcome": "dementia-care-management",
+  "name": "Medicare cognitive assessment and care planning (CACP) claim: CPT 99483 or HCPCS G0505",
+  "source_type": "claims",
+  "data_sources": [
+    "medicare-ffs"
+  ],
+  "settings": [
+    "community"
+  ],
+  "target_population": "Medicare fee-for-service beneficiaries aged 65 and older (20% national sample) continuously enrolled in Parts A and B; most recipients of the service had ADRD.",
+  "developed_by": "li-2021",
+  "definition": {
+    "approach": [
+      "procedure_codes"
+    ],
+    "description": "At least one Part B claim for HCPCS G0505 (2017) or CPT 99483 (2018) as a marker that a cognitive assessment and care planning (CACP) visit was billed. It overlaps with the CPT 99483 record in cognitive-assessment (cognitive-assessment-claims-gao-2023) and is included here for the care-planning angle.",
+    "code_systems": [
+      "CPT",
+      "HCPCS"
+    ],
+    "code_list_url": "https://www.cms.gov/cognitive",
+    "lookback": "Calendar year (2017 or 2018)",
+    "claim_types": [
+      "Part B carrier/professional"
+    ],
+    "instrument": null
+  },
+  "validations": [],
+  "limitations": "No validation that a claim reflects the required care-plan elements. Uptake was very low: 8,355 of 5,980,271 patients (0.14%) in a 20% Medicare FFS sample had at least one CACP claim in 2017-2018, and 5,796 of 895,726 (0.65%) of those with ADRD, so the claim captures few care-planning encounters and misses care planning delivered without this code.",
+  "research_opportunities": "Audit 99483 visits against documented care plan content; link to downstream service use to study care plan quality.",
+  "status": "extracted",
+  "extracted_by": "agent:sonnet",
+  "review": {
+    "checked_by": "agent:opus",
+    "checked_on": "2026-12-09",
+    "result": "corrected",
+    "notes": "Full text (PMC8449275) read; counts 8,355/5,980,271 (0.14%) and 0.65% for ADRD confirmed. Population corrected (all FFS beneficiaries 65+ in a 20% sample, not 'mostly ADRD'); code years clarified (G0505 in 2017, 99483 in 2018). No validation; uptake figures are not validation metrics."
+  }
+}

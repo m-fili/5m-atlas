@@ -1,0 +1,17 @@
+{
+  "id": "nhats",
+  "name": "National Health and Aging Trends Study",
+  "short_name": "NHATS",
+  "source_type": "survey",
+  "steward": "NIA; Johns Hopkins University",
+  "population": "Nationally representative sample of Medicare beneficiaries aged 65+, interviewed annually.",
+  "us_national": true,
+  "years": "2011–present",
+  "linkages": [
+    "medicare-ffs",
+    "nsoc"
+  ],
+  "access": "registration",
+  "url": "https://www.nhats.org/",
+  "status": "draft"
+}

@@ -1,0 +1,127 @@
+{
+  "id": "delirium-claims-moura-2022",
+  "outcome": "delirium",
+  "name": "Medicare claims delirium classification model (delirium diagnosis counts + age + dementia + antipsychotic fills)",
+  "source_type": "claims",
+  "data_sources": [
+    "medicare-ffs",
+    "medicare-part-d"
+  ],
+  "settings": [
+    "hospital",
+    "community"
+  ],
+  "target_population": "Medicare beneficiaries aged 65+ aligned to a Medicare ACO at an academic health system in New England (linked EHR-claims data).",
+  "developed_by": "moura-2022",
+  "definition": {
+    "approach": [
+      "diagnosis_codes",
+      "prescriptions",
+      "combination"
+    ],
+    "description": "Logistic model estimating the probability of delirium over a 3-year window from counts of inpatient stays and outpatient visits with delirium-related ICD-10 diagnoses (a 'Refined' code list in the supplement), counts of antipsychotic fills, dementia status and age. It is a probability model, not a single yes/no code rule.",
+    "code_systems": [
+      "ICD-10-CM"
+    ],
+    "code_list_url": null,
+    "lookback": "3-year observation window (2016-2018)",
+    "claim_types": [
+      "inpatient",
+      "outpatient",
+      "carrier",
+      "part_d"
+    ],
+    "instrument": null
+  },
+  "validations": [
+    {
+      "citation": "moura-2022",
+      "level": "reference",
+      "types": [
+        "criterion"
+      ],
+      "reference_standard": {
+        "type": "chart_review",
+        "name": "Structured EHR review by 2 neurologists and 2 psychiatrists adjudicating delirium status over 2016-2018"
+      },
+      "sample": {
+        "n": 932,
+        "population": "Stratified random sample of 1,002 reviewed (932 in analytic sample after excluding 5% without EHR data and 20 with insufficient data) of 40,690 eligible community-dwelling Medicare FFS beneficiaries aged 65+ aligned to the Mass General Brigham ACO; about 6% had delirium by EHR review (results reweighted to the eligible population)",
+        "setting": "community",
+        "years": "2016-2018",
+        "us_national": false
+      },
+      "metrics": [
+        {
+          "name": "c_statistic",
+          "label": null,
+          "value": 0.88,
+          "ci": [
+            0.84,
+            0.91
+          ],
+          "subgroup": null,
+          "quote": "CV-AUC 0.88; 95% CI 0.84–0.91",
+          "location": "Results, preferred classification algorithm paragraph (full text)",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "sensitivity",
+          "label": null,
+          "value": 0.472,
+          "ci": null,
+          "subgroup": null,
+          "quote": "The sensitivity was 47.2% (SD 2.7%; range 38.8–55.9%)",
+          "location": "Results, preferred classification algorithm paragraph (full text)",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "specificity",
+          "label": null,
+          "value": 0.931,
+          "ci": null,
+          "subgroup": null,
+          "quote": "specificity was 93.1% (SD 0.8%; range 90.3–95.4)",
+          "location": "Results, preferred classification algorithm paragraph (full text)",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "ppv",
+          "label": null,
+          "value": 0.573,
+          "ci": null,
+          "subgroup": null,
+          "quote": "positive predictive value was 57.3% (SD 3.1%; range 47.9–66.4%)",
+          "location": "Results, preferred classification algorithm paragraph (full text)",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "npv",
+          "label": null,
+          "value": 0.9,
+          "ci": null,
+          "subgroup": null,
+          "quote": "negative predictive value was 90.0% (SD 0.5%; range 88.7–91.6%)",
+          "location": "Results, preferred classification algorithm paragraph (full text)",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        }
+      ],
+      "notes": "Best model: Model 8 ('Refined' delirium diagnosis codes, counts of inpatient stays and outpatient/ED visits with delirium diagnoses, antipsychotic fill counts, dementia status and age). CV-AUC 0.88 (95% CI 0.84-0.91) and CV-slope 0.94 are 10-fold cross-validated. Sensitivity/specificity/PPV/NPV are Monte Carlo means from sampling each patient's delirium status from the predicted probability (1,000 repetitions), not a fixed cutoff; the paper reports SD and range, not CIs, and these were correctly NOT stored as CIs. Coefficients and code list are in the supplement."
+    }
+  ],
+  "limitations": "Single New England ACO, mostly non-Hispanic White; reference standard is retrospective EHR review, which depends on clinician documentation. Not tested in other ACOs, traditional FFS outside ACOs, or Medicare Advantage. Returns a probability rather than a simple code rule, and the model coefficients and code list are in the supplement. Identifies delirium status over 3 years, not individual episodes.",
+  "research_opportunities": "External validation in other health systems and national Medicare FFS data; episode-level and setting-specific (post-acute, nursing home) versions; comparison with simple ICD-10 code rules and with the Kim 2017 algorithm.",
+  "status": "extracted",
+  "extracted_by": "agent:sonnet",
+  "review": {
+    "checked_by": "agent:opus",
+    "checked_on": "2026-12-09",
+    "result": "confirmed",
+    "notes": "Citation confirmed (Med Care 2022;60(11):852-859, PMID 36043702, PMC9588515). All five metrics and quotes match the full text verbatim; SDs/ranges were correctly not stored as CIs. Updated sample description and removed an irrelevant note about a co-author."
+  }
+}

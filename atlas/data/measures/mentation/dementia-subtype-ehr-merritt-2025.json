@@ -1,0 +1,117 @@
+{
+  "id": "dementia-subtype-ehr-merritt-2025",
+  "outcome": "dementia-subtype",
+  "name": "VA EMR ICD-based Alzheimer disease algorithm (MVP-AD)",
+  "source_type": "ehr",
+  "data_sources": [
+    "va-cdw"
+  ],
+  "settings": [
+    "community"
+  ],
+  "target_population": "Veterans in the VA Million Veteran Program with VA EMR data (chart-review sample mean age at last VA visit about 82)",
+  "developed_by": "merritt-2025",
+  "definition": {
+    "approach": [
+      "diagnosis_codes"
+    ],
+    "description": "Late-onset Alzheimer disease case definition developed for the VA Million Veteran Program: two or more qualifying AD ICD-9/ICD-10 codes on different dates, cases age 65+. Its code set is identical to the CCW and PheCode AD code sets except that it excludes ICD-10 G30.0 (early-onset AD). Nested companion algorithms (MVP-AD+, MVP-ADRD, MVP-Dementia) broaden to non-specific and related dementias.",
+    "code_systems": [
+      "ICD-9-CM",
+      "ICD-10-CM"
+    ],
+    "code_list_url": null,
+    "lookback": null,
+    "claim_types": [],
+    "instrument": null
+  },
+  "validations": [
+    {
+      "citation": "merritt-2025",
+      "level": "reference",
+      "types": [
+        "criterion"
+      ],
+      "reference_standard": {
+        "type": "chart_review",
+        "name": "Structured chart review ('silver standard') by neuropsychologists/psychiatrist with consensus, Not Likely vs Possible/Likely AD"
+      },
+      "sample": {
+        "n": 103,
+        "population": "103 MVP participants in two batches: Batch 1 (n=20) random from MAP AD-probability bins; Batch 2 (n=83) random among those with exactly one AD, MCI or dementia ICD code",
+        "setting": "community",
+        "years": "VA EMR from 1997; MVP enrollees before 9 Jan 2019",
+        "us_national": false
+      },
+      "metrics": [
+        {
+          "name": "sensitivity",
+          "label": null,
+          "value": 0.7,
+          "ci": [
+            0.57,
+            0.81
+          ],
+          "subgroup": null,
+          "quote": "MVP-AD 0.70 (0.57, 0.81) 0.88 (0.74, 0.96) 0.90 (0.77, 0.97) 0.67 (0.53, 0.79)",
+          "location": "Table 3A",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "specificity",
+          "label": null,
+          "value": 0.88,
+          "ci": [
+            0.74,
+            0.96
+          ],
+          "subgroup": null,
+          "quote": "MVP-AD 0.70 (0.57, 0.81) 0.88 (0.74, 0.96) 0.90 (0.77, 0.97) 0.67 (0.53, 0.79)",
+          "location": "Table 3A",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "ppv",
+          "label": null,
+          "value": 0.9,
+          "ci": [
+            0.77,
+            0.97
+          ],
+          "subgroup": null,
+          "quote": "MVP-AD 0.70 (0.57, 0.81) 0.88 (0.74, 0.96) 0.90 (0.77, 0.97) 0.67 (0.53, 0.79)",
+          "location": "Table 3A",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "npv",
+          "label": null,
+          "value": 0.67,
+          "ci": [
+            0.53,
+            0.79
+          ],
+          "subgroup": null,
+          "quote": "MVP-AD 0.70 (0.57, 0.81) 0.88 (0.74, 0.96) 0.90 (0.77, 0.97) 0.67 (0.53, 0.79)",
+          "location": "Table 3A",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        }
+      ],
+      "notes": "Chart reviewer agreement on AD kappa 0.714. Chart-review sample was enriched by design, so predictive values depend on sample composition. Comparators in Table 3A: CCW-AD (one code) sens 1.00, spec 0.48, PPV 0.73, NPV 1.00; Phe-AD sens 0.72, spec 0.88; MAP-AD 0.69, 0.86; AD medication 0.75, 0.57. VA setting is a mix, coded as community."
+    }
+  ],
+  "limitations": "Single health-system (VA) study with n=103 chart reviews and wide confidence intervals; MVP is largely male (about 97% in the genetic cohort); reference is a chart-review 'silver standard' rather than a full diagnostic work-up or biomarkers. Only AD vs not-AD assessed.",
+  "research_opportunities": "Validate AD-specific algorithms against biomarker- or autopsy-confirmed diagnoses and in non-VA, more diverse EHR systems; add NLP of specialist notes to separate AD from mixed and other etiologies.",
+  "status": "extracted",
+  "extracted_by": "agent:sonnet",
+  "review": {
+    "checked_by": "agent:opus",
+    "checked_on": "2026-12-09",
+    "result": "corrected",
+    "notes": "Full text (PMC12937003) read; Table 3A MVP-AD sens 0.70 (0.57-0.81), spec 0.88 (0.74-0.96), PPV 0.90 (0.77-0.97), NPV 0.67 (0.53-0.79) confirmed. Removed the CCW-AD comparator row from metrics (different algorithm; kept in notes), corrected the Batch 1 sampling description, and added the two-codes-on-different-dates and age 65+ rule to the definition."
+  }
+}

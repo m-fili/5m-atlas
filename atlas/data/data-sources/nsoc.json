@@ -1,0 +1,16 @@
+{
+  "id": "nsoc",
+  "name": "National Study of Caregiving",
+  "short_name": "NSOC",
+  "source_type": "survey",
+  "steward": "NIA; Johns Hopkins University",
+  "population": "Family and unpaid caregivers of NHATS participants who receive help with daily activities.",
+  "us_national": true,
+  "years": "Selected NHATS rounds since 2011",
+  "linkages": [
+    "nhats"
+  ],
+  "access": "registration",
+  "url": "https://www.nhats.org/",
+  "status": "draft"
+}

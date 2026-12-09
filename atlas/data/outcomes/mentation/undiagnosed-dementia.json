@@ -1,0 +1,17 @@
+{
+  "id": "undiagnosed-dementia",
+  "domain": "mentation",
+  "category": "diagnosis",
+  "name": "Undiagnosed dementia",
+  "definition": "People who meet survey-based or clinical criteria for dementia but have no documented dementia diagnosis in Medicare claims or health records.",
+  "why_it_matters": "Without a documented diagnosis, people and families may miss care planning, treatment, and support, and claims-based dementia studies undercount true cases.",
+  "settings": [
+    "community"
+  ],
+  "m_tags": [
+    "mentation"
+  ],
+  "related_outcomes": [],
+  "research_gaps": "No standard definition exists. The claims lookback, code list, and cognitive-classification algorithm vary across studies, and survey-plus-claims definitions of undiagnosed dementia have not been validated against clinical diagnosis. The EHR-based eRADAR score was developed against research-cohort consensus diagnoses in one health system and externally validated only against later EHR diagnoses.",
+  "status": "draft"
+}

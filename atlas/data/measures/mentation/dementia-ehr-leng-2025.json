@@ -1,0 +1,82 @@
+{
+  "id": "dementia-ehr-leng-2025",
+  "outcome": "dementia",
+  "name": "GPT-4o framework for cognitive impairment stage classification from EHR clinical notes",
+  "source_type": "ehr",
+  "data_sources": [
+    "ehr-single-system"
+  ],
+  "settings": [
+    "community"
+  ],
+  "target_population": "Medicare patients in Mass General Brigham (sample from Moura et al. 2021 enriched for dementia codes and specialist visits), with clinical notes 2016-2018",
+  "developed_by": "leng-2025",
+  "definition": {
+    "approach": [
+      "nlp"
+    ],
+    "description": "A GPT-4o-based framework that summarizes longitudinal patient history, applies multi-step reasoning with confidence-aware decisions, and classifies cognitive impairment stage from unstructured clinical notes.",
+    "code_systems": [],
+    "code_list_url": null,
+    "lookback": null,
+    "claim_types": [
+      "clinical notes"
+    ],
+    "instrument": null
+  },
+  "validations": [
+    {
+      "citation": "leng-2025",
+      "level": "reference",
+      "types": [
+        "criterion"
+      ],
+      "reference_standard": {
+        "type": "chart_review",
+        "name": "Expert physician review of EHR records 2016-2018 assigning a syndromic diagnosis (normal, MCI, dementia, borderline categories) with confidence ratings (Moura et al. 2021 adjudication)"
+      },
+      "sample": {
+        "n": 814,
+        "population": "1,002 Medicare MGB patients (165,926 notes) sampled from three strata (dementia code; dementia-specialist visit without code; neither); borderline Normal-vs-MCI and MCI-vs-dementia cases excluded, leaving 814 for 3-class staging",
+        "setting": "community",
+        "years": "2016-2018",
+        "us_national": false
+      },
+      "metrics": [
+        {
+          "name": "kappa",
+          "label": null,
+          "value": 0.95,
+          "ci": null,
+          "subgroup": "3-class CI stage (CU / MCI / dementia), borderline cases excluded",
+          "quote": "weighted Cohen's kappa = 0.95, Spearman correlation = 0.93",
+          "location": "Abstract; Results (Fig. 2a)",
+          "quote_source": "abstract",
+          "check": "confirmed"
+        },
+        {
+          "name": "other",
+          "label": "Spearman correlation",
+          "value": 0.93,
+          "ci": null,
+          "subgroup": "3-class CI stage (CU / MCI / dementia), borderline cases excluded",
+          "quote": "weighted Cohen's kappa = 0.95, Spearman correlation = 0.93",
+          "location": "Abstract; Results (Fig. 2a)",
+          "quote_source": "abstract",
+          "check": "confirmed"
+        }
+      ],
+      "notes": "Reference is the expert physician chart adjudication from Moura et al. 2021 (same 1,002 patients, confirmed in Methods). Metrics are for 3-class staging, not binary dementia; borderline cases were excluded, which likely inflates agreement. A second experiment including all five categories used 904 patients. Per-class metrics are in Supplementary Table 2 (not read). Independent CDR-scoring dataset (769 memory clinic patients): weighted kappa 0.83."
+    }
+  ],
+  "limitations": "One health system; proprietary large language model; agreement estimated after excluding diagnostically borderline cases; reports staged impairment rather than binary dementia; sample enriched for dementia codes and specialist visits.",
+  "research_opportunities": "Test open-source models, other health systems, and use for finding undiagnosed dementia.",
+  "status": "extracted",
+  "extracted_by": "agent:sonnet",
+  "review": {
+    "checked_by": "agent:opus",
+    "checked_on": "2026-12-09",
+    "result": "corrected",
+    "notes": "Checked against PMC12229571 full text. Kappa 0.95 and Spearman 0.93 confirmed. Reference standard identified as expert physician chart review (Moura 2021 cohort), so level changed proxy -> reference; n corrected to 814 analyzed (of 1,002), years 2016-2018."
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "id": "dementia-care-management-ehr-jennings-2016",
+  "outcome": "dementia-care-management",
+  "name": "ACOVE-3 and PCPI dementia quality indicators abstracted from medical records",
+  "source_type": "ehr",
+  "data_sources": [
+    "ehr-single-system"
+  ],
+  "settings": [
+    "community"
+  ],
+  "target_population": "Community-dwelling adults with dementia in primary care or a nurse practitioner comanagement program.",
+  "developed_by": null,
+  "definition": {
+    "approach": [
+      "combination"
+    ],
+    "description": "Process-of-care quality indicators for dementia from ACOVE-3 and the Physician Consortium for Performance Improvement, scored as the percentage of eligible indicators passed after manual abstraction of clinical notes. Jennings 2016 used 17 indicators (7 assessment/screening, 6 treatment, 4 counseling) abstracted over 3 months from the initial assessment; Reuben 2010 audited medical records with ACOVE-3 dementia indicators.",
+    "code_systems": [],
+    "code_list_url": null,
+    "lookback": "3 months from initial assessment (Jennings 2016)",
+    "claim_types": [],
+    "instrument": "ACOVE-3 dementia quality indicators; PCPI dementia measures"
+  },
+  "validations": [
+    {
+      "citation": "jennings-2016",
+      "level": "proxy",
+      "types": [
+        "reliability"
+      ],
+      "reference_standard": {
+        "type": "chart_review",
+        "name": "Independent re-abstraction of a 10% random sample of records"
+      },
+      "sample": {
+        "n": null,
+        "population": "10% random sample of the 797 UCLA Alzheimer's and Dementia Care program records",
+        "setting": "community",
+        "years": "2012-2014",
+        "us_national": false
+      },
+      "metrics": [
+        {
+          "name": "other",
+          "label": "Percent agreement on indicator eligibility (abstraction vs re-abstraction)",
+          "value": 0.96,
+          "ci": null,
+          "subgroup": null,
+          "quote": "Overall, 96% of all quality indicators had identical eligibility in abstracted and re-abstracted charts.",
+          "location": "Methods",
+          "quote_source": "full_text",
+          "check": "corrected"
+        },
+        {
+          "name": "other",
+          "label": "Percent agreement on indicator pass/fail among eligible indicators",
+          "value": 0.91,
+          "ci": null,
+          "subgroup": null,
+          "quote": "Among eligible quality indicators, 91% had identical quality indicator scores in the abstracted and re-abstracted records.",
+          "location": "Methods",
+          "quote_source": "full_text",
+          "check": "corrected"
+        }
+      ],
+      "notes": "Added in review. This is inter-abstractor reliability (percent agreement), not accuracy against a clinical reference; kappa not reported and the re-abstracted n is not stated. Same evidence is recorded under diagnostic-workup-ehr-jennings-2016."
+    }
+  ],
+  "limitations": "The US applications reviewed report pass rates (Jennings 2016: 92% of eligible indicators passed, with 9,895 eligible in the abstract but 9,982 in the Results; Reuben 2010: 38% rising to 46% after intervention), which are not validation metrics. The only measurement evidence is abstraction reliability (96% and 91% agreement on re-abstraction). Indicators were not compared with another source. Needs manual chart abstraction and has been used in academic or small practice settings; Jennings abstracted only dementia care manager notes.",
+  "research_opportunities": "Test whether indicators can be reproduced from claims or structured EHR data and compare with chart abstraction.",
+  "status": "extracted",
+  "extracted_by": "agent:sonnet",
+  "review": {
+    "checked_by": "agent:opus",
+    "checked_on": "2026-12-09",
+    "result": "corrected",
+    "notes": "Full text of Jennings 2016 (PMC4988879) and Reuben 2010 (PMC3667696) read. Added the 10% re-abstraction reliability (96%/91% agreement) missed by the extraction; noted abstract/Results discrepancy in eligible indicators (9,895 vs 9,982); pass rates kept out of metrics."
+  },
+  "related_citations": [
+    "reuben-2010"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "status": "draft",
+  "id": "medicare-advantage-encounter",
+  "name": "Medicare Advantage Encounter Data",
+  "short_name": "MA encounters",
+  "source_type": "claims",
+  "steward": "CMS",
+  "population": "Medicare Advantage enrollees; diagnoses submitted by plans as encounter records",
+  "us_national": true,
+  "years": "2015-present (research access; completeness varies by year)",
+  "linkages": [
+    "medicare-ffs",
+    "mds-3"
+  ],
+  "access": "restricted_dua",
+  "url": "https://resdac.org/cms-data/files/mao-encounter-data"
+}

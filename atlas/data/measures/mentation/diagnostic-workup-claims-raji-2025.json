@@ -1,0 +1,38 @@
+{
+  "id": "diagnostic-workup-claims-raji-2025",
+  "outcome": "diagnostic-workup",
+  "name": "Guideline-informed diagnostic services after the Medicare Annual Wellness Visit (B12, TSH, neurology/psychiatry referral, head CT/MRI)",
+  "source_type": "claims",
+  "data_sources": [
+    "medicare-ffs"
+  ],
+  "settings": [
+    "community"
+  ],
+  "target_population": "Texas fee-for-service Medicare enrollees with a first Annual Wellness Visit (AWV) in 2018 and a propensity-based comparison group without an AWV (n = 66,433 per group).",
+  "developed_by": "raji-2025",
+  "definition": {
+    "approach": [
+      "procedure_codes",
+      "diagnosis_codes",
+      "combination"
+    ],
+    "description": "Within one year after the first AWV (or the index date for the non-AWV group), Medicare data were used to identify guideline-informed health services: specific blood tests (vitamin B12, thyroid stimulating hormone), specialist referrals (neurology, psychiatry) and brain images (CT, MRI), along with new MCI/ADRD diagnoses; receipt of the same services in the 12 months before the AWV/index date was also described. The share of the AWV-associated increase in MCI/ADRD diagnoses accounted for by these services was estimated. The abstract does not give code lists, code systems, claim types or the method used to identify referrals.",
+    "code_systems": [],
+    "code_list_url": null,
+    "lookback": "12 months before and 1 year after the first AWV/index date",
+    "claim_types": [],
+    "instrument": null
+  },
+  "validations": [],
+  "limitations": "Conference (GSA 2025 poster) abstract only; code lists, claim files, the referral definition and mediation methods are not reported. Brain imaging and B12/TSH testing may be done for reasons other than cognitive evaluation. No validation of the claims indicators was reported. Results for context: among those with no previous brain images, 12.4% (AWV) vs 11.7% (non-AWV) got brain images in follow-up; among those with no previous specialist visits, 4.1% vs 3.5% got specialist referrals.",
+  "research_opportunities": "Validate B12/TSH/imaging claim indicators against documented cognitive workups and replicate beyond Texas and in Medicare Advantage.",
+  "status": "extracted",
+  "extracted_by": "agent:sonnet",
+  "review": {
+    "checked_by": "agent:opus",
+    "checked_on": "2026-12-09",
+    "result": "corrected",
+    "notes": "Checked against the full abstract (Innov Aging 2025;9(Suppl 2), PMC12761260). Study details and results confirmed; removed claim types (outpatient, carrier) and code systems (CPT, ICD-10-CM) that the abstract does not state, and removed the claim that referrals were inferred from specialist visits. Approach codes are inferred from the claims design, not stated."
+  }
+}

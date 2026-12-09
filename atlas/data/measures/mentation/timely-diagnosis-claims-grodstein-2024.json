@@ -1,0 +1,45 @@
+{
+  "id": "timely-diagnosis-claims-grodstein-2024",
+  "outcome": "timely-diagnosis",
+  "name": "Interval between research-cohort dementia diagnosis and first Medicare claims dementia identification",
+  "source_type": "claims",
+  "data_sources": [
+    "medicare-ffs"
+  ],
+  "settings": [
+    "community"
+  ],
+  "target_population": "African American participants of 4 Rush Alzheimer's Disease Center cohorts with cognitive impairment and linked fee-for-service Medicare claims (n=88).",
+  "developed_by": "grodstein-2024",
+  "definition": {
+    "approach": [
+      "diagnosis_codes"
+    ],
+    "description": "Dementia identified in claims with the Bynum-standard algorithm: at least 1 claim in MedPAR, Home Health or Hospice files, or at least 2 claims 7 or more days apart in Carrier or outpatient files, using dementia ICD-9/ICD-10 codes. Timeliness is the time between the clinical cohort diagnosis (annual structured evaluation, NINCDS/ADRDA criteria) and the first claims dementia identification.",
+    "code_systems": [
+      "ICD-9-CM",
+      "ICD-10-CM"
+    ],
+    "code_list_url": null,
+    "lookback": null,
+    "claim_types": [
+      "MedPAR",
+      "Home Health",
+      "Hospice",
+      "Carrier",
+      "outpatient"
+    ],
+    "instrument": null
+  },
+  "validations": [],
+  "limitations": "Small, preliminary sample from research cohorts of volunteers. The clinical cohort diagnosis is a strong timing reference, but the paper reports timing distributions (55% identified in claims within 2 years of cohort diagnosis; 27% at 2-9.9 years; 18% never or 10+ years) rather than accuracy metrics, so no validation metrics are recorded. The Bynum algorithm's sensitivity/specificity is cited as good in these cohorts via another paper (not extracted).",
+  "research_opportunities": "Replicate in larger, more diverse cohorts with clinical onset dates; estimate sensitivity of claims by time since clinical diagnosis.",
+  "status": "extracted",
+  "extracted_by": "agent:sonnet",
+  "review": {
+    "checked_by": "agent:opus",
+    "checked_on": "2026-12-09",
+    "result": "confirmed",
+    "notes": "Checked Grodstein 2024 full text (PMC): Bynum-standard claims algorithm, NINCDS/ADRDA cohort diagnoses, n=88 and timing distribution (55%, 27%, 18%) confirmed. The paper reports no sensitivity/specificity of its own, so empty validations is correct."
+  }
+}

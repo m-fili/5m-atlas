@@ -1,0 +1,15 @@
+{
+  "status": "draft",
+  "id": "habs-hd",
+  "name": "Health and Aging Brain Study - Health Disparities",
+  "short_name": "HABS-HD",
+  "source_type": "survey",
+  "steward": "University of North Texas Health Science Center",
+  "population": "Single-site community-based cohort at UNT Health Science Center, Fort Worth, Texas: over 1,000 Hispanic and 1,000 non-Hispanic White participants, plus about 1,000 African American participants enrolled from February 2021; interview, neuropsychological testing, MRI, amyloid and tau PET (HABS-HD-ATN), blood biomarkers and APOE genotyping.",
+  "us_national": false,
+  "years": "2017-present",
+  "linkages": [],
+  "access": "restricted_dua",
+  "url": "https://www.unthealth.edu/institute-for-translational-research/our-studies/habs-hd.html",
+  "notes": "Data requests are reviewed by the HABS-HD Data Access and Publications Committee (proposal plus data use agreement per the HABS-HD Data Access and Publication Policy); raw imaging is stored at LONI (USC). Start year 2017 not confirmed from the study page. Checked by agent:opus 2026-12-09."
+}

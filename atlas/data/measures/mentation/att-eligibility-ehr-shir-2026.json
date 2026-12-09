@@ -1,0 +1,36 @@
+{
+  "id": "att-eligibility-ehr-shir-2026",
+  "outcome": "att-eligibility",
+  "name": "Chart-review application of CLARITY-AD, TRAILBLAZER-ALZ 2 and lecanemab/donanemab AUR criteria in biomarker-confirmed atypical Alzheimer disease",
+  "source_type": "ehr",
+  "data_sources": [
+    "ehr-single-system"
+  ],
+  "settings": [
+    "community"
+  ],
+  "target_population": "Patients with biomarker-confirmed atypical AD (posterior cortical atrophy, logopenic variant PPA, dysexecutive AD, corticobasal syndrome due to AD) evaluated at Mayo Clinic, mostly February 2000 to July 2023 before anti-amyloid therapy was available (6 patients December 2023 to July 2024) (n = 184).",
+  "developed_by": "shir-2026",
+  "definition": {
+    "approach": [
+      "combination"
+    ],
+    "description": "A single reviewer retrospectively applied four frameworks to each patient using clinical data at presentation: CLARITY-AD (age 50-90, MMSE 22-30, CDR 0.5-1 with memory box >= 0.5, BMI 17-35, amyloid positive), TRAILBLAZER-ALZ 2 (age 60-85, MMSE 20-28, amyloid PET >= 37 centiloids, tau PET required), lecanemab AUR (MMSE 22-30 or equivalent, MCI or mild dementia, amyloid positive by PET or CSF) and donanemab AUR (MMSE 20-30 or equivalent, MCI or mild dementia, amyloid positive). Data used were bedside cognitive scores, global CDR (assigned retrospectively from the clinical history for 120/184, 65.2%), neuropsychology reports, CSF and amyloid PET results, EHR comorbidities, and MRI (radiology reports plus direct image review). Eligibility was determined by manual chart review, not an automated algorithm.",
+    "code_systems": [],
+    "code_list_url": null,
+    "lookback": null,
+    "claim_types": [],
+    "instrument": "Applied criteria from CLARITY-AD, TRAILBLAZER-ALZ 2 and the lecanemab and donanemab AURs"
+  },
+  "validations": [],
+  "limitations": "Single reviewer, single health system (Mayo Clinic), retrospective data collected mostly before therapy was available and not for eligibility screening; patients missing imaging or GRE/SWI sequences were excluded. No interrater reliability of the eligibility determination is reported. Population is atypical AD, so results do not generalize to typical amnestic AD. Result for context (not a validation metric): eligible 14.7% (CLARITY-AD), 16.8% (TRAILBLAZER-ALZ 2), 26.6% (lecanemab AUR) and 32.1% (donanemab AUR); the abstract summarizes this as 70%-85% not meeting criteria, although the donanemab AUR figure implies about 68%.",
+  "research_opportunities": "Test whether chart-derived AUR eligibility agrees with eligibility decisions made by treating clinicians, and assess atypical-phenotype performance of staging thresholds such as MMSE cutoffs.",
+  "status": "extracted",
+  "extracted_by": "agent:sonnet",
+  "review": {
+    "checked_by": "agent:opus",
+    "checked_on": "2026-12-09",
+    "result": "corrected",
+    "notes": "Full text accessed via PMC (PMC13445492): n = 184, phenotypes, single reviewer, 65.2% retrospective CDR and framework thresholds confirmed; added evaluation years and per-framework eligibility. Corrected the 70%-85% summary (donanemab AUR 32.1% eligible implies ~68% ineligible). Citation date: PubMed lists 2026 Sep 8 issue (epub Aug 5)."
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "id": "dementia-subtype",
+  "domain": "mentation",
+  "category": "identification",
+  "name": "Dementia subtype",
+  "definition": "Classification of dementia by likely cause, such as Alzheimer disease, vascular dementia, Lewy body dementia, or frontotemporal dementia.",
+  "why_it_matters": "Treatment eligibility (e.g., anti-amyloid therapy applies to Alzheimer disease), prognosis, and health-care use differ by etiology, but most claims research pools all dementia.",
+  "settings": [
+    "community",
+    "hospital"
+  ],
+  "m_tags": [
+    "mentation"
+  ],
+  "related_outcomes": [],
+  "research_gaps": "Only Alzheimer-specific codes have been validated against a clinical reference standard (Taylor 2009 with ADAMS; Merritt 2025 in the VA). No US validation of vascular, Lewy body or frontotemporal codes was found. Ostbye and Lee Medicare-claims studies were not located in this pass.",
+  "status": "extracted"
+}

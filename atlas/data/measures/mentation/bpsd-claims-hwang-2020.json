@@ -1,0 +1,43 @@
+{
+  "id": "bpsd-claims-hwang-2020",
+  "outcome": "bpsd",
+  "name": "Claims-based algorithm for agitation in Alzheimer's dementia (IPA-based diagnosis codes)",
+  "source_type": "claims",
+  "data_sources": [
+    "medicare-ffs",
+    "medicare-part-d"
+  ],
+  "settings": [
+    "community",
+    "nursing_home"
+  ],
+  "target_population": "Medicare fee-for-service beneficiaries with Alzheimer's disease and dementia (2 or more claims at least 30 days apart) with continuous coverage 6 months before and 12 months after the index diagnosis.",
+  "developed_by": "hwang-2020",
+  "definition": {
+    "approach": [
+      "diagnosis_codes"
+    ],
+    "description": "Agitation defined as 2 or more claims at least 14 days apart with ICD-9-CM or ICD-10-CM codes chosen from the International Psychogeriatric Association 2015 definition (for example dementia with behavioral disturbance, irritability/anger, restlessness/agitation, violent behavior, impulsiveness, wandering); patients with severe psychiatric disorders excluded. Cohort built from 100% Medicare FFS claims, 2011-2017, requiring medical and pharmacy coverage. The full code list is not in the source abstract.",
+    "code_systems": [
+      "ICD-9-CM",
+      "ICD-10-CM"
+    ],
+    "code_list_url": null,
+    "lookback": "6 months pre-index and 12 months post-index",
+    "claim_types": [
+      "Medical claims (not further specified)"
+    ],
+    "instrument": null
+  },
+  "validations": [],
+  "limitations": "No validation against clinical assessment, chart review or MDS/NPI. The authors state prevalence may be underestimated because of imprecise and under-coding. Source is a conference poster abstract (GSA 2020) by authors from a manufacturer of an agitation drug (Avanir) and a consultancy (Avalere), with no complete code list.",
+  "research_opportunities": "Validate claims behavior codes against MDS behavior items via Medicare-MDS linkage or against chart-reviewed agitation; extend to Medicare Advantage.",
+  "status": "extracted",
+  "extracted_by": "agent:sonnet",
+  "review": {
+    "checked_by": "agent:opus",
+    "checked_on": "2026-12-09",
+    "result": "corrected",
+    "notes": "Abstract (Innov Aging 2020;4(Suppl 1):172, PMC7740120) read in full; confirmed it exists, is US (100% Medicare FFS 2011-2017), and has no validation. Added medicare-part-d (pharmacy coverage required) and noted industry authorship."
+  }
+}

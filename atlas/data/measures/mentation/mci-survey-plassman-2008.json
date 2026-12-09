@@ -1,0 +1,58 @@
+{
+  "id": "mci-survey-plassman-2008",
+  "outcome": "mci",
+  "name": "ADAMS clinical diagnosis of cognitive impairment without dementia (CIND)",
+  "source_type": "survey",
+  "data_sources": [
+    "hrs-adams"
+  ],
+  "settings": [
+    "community"
+  ],
+  "target_population": "HRS respondents aged 71+ in the ADAMS in-home clinical assessment subsample",
+  "developed_by": "plassman-2008",
+  "definition": {
+    "approach": [
+      "performance_test",
+      "combination"
+    ],
+    "description": "In-home assessment (neuropsychological testing, neurologic examination, clinical and medical history, informant information) reviewed by a consensus expert panel of neuropsychologists, neurologists, geropsychiatrists and internists, which assigned normal cognition, cognitive impairment without dementia (with etiologic subtypes), or dementia.",
+    "code_systems": [],
+    "code_list_url": null,
+    "lookback": null,
+    "claim_types": [],
+    "instrument": null
+  },
+  "validations": [
+    {
+      "citation": "plassman-2008",
+      "level": "none",
+      "types": [
+        "predictive"
+      ],
+      "reference_standard": {
+        "type": "clinical_consensus",
+        "name": "None tested: the ADAMS consensus diagnosis is itself the clinical reference standard (consensus expert panel)"
+      },
+      "sample": {
+        "n": 856,
+        "population": "ADAMS participants aged 71+ drawn from HRS (856 completed initial assessment)",
+        "setting": "community",
+        "years": "2001-2005 (initial assessments July 2001-December 2003; follow-up to March 2005)",
+        "us_national": true
+      },
+      "metrics": [],
+      "notes": "This paper defines the ADAMS clinical CIND diagnosis, which serves as the reference standard for the HRS Langa-Weir CIND band. Diagnoses were assigned by 'A consensus expert panel of neuropsychologists, neurologists, geropsychiatrists, and internists' (Methods). It reports prevalence and outcomes, not accuracy: 'In 2002, an estimated 5.4 million people (22.2%) in the United States age 71 years or older had cognitive impairment without dementia' and 11.7% of those with CIND who completed follow-up progressed to dementia annually (Abstract). Neither is a validation metric, so the level is none."
+    }
+  ],
+  "limitations": "Acts as a reference standard more than a scalable measure; only 56% of the nondeceased target sample completed the initial assessment; data are from 2001-2005, and ADAMS CIND is a heterogeneous category broader than amnestic MCI.",
+  "research_opportunities": "Use as a gold standard to calibrate scalable classifications; HCAP 2016 provides a more recent analogue.",
+  "status": "extracted",
+  "extracted_by": "agent:sonnet",
+  "review": {
+    "checked_by": "agent:opus",
+    "checked_on": "2026-12-09",
+    "result": "corrected",
+    "notes": "Checked abstract and Methods (PMC2670458). Confirmed n=856, age 71+, consensus-panel diagnosis and prevalence/progression figures; changed level from reference to none because the paper does not test the diagnosis against anything (it is the reference standard), and refined approach/description and years. File id uses 'assessment' although source_type is survey (ADAMS is not a CMS assessment)."
+  }
+}

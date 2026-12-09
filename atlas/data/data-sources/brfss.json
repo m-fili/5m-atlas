@@ -1,0 +1,14 @@
+{
+  "status": "draft",
+  "id": "brfss",
+  "name": "Behavioral Risk Factor Surveillance System",
+  "short_name": "BRFSS",
+  "source_type": "survey",
+  "steward": "Centers for Disease Control and Prevention (state health departments collect data)",
+  "population": "Non-institutionalized US adults 18 and older; the Caregiver and Cognitive Decline modules are optional and fielded by participating states (Cognitive Decline module asked of adults 45+)",
+  "us_national": true,
+  "years": "1984-present (Caregiver Module revised for 2015; Cognitive Decline items fielded by some states since 2011; six-question module optional for states in 2015-2016 per Taylor 2018)",
+  "linkages": [],
+  "access": "public",
+  "url": "https://www.cdc.gov/brfss/"
+}

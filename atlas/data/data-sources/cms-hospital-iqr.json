@@ -1,0 +1,14 @@
+{
+  "status": "draft",
+  "id": "cms-hospital-iqr",
+  "name": "CMS Hospital Inpatient Quality Reporting Program (Age-Friendly Hospital measure attestations)",
+  "short_name": "Hospital IQR",
+  "source_type": "registry",
+  "steward": "Centers for Medicare & Medicaid Services",
+  "population": "US acute care hospitals paid under the inpatient prospective payment system (IPPS); hospital-level attestation covering patients 65 or older seen in the hospital, operating room or emergency department; no patient-level data.",
+  "us_national": true,
+  "years": "Age Friendly Hospital measure: CY 2025 reporting period onward (first attestation spring 2026, FY 2027 payment determination); Hospital IQR program since 2004",
+  "linkages": [],
+  "access": "public",
+  "url": "https://qualitynet.cms.gov/inpatient/iqr"
+}

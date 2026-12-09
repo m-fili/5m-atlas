@@ -1,0 +1,183 @@
+{
+  "id": "dementia-survey-crimmins-2011",
+  "outcome": "dementia",
+  "name": "HRS Langa-Weir (LKW) cognitive-battery dementia classification",
+  "source_type": "survey",
+  "data_sources": [
+    "hrs",
+    "hrs-adams"
+  ],
+  "settings": [
+    "community",
+    "nursing_home"
+  ],
+  "target_population": "HRS respondents aged 65 and older (self and proxy respondents)",
+  "developed_by": "crimmins-2011",
+  "definition": {
+    "approach": [
+      "performance_test",
+      "proxy_report"
+    ],
+    "description": "Langa-Kabeto-Weir approach (Langa et al. 2001) with ADAMS-based cutpoints (Crimmins et al. 2011). Self-respondents: 27-point cognition score (immediate and delayed 10-word recall, serial 7s, backward counting) with dementia 0-6, CIND 7-11, normal 12-27. Proxy respondents: 11-point score (proxy-rated memory, interviewer-assessed cognitive impairment, IADL limitations) with dementia 6-11, CIND 3-5, normal 0-2.",
+    "code_systems": [],
+    "code_list_url": null,
+    "lookback": null,
+    "claim_types": [],
+    "instrument": "HRS core cognition items (TICS-based); proxy memory rating, interviewer assessment and IADLs"
+  },
+  "validations": [
+    {
+      "citation": "crimmins-2011",
+      "level": "reference",
+      "types": [
+        "criterion"
+      ],
+      "reference_standard": {
+        "type": "clinical_consensus",
+        "name": "ADAMS expert diagnosis"
+      },
+      "sample": {
+        "n": null,
+        "population": "ADAMS participants (HRS subsample, age 70+)",
+        "setting": "community",
+        "years": "ADAMS 2001-2003",
+        "us_national": true
+      },
+      "metrics": [],
+      "notes": "Abstract only (full text paywalled). The 74% (self-respondents) and 86% (proxy) agreement figures are for Crimmins' multinomial/logistic regression models, not the Langa-Weir cutpoints, so no metric is recorded here. Crimmins 2011 is the source of the ADAMS-based cutpoints used in the HRS Langa-Weir file."
+    },
+    {
+      "citation": "gianattasio-2019",
+      "level": "reference",
+      "types": [
+        "criterion"
+      ],
+      "reference_standard": {
+        "type": "clinical_consensus",
+        "name": "ADAMS dementia diagnosis"
+      },
+      "sample": {
+        "n": 760,
+        "population": "HRS participants in ADAMS Wave A (training, N/Nobs = 760); internal time-split validation in ADAMS Waves B-D (N = 376, Nobs = 515)",
+        "setting": "community",
+        "years": "ADAMS Wave A 2000-2002 (training); Waves B-D 2002-2009 (validation)",
+        "us_national": true
+      },
+      "metrics": [
+        {
+          "name": "sensitivity",
+          "label": null,
+          "value": 0.75,
+          "ci": [
+            0.7,
+            0.8
+          ],
+          "subgroup": "L-K-W, unweighted training data (ADAMS Wave A)",
+          "quote": "L-K-W 75 (70, 80) 83 (80, 87) 81 (78, 83)",
+          "location": "Table 3, Overall, Training Data (PMC6369894; table image)",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "specificity",
+          "label": null,
+          "value": 0.83,
+          "ci": [
+            0.8,
+            0.87
+          ],
+          "subgroup": "L-K-W, unweighted training data (ADAMS Wave A)",
+          "quote": "L-K-W 75 (70, 80) 83 (80, 87) 81 (78, 83)",
+          "location": "Table 3, Overall, Training Data (PMC6369894; table image)",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "accuracy",
+          "label": null,
+          "value": 0.81,
+          "ci": [
+            0.78,
+            0.83
+          ],
+          "subgroup": "L-K-W, unweighted training data (ADAMS Wave A)",
+          "quote": "L-K-W 75 (70, 80) 83 (80, 87) 81 (78, 83)",
+          "location": "Table 3, Overall, Training Data (PMC6369894; table image)",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "sensitivity",
+          "label": null,
+          "value": 0.41,
+          "ci": [
+            0.3,
+            0.52
+          ],
+          "subgroup": "L-K-W, unweighted validation data (ADAMS Waves B-D, incident cases)",
+          "quote": "L-K-W 41 (30, 52) 89 (86, 92) 83 (79, 86)",
+          "location": "Table 3, Overall, Validation Data (PMC6369894; table image)",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "specificity",
+          "label": null,
+          "value": 0.89,
+          "ci": [
+            0.86,
+            0.92
+          ],
+          "subgroup": "L-K-W, unweighted validation data (ADAMS Waves B-D, incident cases)",
+          "quote": "L-K-W 41 (30, 52) 89 (86, 92) 83 (79, 86)",
+          "location": "Table 3, Overall, Validation Data (PMC6369894; table image)",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "sensitivity",
+          "label": null,
+          "value": 0.57,
+          "ci": [
+            0.47,
+            0.67
+          ],
+          "subgroup": "L-K-W, training data weighted to US population 70+",
+          "quote": "L-K-W 57 (47, 67) 97 (95, 97) 91 (89, 93)",
+          "location": "Table 4, Overall, Training Data (PMC6369894; table image)",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "specificity",
+          "label": null,
+          "value": 0.97,
+          "ci": [
+            0.95,
+            0.97
+          ],
+          "subgroup": "L-K-W, training data weighted to US population 70+",
+          "quote": "L-K-W 57 (47, 67) 97 (95, 97) 91 (89, 93)",
+          "location": "Table 4, Overall, Training Data (PMC6369894; table image)",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        }
+      ],
+      "notes": "Values read from the PMC table images (Tables 3 and 4). Dementia vs not demented (CIND counted as not demented); ADAMS consensus diagnosis is the reference. Self-respondent L-K-W training sensitivity 58%, specificity 85%; proxy 92% / 64%. Lower accuracy in non-Hispanic Black and Hispanic participants. The erratum (Epidemiology 2019;30(6):e40-e44, PMID 31393317, PMC12626615) was read: it corrects only Crimmins-algorithm values (miscalculated dementia probabilities) in Tables 3-5, Figure 2 and eTables, plus the Hurd validation cutpoint; the L-K-W rows recorded here are not changed."
+    }
+  ],
+  "limitations": "Sensitivity is modest in self-respondents and drops sharply for incident (milder) dementia in the validation data (41%); proxy respondents have lower specificity; accuracy is lower in Black and Hispanic and less-educated respondents. Cutpoints were set to reproduce ADAMS prevalence rather than optimize accuracy.",
+  "research_opportunities": "Recalibrate and validate against HRS-HCAP classifications and newer clinical diagnoses; subgroup-specific cutpoints.",
+  "status": "extracted",
+  "extracted_by": "agent:sonnet",
+  "review": {
+    "checked_by": "agent:opus",
+    "checked_on": "2026-12-09",
+    "result": "corrected",
+    "notes": "Crimmins 2011 abstract checked (full text paywalled); its 74%/86% figures correctly excluded. Added L-K-W-specific sensitivity/specificity/accuracy from Gianattasio 2019 Tables 3-4 (read from PMC table images). Gianattasio erratum (2019;30(6):e40-e44) not read; recommend adding Langa 2001 as co-developer citation. Erratum PMC12626615 read (text and corrected-table images): corrections are limited to the Crimmins algorithm and one Hurd cutpoint, so the L-K-W sensitivity/specificity/accuracy values are unchanged."
+  },
+  "related_citations": [
+    "langa-2001",
+    "gianattasio-2019-erratum"
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "id": "timely-diagnosis-survey-lin-2021",
+  "outcome": "timely-diagnosis",
+  "name": "Missed or delayed claims diagnosis among HRS respondents with algorithm-identified probable dementia",
+  "source_type": "survey",
+  "data_sources": [
+    "hrs",
+    "medicare-ffs",
+    "medicaid"
+  ],
+  "settings": [
+    "community"
+  ],
+  "target_population": "HRS participants aged 70+ with algorithm-identified probable dementia and linked Medicare/Medicaid claims, 2000-2014.",
+  "developed_by": "lin-2021",
+  "definition": {
+    "approach": [
+      "combination",
+      "diagnosis_codes",
+      "instrument_score"
+    ],
+    "description": "Probable dementia is identified in each HRS wave with a recreated version of the Hurd regression model (cognitive tests, proxy IQCODE, function), which refers to the year after the interview. A person has a 'missed or delayed diagnosis' if the model flags dementia in a year but claims show no dementia diagnosis on or before December 31 of that year; the delay in months is time from a randomly assigned date within the flagged year to the first claims diagnosis.",
+    "code_systems": [
+      "ICD-9-CM",
+      "ICD-10-CM"
+    ],
+    "code_list_url": null,
+    "lookback": "Lag allowed until the start of the next HRS wave; Medicare claims 2000-2015, Medicaid 2000-2012",
+    "claim_types": [
+      "Medicare claims",
+      "Medicaid claims"
+    ],
+    "instrument": "Hurd et al. dementia prediction model as recreated by the authors"
+  },
+  "validations": [],
+  "limitations": "Neither the missed/delayed classification nor the delay in months was validated against clinically determined onset or diagnosis; onset is only known to the year and a random date is assigned within it. The paper reports that the recreated Hurd dementia algorithm used to flag probable dementia had sensitivity 78.0% (237/304) and specificity 86.9% (469/540) against ADAMS clinical diagnoses (Methods); this validates the onset-dating algorithm, not the delay measure, so it is not recorded as a validation of this measure. Specificity was lower for non-Hispanic Black (76.7%) and Hispanic (75.4%) participants than for non-Hispanic white (91.0%), which can inflate apparent missed diagnoses in those groups. Fee-for-service claims only. Reported estimates (not validation metrics): 42% of probable dementia cases had a missed or delayed diagnosis; among those with a delayed diagnosis, mean delay was 32.8 months (median 23.6).",
+  "research_opportunities": "Validate delay estimates against clinically determined onset (e.g., ADAMS, ACT, ADRCs); extend to Medicare Advantage and ICD-10 years; develop claims-only prodromal-code approaches.",
+  "status": "extracted",
+  "extracted_by": "agent:sonnet",
+  "review": {
+    "checked_by": "agent:opus",
+    "checked_on": "2026-12-09",
+    "result": "corrected",
+    "notes": "Checked Lin 2021 full text (PMC). The ADAMS sensitivity/specificity (78.0%, 86.9%) were confirmed but validate the Hurd onset algorithm, not the delay measure, so the validation entry was removed and the figures moved to limitations with race-specific values. Definition, years (HRS 2000-2014, Medicare 2000-2015, Medicaid 2000-2012), age 70+ and results confirmed; the 'year after the interview' detail was not re-confirmed verbatim."
+  }
+}

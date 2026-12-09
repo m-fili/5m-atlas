@@ -1,0 +1,17 @@
+{
+  "id": "cognitive-assessment",
+  "domain": "mentation",
+  "category": "diagnosis",
+  "name": "Cognitive assessment",
+  "definition": "Receipt of a cognitive screening or assessment, for example during the Medicare Annual Wellness Visit or a cognitive care planning visit.",
+  "why_it_matters": "Cognitive assessment is the entry point to timely dementia diagnosis and care planning; Medicare requires detection of cognitive impairment at the AWV but does not mandate a validated instrument.",
+  "settings": [
+    "community"
+  ],
+  "m_tags": [
+    "mentation"
+  ],
+  "related_outcomes": [],
+  "research_gaps": "No study was found that validated AWV or 99483 billing codes against chart documentation. The AWV claim covers the visit as a whole, not whether a cognitive test was done, and structured EHR fields miss tests recorded only in notes.",
+  "status": "extracted"
+}

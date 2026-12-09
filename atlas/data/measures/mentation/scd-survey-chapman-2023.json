@@ -1,0 +1,100 @@
+{
+  "id": "scd-survey-chapman-2023",
+  "outcome": "subjective-cognitive-decline",
+  "name": "WHICAP 10-item subjective cognitive decline scale",
+  "source_type": "survey",
+  "data_sources": [
+    "whicap"
+  ],
+  "settings": [
+    "community"
+  ],
+  "target_population": "Cognitively unimpaired older adults in northern Manhattan",
+  "developed_by": "chapman-2023",
+  "definition": {
+    "approach": [
+      "self_report"
+    ],
+    "description": "Continuous sum of 10 items assessing cognitive complaints at baseline.",
+    "code_systems": [],
+    "code_list_url": null,
+    "lookback": null,
+    "claim_types": [],
+    "instrument": "WHICAP SCD scale (10 items)"
+  },
+  "validations": [
+    {
+      "citation": "chapman-2023",
+      "level": "reference",
+      "types": [
+        "predictive"
+      ],
+      "reference_standard": {
+        "type": "clinical_consensus",
+        "name": "Incident all-cause dementia diagnosed at WHICAP consensus case conference using standard research (DSM) criteria"
+      },
+      "sample": {
+        "n": 4043,
+        "population": "Cognitively unimpaired participants: 1,063 non-Latinx White, 1,267 non-Latinx Black, 1,713 Latinx; mean age 75; mean follow-up 5 years",
+        "setting": "community",
+        "years": "WHICAP enrollment cohorts 1992, 1999, 2009 (mean follow-up 5 years)",
+        "us_national": false
+      },
+      "metrics": [
+        {
+          "name": "other",
+          "label": "Hazard ratio for incident dementia per 1-point higher baseline SCD score (competing-risk model)",
+          "value": 1.085,
+          "ci": [
+            1.047,
+            1.125
+          ],
+          "subgroup": "Full sample",
+          "quote": "Higher baseline SCD was associated with increased rates of incident dementia over time in the full sample (hazard ratio [HR] 1.085, CI 1.047-1.125, p < 0.001)",
+          "location": "Abstract",
+          "quote_source": "abstract",
+          "check": "confirmed"
+        },
+        {
+          "name": "other",
+          "label": "Hazard ratio for incident dementia per 1-point higher baseline SCD score (competing-risk model)",
+          "value": 1.084,
+          "ci": [
+            1.039,
+            1.13
+          ],
+          "subgroup": "Latinx",
+          "quote": "within Latinx (HR 1.084, CI 1.039-1.130, p < 0.001)",
+          "location": "Abstract",
+          "quote_source": "abstract",
+          "check": "confirmed"
+        },
+        {
+          "name": "other",
+          "label": "Hazard ratio for incident dementia per 1-point higher baseline SCD score (competing-risk model)",
+          "value": 1.099,
+          "ci": [
+            1.012,
+            1.194
+          ],
+          "subgroup": "Non-Latinx Black",
+          "quote": "non-Latinx Black individuals (HR 1.099, CI 1.012-1.194, p = 0.024)",
+          "location": "Abstract",
+          "quote_source": "abstract",
+          "check": "confirmed"
+        }
+      ],
+      "notes": "Predictive validity against clinically diagnosed dementia (consensus case conference, per full text), so level is reference. HRs are per point on the 10-item sum, adjusted for age, sex/gender, education, comorbidity, enrollment cohort and baseline memory; death modelled as a competing risk. The association was not significant in non-Latinx White participants (estimate in Table 3, not read). No discrimination statistics reported."
+    }
+  ],
+  "limitations": "Single-community cohort in New York City, not nationally representative, and the scale differs from the BRFSS item. Per-unit hazard ratios are small (about 1.08 to 1.10); the abstract reports no discrimination or calibration.",
+  "research_opportunities": "Test whether SCD items in national surveys (BRFSS, HRS, NHATS) show comparable predictive value for incident dementia; report discrimination and incremental value over objective memory tests.",
+  "status": "extracted",
+  "extracted_by": "agent:sonnet",
+  "review": {
+    "checked_by": "agent:opus",
+    "checked_on": "2026-12-09",
+    "result": "corrected",
+    "notes": "Confirmed all three HRs and CIs verbatim in the abstract; full text (via page reader) shows dementia was diagnosed by consensus case conference, so level changed from proxy to reference and reference standard updated. Added cohort years."
+  }
+}

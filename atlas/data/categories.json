@@ -1,0 +1,7 @@
+[
+  { "id": "identification", "domain": "mentation", "name": "Identification", "order": 1, "description": "Who has the condition: case identification, subtype, and severity." },
+  { "id": "diagnosis", "domain": "mentation", "name": "Diagnosis", "order": 2, "description": "The diagnostic process: detection, timeliness, workup, and treatment eligibility." },
+  { "id": "management", "domain": "mentation", "name": "Management", "order": 3, "description": "Non-pharmacologic care processes specific to cognitive conditions." },
+  { "id": "consequences", "domain": "mentation", "name": "Consequences", "order": 4, "description": "Cognitive outcomes over time." },
+  { "id": "caregiver", "domain": "mentation", "name": "Caregiver", "order": 5, "description": "Family and unpaid caregivers of people with dementia." }
+]

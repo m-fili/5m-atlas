@@ -1,0 +1,37 @@
+{
+  "id": "caregiver-burden-survey-nsoc-hours",
+  "outcome": "caregiver-burden",
+  "name": "NSOC monthly hours of care (caregiver-reported)",
+  "source_type": "survey",
+  "data_sources": [
+    "nsoc",
+    "nhats"
+  ],
+  "settings": [
+    "community"
+  ],
+  "target_population": "Family and unpaid caregivers of community-dwelling NHATS older adults who helped in the last month.",
+  "developed_by": null,
+  "definition": {
+    "approach": [
+      "self_report"
+    ],
+    "description": "Caregiver-reported hours of help provided to the NHATS sample person in the last month. The NSOC Caregiver Strain Scale technical paper groups monthly care hours as 10 or fewer, 11-39, and 40 or more. The exact NSOC item wording and the derivation of monthly hours were not verified. NSOC also has a time diary subsample.",
+    "code_systems": [],
+    "code_list_url": null,
+    "lookback": "Last month",
+    "claim_types": [],
+    "instrument": null
+  },
+  "validations": [],
+  "limitations": "No published validation of NSOC hours-of-care items against the NSOC time diary or another reference was found. In the NSOC strain scale paper, strain increased with monthly care hours (concurrent validity of the strain scale, not of the hours measure). A Dutch diary study suggested recall overestimates care time but is non-US and was excluded.",
+  "research_opportunities": "Compare NSOC reported hours with the NSOC time diary (the number of completed diaries, 2,136 in NSOC III per a secondary description, was not verified) to quantify recall bias.",
+  "status": "extracted",
+  "extracted_by": "agent:sonnet",
+  "review": {
+    "checked_by": "agent:opus",
+    "checked_on": "2026-12-09",
+    "result": "partially_confirmed",
+    "notes": "Confirmed the monthly care-hour groupings (<=10, 11-39, 40+) and the hours-strain gradient in TP #54 Table 5, and that NSOC IV Duration of Care asks days and hours in the last month (user guide). The time-diary count and the Dutch diary study were not checked."
+  }
+}

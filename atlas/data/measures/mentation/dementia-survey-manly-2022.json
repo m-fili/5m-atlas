@@ -1,0 +1,38 @@
+{
+  "id": "dementia-survey-manly-2022",
+  "outcome": "dementia",
+  "name": "HRS Harmonized Cognitive Assessment Protocol (HCAP) dementia and MCI classification",
+  "source_type": "survey",
+  "data_sources": [
+    "hrs-hcap",
+    "hrs"
+  ],
+  "settings": [
+    "community"
+  ],
+  "target_population": "Nationally representative HRS participants aged 65+ in 2016 (HCAP random subsample)",
+  "developed_by": "manly-2022",
+  "definition": {
+    "approach": [
+      "performance_test",
+      "proxy_report"
+    ],
+    "description": "Algorithmic classification based on standard diagnostic criteria: domain test scores standardized against a robust normative subsample (n = 1,787) adjusted for age, sex, education, race and ethnicity. Dementia = impairment (T score <= 35, about 1.5 SD below the mean) in at least two cognitive domains plus informant-reported functional impairment (Jorm IQCODE >= 3.4 or Blessed Part I >= 2); MCI = impairment in at least one domain without meeting dementia criteria.",
+    "code_systems": [],
+    "code_list_url": null,
+    "lookback": null,
+    "claim_types": [],
+    "instrument": "HRS HCAP (2016) neuropsychological battery and informant interview"
+  },
+  "validations": [],
+  "limitations": "No criterion validation against clinical consensus diagnosis is reported in Manly 2022 (prevalence comparisons with ADAMS, CHAP and GBD only); the authors note the assessment is less thorough than gold-standard clinical diagnosis. 3,496 completers (June 2016-October 2017, 79% response). Inclusion of nursing home residents is not stated.",
+  "research_opportunities": "Link HCAP classification to claims to benchmark claims algorithms, and calibrate HRS Langa-Weir and NHATS classifications against HCAP.",
+  "status": "extracted",
+  "extracted_by": "agent:sonnet",
+  "review": {
+    "checked_by": "agent:opus",
+    "checked_on": "2026-12-09",
+    "result": "corrected",
+    "notes": "Checked abstract and full text (via WebFetch of PMC9593315). Confirmed no validation metrics are reported; prevalence correctly not recorded as validation. Added the classification criteria (T<=35 in >=2 domains, IQCODE/Blessed thresholds, normative sample)."
+  }
+}

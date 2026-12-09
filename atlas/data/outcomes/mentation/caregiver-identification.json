@@ -1,0 +1,18 @@
+{
+  "id": "caregiver-identification",
+  "domain": "mentation",
+  "category": "caregiver",
+  "name": "Caregiver identification",
+  "definition": "Whether a family or unpaid caregiver is identified and documented in the health record.",
+  "why_it_matters": "Health systems cannot engage, support or measure outcomes for caregivers they cannot find. Caregivers also need to be identifiable for care planning, shared decision-making, portal proxy access and recruitment into research and Medicare caregiver training services.",
+  "settings": [
+    "community",
+    "hospital"
+  ],
+  "m_tags": [
+    "mentation"
+  ],
+  "related_outcomes": [],
+  "research_gaps": "No standard structured caregiver field exists in most EHRs, and few studies validate EHR-based caregiver identification against survey-reported caregiving. No sensitivity or specificity estimates against a population caregiver survey (for example NSOC) were found, and claims-based caregiver training codes have not been validated.",
+  "status": "extracted"
+}

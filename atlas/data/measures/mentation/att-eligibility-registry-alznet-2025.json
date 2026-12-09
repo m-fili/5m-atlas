@@ -1,0 +1,40 @@
+{
+  "id": "att-eligibility-registry-alznet-2025",
+  "outcome": "att-eligibility",
+  "name": "ALZ-NET registry eligibility checklist and pre-treatment diagnostic data elements",
+  "source_type": "registry",
+  "data_sources": [
+    "alz-net",
+    "cms-ced-registry"
+  ],
+  "settings": [
+    "community"
+  ],
+  "target_population": "Patients with MCI or dementia being evaluated for or receiving FDA-approved anti-amyloid therapy at participating US sites. ALZ-NET (listed by CMS as the 'Alzheimer's National Registry for Treatment and Diagnostics', NCT06170268, approved 1/29/2024) is a CMS-approved CED study; the CMS National Patient Registry receives submissions from prescribing clinicians for Medicare beneficiaries treated under the NCD.",
+  "developed_by": "alznet-data-elements-2026",
+  "definition": {
+    "approach": [
+      "combination"
+    ],
+    "description": "At registration, the ALZ-NET eligibility checklist records patient/LAR understanding of ALZ-NET, age 18 or older at consent, diagnosis of MCI/dementia, whether the patient meets label requirements for FDA-approved AD therapies, and the patient/provider decision for treatment. Other forms capture disease stage, MRI and assessments performed before treatment initiation (Pre-Treatment form), MMSE/MoCA/FAQ/AD8/NPI-Q scores (Additional Measures), diagnostic tests (ApoE, blood or CSF AD biomarker, imaging) with results (Diagnostic Testing Log), medical history (e.g., atrial fibrillation, stroke) and concomitant medications. Per CMS, prescribing clinicians or their staff submit data to the CMS National Patient Registry at first baseline treatment and periodically thereafter; its Data Dictionary was not reviewed.",
+    "code_systems": [],
+    "code_list_url": "https://www.cms.gov/medicare/coverage/evidence/monoclonal-antibodies-directed-against-amyloid-treatment-altzheimers-disease",
+    "lookback": null,
+    "claim_types": [],
+    "instrument": "ALZ-NET eligibility checklist (Medidata RAVE eCRF); CMS CED data submission form"
+  },
+  "validations": [],
+  "limitations": "No published validation of the registry eligibility fields was found. The label-requirement item appears to be a clinician attestation, not an independently checked criterion. Registries capture only patients who reach evaluation or treatment, so they cannot estimate population eligibility.",
+  "research_opportunities": "Compare registry eligibility attestations with chart-abstracted appropriate-use criteria, and link registry data to claims to study who is screened out before registration.",
+  "status": "extracted",
+  "extracted_by": "agent:sonnet",
+  "review": {
+    "checked_by": "agent:opus",
+    "checked_on": "2026-12-09",
+    "result": "corrected",
+    "notes": "Checked against the ALZ-NET Summary Table of Data Elements (protocol Jan 10, 2025; eCRF v17, Sept 2026) and the CMS CED web page: eligibility checklist items and Medidata RAVE confirmed; corrected the description so data elements are attributed to the right forms (only stage, MRI and assessments-performed are on the Pre-Treatment form) and added the CMS listing of ALZ-NET as an approved CED study. CMS registry field-level content not verified."
+  },
+  "related_citations": [
+    "cms-ced-amyloid"
+  ]
+}

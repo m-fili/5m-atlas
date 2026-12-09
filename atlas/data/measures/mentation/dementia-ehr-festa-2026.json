@@ -1,0 +1,74 @@
+{
+  "id": "dementia-ehr-festa-2026",
+  "outcome": "dementia",
+  "name": "Probabilistic EHR computational phenotype for probable ADRD (emergency department patients)",
+  "source_type": "ehr",
+  "data_sources": [
+    "ehr-single-system"
+  ],
+  "settings": [
+    "hospital"
+  ],
+  "target_population": "Adults aged 65+ with emergency department encounters at nine hospitals of the Yale New Haven Health System",
+  "developed_by": "festa-2026",
+  "definition": {
+    "approach": [
+      "combination"
+    ],
+    "description": "Logistic regression phenotype trained on clinician-adjudicated ADRD status using routinely collected EHR data in four domains (demographics, dementia-specific clinical factors such as diagnosis codes, general clinical factors, healthcare utilization), with pattern-mixture multiple imputation for information bias; outputs a probability of ADRD used with decision-curve thresholds (12%-32%).",
+    "code_systems": [],
+    "code_list_url": null,
+    "lookback": "About 3 years before the index ED encounter for dementia-code predictors (Bynum standard), extended for patients with longer care histories",
+    "claim_types": [
+      "EHR"
+    ],
+    "instrument": null
+  },
+  "validations": [
+    {
+      "citation": "festa-2026",
+      "level": "reference",
+      "types": [
+        "criterion"
+      ],
+      "reference_standard": {
+        "type": "chart_review",
+        "name": "Structured EHR chart review by trained clinician adjudicators (protocol adapted by a senior geriatric psychiatrist; normal / MCI / dementia, with severity and confidence) using documentation up to the index ED encounter"
+      },
+      "sample": {
+        "n": 463,
+        "population": "Random reference cohort of 500 adults 65+ from nine EDs (of 5,000 sampled); 37 deferred for insufficient documentation, leaving 463 adjudicated; 102 (20.4% of 500) with adjudicated ADRD",
+        "setting": "hospital",
+        "years": "2014-2022",
+        "us_national": false
+      },
+      "metrics": [
+        {
+          "name": "c_statistic",
+          "label": null,
+          "value": 0.87,
+          "ci": [
+            0.82,
+            0.91
+          ],
+          "subgroup": "10-fold cross-validated, clinician-adjudicated cohort (n=463)",
+          "quote": "The model demonstrated good discrimination (AUROC 0.87; 95% CI 0.82-0.91).",
+          "location": "Abstract, Results; Figure 2 (10-fold cross-validation)",
+          "quote_source": "abstract",
+          "check": "confirmed"
+        }
+      ],
+      "notes": "AUROC was estimated with 10-fold cross-validation within imputed datasets (Figure 2 legend, n = 463). No sensitivity, specificity or PPV at a fixed threshold is reported; utility is reported as decision-curve net benefit (16-18 additional probable ADRD cases per 100 at thresholds 12%-32%). Full-text details read via WebFetch of PMC13496366 (paraphrased, not verbatim)."
+    }
+  ],
+  "limitations": "Single health system and ED population; output is a probability rather than a binary rule; reference standard is chart review of 463 adjudicated patients, which cannot detect dementia that was never documented; internal (cross-validated) evaluation only.",
+  "research_opportunities": "External validation in other systems and use for estimating undiagnosed dementia prevalence.",
+  "status": "extracted",
+  "extracted_by": "agent:sonnet",
+  "review": {
+    "checked_by": "agent:opus",
+    "checked_on": "2026-12-09",
+    "result": "corrected",
+    "notes": "Checked abstract (PMID 42410282) and full text via WebFetch. AUROC confirmed. Corrected reference standard type to chart_review, n to 463 adjudicated (37 deferred), added health system (Yale New Haven) and lookback; AUROC is 10-fold cross-validated."
+  }
+}

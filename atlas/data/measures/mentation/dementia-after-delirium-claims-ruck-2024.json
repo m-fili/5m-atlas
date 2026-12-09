@@ -1,0 +1,48 @@
+{
+  "id": "dementia-after-delirium-claims-ruck-2024",
+  "outcome": "dementia-after-delirium",
+  "name": "Claims-defined inpatient delirium followed by claims-defined incident dementia (USRDS/Medicare)",
+  "source_type": "claims",
+  "data_sources": [
+    "medicare-ffs",
+    "usrds"
+  ],
+  "settings": [
+    "hospital",
+    "community"
+  ],
+  "target_population": "Adults aged 55+ undergoing first kidney transplant with Medicare as primary payer for at least 90 days before transplant, free of prior dementia or delirium diagnosis.",
+  "developed_by": "ruck-2024",
+  "definition": {
+    "approach": [
+      "diagnosis_codes"
+    ],
+    "description": "USRDS-linked Medicare claims. Delirium is any of a list of ICD-9/ICD-10 codes (290.11, 290.3, 290.41, 291.0, 292.81, 293.0, 293.1, 780.09, F03.90, F05, F01.51, F10.231, F19.921, R40.0, R40.1) on inpatient claims between the transplant date and discharge. Incident dementia is any later claim from hospital stays, specialized nursing homes or outpatient visits with a listed dementia code (e.g., 331.0, 290.x, 294.x, 797, G30.x, G31.x, F01.5x, F02.8x, F03.9x), followed from transplant until dementia, end of Medicare coverage, death-censored graft loss, death or administrative censoring (12/2016). Analysis used Fine and Gray models with death and graft loss as competing risks, and dementia subtypes (Alzheimer, vascular, other/mixed) by code.",
+    "code_systems": [
+      "ICD-9-CM",
+      "ICD-10-CM"
+    ],
+    "code_list_url": null,
+    "lookback": "Delirium: transplant hospitalization; dementia: after transplant, through 12/2016 (cohort transplanted 01/2007-12/2016)",
+    "claim_types": [
+      "inpatient",
+      "outpatient",
+      "skilled_nursing"
+    ],
+    "instrument": null
+  },
+  "validations": [],
+  "limitations": "No validation of the combined construct. Claims identified delirium in 0.9% of recipients during the transplant hospitalization; the authors compare this with their group's prior work (Haugen 2018, J Am Soc Nephrol), in which only 0.8% of a national KT cohort had a delirium claim while 4.7% of a single-center cohort had chart-identified delirium, and conclude claims likely underestimate delirium and capture the most severe cases. The authors state national claims data 'may not fully capture delirium, even with increased codes under ICD-10'. The delirium code list includes broad or non-specific codes (e.g., 780.09, R40.0, R40.1) and dementia codes (F01.51, F03.90). Dementia codes follow earlier claims algorithms; see dementia-claims-taylor-2009 and dementia-claims-mccarthy-2022 for validation of the dementia component and delirium-claims-kim-2017 for delirium claims sensitivity. 35,800 recipients were identified, and 30,620 are analyzed in the results. Population is a specific transplant cohort, and findings may not generalize to general medical or surgical admissions.",
+  "research_opportunities": "Replicate in general Medicare fee-for-service hospitalizations using a validated delirium claims or NLP-enhanced definition; examine detection lag between delirium and dementia diagnosis; link to HRS or NHATS cognitive assessments to check claims-defined dementia onset.",
+  "status": "extracted",
+  "extracted_by": "agent:sonnet",
+  "review": {
+    "checked_by": "agent:opus",
+    "checked_on": "2026-12-09",
+    "result": "corrected",
+    "notes": "Full text (PMC10840878) read: codes, claim sources, Medicare 90-day eligibility, 2007-2016 cohort and censoring confirmed. Corrected the attribution: 4.7% (chart) and 0.8% (claims) are from Haugen 2018, not from this paper or Chu 2022; Ruck's own claims rate is 0.9%. Added the delirium code list (which includes dementia codes F01.51 and F03.90) and the 35,800 vs 30,620 sample note."
+  },
+  "related_citations": [
+    "haugen-2018"
+  ]
+}

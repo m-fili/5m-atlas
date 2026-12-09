@@ -1,0 +1,44 @@
+{
+  "id": "timely-diagnosis-survey-davis-2022",
+  "outcome": "timely-diagnosis",
+  "name": "Time from algorithm-identified dementia onset to first Medicare claims dementia diagnosis (within 36 months)",
+  "source_type": "survey",
+  "data_sources": [
+    "hrs",
+    "medicare-ffs"
+  ],
+  "settings": [
+    "community"
+  ],
+  "target_population": "HRS respondents aged 65+ continuously enrolled in fee-for-service Medicare (not managed care) with new-onset dementia by the Hurd method, onset identified 1998-2013 (HRS 1995-2016 data; n=3435 with onset).",
+  "developed_by": "davis-2022",
+  "definition": {
+    "approach": [
+      "combination",
+      "diagnosis_codes",
+      "instrument_score"
+    ],
+    "description": "Dementia onset is dated using the Hurd regression-based algorithm on TICS and proxy responses. Diagnosis is the first Medicare claim with an established ICD-9 or ICD-10 ADRD code in any diagnostic position, and the outcome is time to diagnosis, followed up to 3 years after onset.",
+    "code_systems": [
+      "ICD-9-CM",
+      "ICD-10-CM"
+    ],
+    "code_list_url": null,
+    "lookback": "Follow-up up to 36 months after onset",
+    "claim_types": [
+      "Medicare fee-for-service claims"
+    ],
+    "instrument": "Hurd regression-based algorithm (TICS, proxy IQCODE)"
+  },
+  "validations": [],
+  "limitations": "The time-to-diagnosis outcome was not itself validated; the paper cites performance of the Hurd method (above 75% sensitivity and 90% specificity) from another source, which is not extracted here. Reported result (not a validation metric): 30.1% of those with new-onset dementia (1033 of 3435) received a diagnosis within 3 years. Fee-for-service only.",
+  "research_opportunities": "Compare with onset dated by clinical evaluation; assess how code lists (inclusive vs. algorithmic claims rules such as 2 outpatient claims) change time-to-diagnosis estimates.",
+  "status": "extracted",
+  "extracted_by": "agent:sonnet",
+  "review": {
+    "checked_by": "agent:opus",
+    "checked_on": "2026-12-09",
+    "result": "corrected",
+    "notes": "Checked Davis 2022 full text (PMC): Hurd onset method, any-position ICD-9/10 claims definition, 36-month follow-up, n=3435 and 1033 (30.1%) confirmed. Clarified that onset was identified 1998-2013 within 1995-2016 HRS data. No validations; Hurd performance kept as secondhand context."
+  }
+}

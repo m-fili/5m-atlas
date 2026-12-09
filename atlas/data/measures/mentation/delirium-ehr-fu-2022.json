@@ -1,0 +1,163 @@
+{
+  "id": "delirium-ehr-fu-2022",
+  "outcome": "delirium",
+  "name": "NLP-CAM: natural language processing of clinical notes mapped to CAM features",
+  "source_type": "ehr",
+  "data_sources": [
+    "ehr-single-system",
+    "rochester-epidemiology-project"
+  ],
+  "settings": [
+    "hospital"
+  ],
+  "target_population": "Adults aged 65+ with clinical notes in the Mayo Clinic EHR (developed in the Mayo Clinic Biobank; refined for Olmsted Medical Center notes in the Rochester Epidemiology Project).",
+  "developed_by": "fu-2022",
+  "definition": {
+    "approach": [
+      "nlp"
+    ],
+    "description": "Rule-based NLP (MedTagger framework) maps delirium-related keywords in clinical notes to the four CAM features, with negation handling, to flag delirium. A modified version (NLP-mCAM) labels cases as definite, possible or none.",
+    "code_systems": [],
+    "code_list_url": null,
+    "lookback": "Full EHR note history (episode-level in the REP application)",
+    "claim_types": [],
+    "instrument": "NLP-CAM (CAM-based NLP algorithm)"
+  },
+  "validations": [
+    {
+      "citation": "fu-2022",
+      "level": "reference",
+      "types": [
+        "criterion"
+      ],
+      "reference_standard": {
+        "type": "chart_review",
+        "name": "Manual chart review against CAM-based annotation guidelines, double-annotated with adjudication by a geriatrician and a palliative care physician (inter-annotator F1 0.94)"
+      },
+      "sample": {
+        "n": 150,
+        "population": "Held-out test half of 300 Mayo Clinic Biobank participants aged 65+ randomly sampled from the 731 participants with an ICD-9 code for delirium or altered consciousness (records within +/-30 days of the code; inpatient, observation, ED and outpatient notes)",
+        "setting": "hospital",
+        "years": "2009-2015",
+        "us_national": false
+      },
+      "metrics": [
+        {
+          "name": "sensitivity",
+          "label": null,
+          "value": 0.919,
+          "ci": null,
+          "subgroup": null,
+          "quote": "NLP-CAM demonstrated a sensitivity, specificity, and accuracy of 0.919, 1.000, and 0.967, respectively.",
+          "location": "Abstract; Results",
+          "quote_source": "abstract",
+          "check": "confirmed"
+        },
+        {
+          "name": "specificity",
+          "label": null,
+          "value": 1,
+          "ci": null,
+          "subgroup": null,
+          "quote": "NLP-CAM demonstrated a sensitivity, specificity, and accuracy of 0.919, 1.000, and 0.967, respectively.",
+          "location": "Abstract; Results",
+          "quote_source": "abstract",
+          "check": "confirmed"
+        },
+        {
+          "name": "accuracy",
+          "label": null,
+          "value": 0.967,
+          "ci": null,
+          "subgroup": null,
+          "quote": "NLP-CAM demonstrated a sensitivity, specificity, and accuracy of 0.919, 1.000, and 0.967, respectively.",
+          "location": "Abstract; Results",
+          "quote_source": "abstract",
+          "check": "confirmed"
+        },
+        {
+          "name": "sensitivity",
+          "label": null,
+          "value": 0.827,
+          "ci": null,
+          "subgroup": "NLP-mCAM (3-class: definite/possible/none; micro-averaged, equals accuracy)",
+          "quote": "NLP-mCAM demonstrated sensitivity, specificity, and accuracy of 0.827, 0.913, and 0.827, respectively.",
+          "location": "Abstract; Results",
+          "quote_source": "abstract",
+          "check": "confirmed"
+        },
+        {
+          "name": "specificity",
+          "label": null,
+          "value": 0.913,
+          "ci": null,
+          "subgroup": "NLP-mCAM (3-class: definite/possible/none)",
+          "quote": "NLP-mCAM demonstrated sensitivity, specificity, and accuracy of 0.827, 0.913, and 0.827, respectively.",
+          "location": "Abstract; Results",
+          "quote_source": "abstract",
+          "check": "confirmed"
+        }
+      ],
+      "notes": "Full text partly read via PMC page. Evaluation was on the 150-patient held-out half of an ICD-code-enriched sample (all sampled persons had an ICD-9 delirium/altered-consciousness code), so specificity was estimated among code-positive patients and may not transfer to unselected populations. No CIs reported. NLP-mCAM sensitivity 0.827 is a micro-average across three classes (equal to accuracy); per-class sensitivity was 0.938 for definite and 0.444 for possible delirium (Table 3, read via web tool, not verified line-by-line)."
+    },
+    {
+      "citation": "st-sauver-2023",
+      "level": "reference",
+      "types": [
+        "criterion"
+      ],
+      "reference_standard": {
+        "type": "chart_review",
+        "name": "Manual review of medical records using CAM criteria"
+      },
+      "sample": {
+        "n": 200,
+        "population": "Stratified random sample of Olmsted County, MN residents aged 65+ hospitalized 2011-2017 (REP; Mayo Clinic and Olmsted Medical Center notes): 50 each of ICD+NLP+, ICD+NLP-, ICD-NLP+, ICD-NLP-",
+        "setting": "hospital",
+        "years": "2011-2017",
+        "us_national": false
+      },
+      "metrics": [
+        {
+          "name": "sensitivity",
+          "label": null,
+          "value": 0.64,
+          "ci": [
+            0.56,
+            0.72
+          ],
+          "subgroup": null,
+          "quote": "The NLP method had a sensitivity of 64% (95% CI: 56%, 72%) and a specificity of 84% (95% CI: 74%, 93%).",
+          "location": "Results (agreement, sensitivity, specificity paragraph)",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "specificity",
+          "label": null,
+          "value": 0.84,
+          "ci": [
+            0.74,
+            0.93
+          ],
+          "subgroup": null,
+          "quote": "The NLP method had a sensitivity of 64% (95% CI: 56%, 72%) and a specificity of 84% (95% CI: 74%, 93%).",
+          "location": "Results (agreement, sensitivity, specificity paragraph)",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        }
+      ],
+      "notes": "Real-world validation of the refined algorithm. Sample was stratified on the index-test results (50 per ICD/NLP cell) and the paper does not describe reweighting, so sensitivity/specificity may be biased (the authors state oversampling does not affect them). In the same sample ICD codes had sensitivity 60% (95% CI 52-68%) and specificity 73% (61-85%); ICD-NLP agreement 86%, kappa 34%. Before deployment the refined algorithm reached 100% sensitivity and specificity on the blind OMC test half of 400 code-stratified patients. Pagali 2023 (COVID-19 inpatients) reported NLP-CAM captured 80% of delirium found by any method, a capture rate, not sensitivity (not checked in this review)."
+    }
+  ],
+  "limitations": "Developed and tested at Mayo Clinic and Olmsted Medical Center (southern Minnesota) in pre-Epic notes. Sensitivity fell from 0.92 in the development test set (ICD-code-enriched sample) to 0.64 in a real-world 2011-2017 hospitalization sample, so performance depends on documentation and sampling. Chart review is an imperfect reference standard. Software and rule sets must be implemented locally.",
+  "research_opportunities": "Multi-site portability testing (the Open Health NLP consortium is working on this), comparison with transformer methods, and linkage to claims for hybrid algorithms.",
+  "status": "extracted",
+  "extracted_by": "agent:sonnet",
+  "review": {
+    "checked_by": "agent:opus",
+    "checked_on": "2026-12-09",
+    "result": "corrected",
+    "notes": "Abstracts confirmed for both papers; St Sauver 2023 full text read, Fu 2022 full text read via PMC web page. Corrected Fu sample (n=150 held-out test from an ICD-code-enriched pool of 731; years 2009-2015) and St Sauver years (2011-2017, not 2016-2017); noted stratified-on-test sampling and that mCAM sensitivity is micro-averaged."
+  }
+}

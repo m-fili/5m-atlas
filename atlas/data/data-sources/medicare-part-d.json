@@ -1,0 +1,16 @@
+{
+  "id": "medicare-part-d",
+  "name": "Medicare Part D prescription drug events",
+  "short_name": "Part D",
+  "source_type": "claims",
+  "steward": "CMS",
+  "population": "Medicare beneficiaries enrolled in Part D drug plans.",
+  "us_national": true,
+  "years": "2006–present",
+  "linkages": [
+    "medicare-ffs"
+  ],
+  "access": "restricted_dua",
+  "url": "https://resdac.org/",
+  "status": "draft"
+}

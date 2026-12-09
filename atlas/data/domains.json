@@ -1,0 +1,7 @@
+[
+  { "id": "mentation", "name": "Mentation", "status": "live", "description": "Cognition and mental state: dementia, cognitive impairment, and delirium, and the care processes specific to them." },
+  { "id": "mobility", "name": "Mobility", "status": "coming_soon", "description": "Function, mobility, and falls." },
+  { "id": "medications", "name": "Medications", "status": "coming_soon", "description": "Medication use, deprescribing, and potentially inappropriate medications." },
+  { "id": "multicomplexity", "name": "Multicomplexity", "status": "coming_soon", "description": "Multimorbidity, frailty, and complex care needs." },
+  { "id": "matters_most", "name": "Matters most", "status": "coming_soon", "description": "Goals of care, preferences, and what matters most to the person." }
+]

@@ -1,0 +1,104 @@
+{
+  "id": "mci-survey-crimmins-2011",
+  "outcome": "mci",
+  "name": "HRS Langa-Weir cognitive impairment, no dementia (CIND) category",
+  "source_type": "survey",
+  "data_sources": [
+    "hrs",
+    "hrs-adams"
+  ],
+  "settings": [
+    "community"
+  ],
+  "target_population": "HRS respondents (self and proxy); validated in ADAMS participants aged 70+",
+  "developed_by": "crimmins-2011",
+  "definition": {
+    "approach": [
+      "performance_test",
+      "proxy_report"
+    ],
+    "description": "Self-respondents: 27-point score from immediate and delayed 10-word recall, serial 7s subtraction and backward counting (adapted Telephone Interview for Cognitive Status), with CIND = 7-11 (dementia 0-6, normal 12-27). Proxy respondents: 11-point scale combining proxy-rated memory (0-4), IADL limitations (0-5) and interviewer-rated cognitive limitation (0-2), with CIND = 3-5 (dementia 6-11, normal 0-2).",
+    "code_systems": [],
+    "code_list_url": null,
+    "lookback": null,
+    "claim_types": [],
+    "instrument": "HRS adapted TICS (27-point Langa-Weir score); HRS proxy cognition scale"
+  },
+  "validations": [
+    {
+      "citation": "crimmins-2011",
+      "level": "reference",
+      "types": [
+        "criterion"
+      ],
+      "reference_standard": {
+        "type": "clinical_consensus",
+        "name": "ADAMS expert diagnosis (normal / CIND / dementia)"
+      },
+      "sample": {
+        "n": 819,
+        "population": "ADAMS participants (HRS subsample aged 70+), self respondents n=620 and proxy respondents n=199",
+        "setting": "community",
+        "years": "HRS 2000/2002 waves; ADAMS initial assessments 2001-2003",
+        "us_national": true
+      },
+      "metrics": [
+        {
+          "name": "sensitivity",
+          "label": null,
+          "value": 0.2758,
+          "ci": null,
+          "subgroup": "ADAMS-CIND classified as LW CIND, all respondents (n=229 ADAMS-CIND; weighted row percentage)",
+          "quote": "About a quarter of those with CIND diagnosed in ADAMS are classified as CIND using the HRS information (27.58%)",
+          "location": "Results; Table 2 (CIND row, HRS CIND column, weighted)",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "sensitivity",
+          "label": null,
+          "value": 0.2456,
+          "ci": null,
+          "subgroup": "ADAMS-CIND classified as LW CIND, self respondents (n=198; weighted)",
+          "quote": "About a quarter of self-respondents with a diagnosis of CIND in ADAMS would be classified that way in HRS (24.56%).",
+          "location": "Results; Table 4 (CIND, Self row, weighted)",
+          "quote_source": "full_text",
+          "check": "corrected"
+        },
+        {
+          "name": "sensitivity",
+          "label": null,
+          "value": 0.5184,
+          "ci": null,
+          "subgroup": "ADAMS-CIND classified as LW CIND, proxy respondents (n=31; weighted)",
+          "quote": "Among those with a proxy in HRS and diagnosed as CIND, about half (51.84%) would be classified as CIND using HRS data.",
+          "location": "Results; Table 4 (CIND, Proxy row, weighted)",
+          "quote_source": "full_text",
+          "check": "corrected"
+        },
+        {
+          "name": "other",
+          "label": "Share of ADAMS-normal respondents classified as normal by LW (weighted row %; not specificity of the CIND band)",
+          "value": 0.8717,
+          "ci": null,
+          "subgroup": "ADAMS normal, all respondents (n=300)",
+          "quote": "Table 2, Normal row: 87.17% | 11.38% | 1.44%",
+          "location": "Table 2 (weighted)",
+          "quote_source": "full_text",
+          "check": "corrected"
+        }
+      ],
+      "notes": "Cross-classification of Langa-Weir (LW) HRS categories against the ADAMS consensus diagnosis; Table 2 and Table 4 values are weighted row percentages, so the CIND-row value is the category-specific sensitivity of the LW CIND band. Most ADAMS-CIND respondents (59.61%) fall in the LW normal band and 12.81% in the LW dementia band; 11.38% of ADAMS-normal respondents fall in the LW CIND band (Table 2). Specificity and PPV of the CIND band are not reported and cannot be computed from row percentages alone. Table values were read from the PMC article via a page reader; the three CIND percentages also appear in the Results text and were matched verbatim. The abstract's 74% accuracy is for a multinomial model using the HRS cognitive items, not the LW cutpoints."
+    }
+  ],
+  "limitations": "Validated only against ADAMS (n=819, 2001-2003). The LW CIND band detects ADAMS-CIND poorly: about 28% of ADAMS-CIND fall in the CIND band and about 60% in the normal band. LW CIND is a score band from a brief test, not a clinical MCI diagnosis, and ADAMS CIND is broader than clinical MCI (it includes impairment from medical, vascular and other causes).",
+  "research_opportunities": "Recompute accuracy for the CIND band in newer cohorts (HCAP 2016 vs LW classification); study misclassification by race/ethnicity and education; evaluate CIND-to-dementia transition using LW across waves.",
+  "status": "extracted",
+  "extracted_by": "agent:sonnet",
+  "review": {
+    "checked_by": "agent:opus",
+    "checked_on": "2026-12-09",
+    "result": "corrected",
+    "notes": "Checked Tables 2, 4 and 5 and Results text of PMC3165454 (page reader; verbatim sentences for 27.58%, 24.56% and 51.84% confirmed). Values and weighting confirmed; replaced two paraphrased/table-string quotes with verbatim Results sentences, relabeled the 87.17% normal-row value as 'other' (it is not a CIND metric) and corrected the proxy scale description."
+  }
+}

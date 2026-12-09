@@ -1,0 +1,104 @@
+{
+  "id": "delirium-prevention-ehr-thombley-2024",
+  "outcome": "delirium-prevention",
+  "name": "EHR-based encounter-level 4Ms adherence measures (Mentation assessment and Act On components, with composite)",
+  "source_type": "ehr",
+  "data_sources": [
+    "ehr-single-system"
+  ],
+  "settings": [
+    "hospital"
+  ],
+  "target_population": "Inpatients aged 65 and older in acute care, at a health system that has implemented the IHI Age-Friendly 4Ms.",
+  "developed_by": "thombley-2024",
+  "definition": {
+    "approach": [
+      "combination"
+    ],
+    "description": "IHI 4Ms care practices were translated into structured-EHR, encounter-level adherence measures (18 measures, 16 implementable with UCSF Health Epic data). The Thombley 2024 full text could not be accessed, so the Mentation definitions below come from secondary description (Rosner 2026, same UCSF team, and the IHI Hospital worksheet reproduced there), not from the original paper: the Mentation Assessment is delirium screening at least once per shift (IHI minimum frequency every 12 h), and the Act Ons are a delirium prevention/management protocol (sufficient oral hydration, orientation, personal adaptive equipment, sleep protection, avoiding high-risk medications). The worksheet lists delirium screening tools only; inpatient dementia or depression screening measures were not described in the accessible sources. Measures are rolled up into M-level and overall 4Ms composites; one published composite (Rosner 2026) requires 100% Assessment adherence plus full, same-shift Act On adherence in at least 25%, 50% or 75% of shifts.",
+    "code_systems": [],
+    "code_list_url": null,
+    "lookback": "Hospital encounter. In Rosner 2026, shift-level (7a-7p and 7p-7a) for shifts with at least 8 h on an included service, excluding time in peri-operative departments, ICUs and ED boarding; the shift rules of the original Thombley 2024 paper were not confirmed (full text not accessible).",
+    "claim_types": [],
+    "instrument": "IHI Age-Friendly Health Systems 4Ms Care Description Worksheet (Hospital Form); delirium screening tools listed there include UB-CAM, CAM, 3D-CAM, CAM-ICU, bCAM, Nu-DESC"
+  },
+  "validations": [
+    {
+      "citation": "rosner-2026",
+      "level": "none",
+      "types": [
+        "predictive"
+      ],
+      "reference_standard": {
+        "type": "other",
+        "name": "None (no comparison with a reference standard for care delivery or delirium); association of composite adherence with administrative EHR outcomes (30-day readmission, 30-day ED visit, length of stay, discharge to facility) only"
+      },
+      "sample": {
+        "n": 34923,
+        "population": "Inpatient encounters (22,949 patients) aged 65+ at one academic medical center",
+        "setting": "hospital",
+        "years": "2021-2024",
+        "us_national": false
+      },
+      "metrics": [
+        {
+          "name": "other",
+          "label": "Adjusted reduction in length of stay (days), threshold met vs not met",
+          "value": 1,
+          "ci": [
+            0.8,
+            1.1
+          ],
+          "subgroup": "100% Assessment + 25% of shifts with full Act On adherence",
+          "quote": "Act On adherence and LOS demonstrated a dose-response-like relationship, with 1.0 (0.8-1.1), 1.5 (1.3-1.7), and 1.9 (1.6-2.2) day reductions associated with 25%, 50%, and 75% Act On adherence respectively",
+          "location": "Abstract",
+          "quote_source": "abstract",
+          "check": "confirmed"
+        },
+        {
+          "name": "other",
+          "label": "Adjusted reduction in length of stay (days), threshold met vs not met",
+          "value": 1.5,
+          "ci": [
+            1.3,
+            1.7
+          ],
+          "subgroup": "100% Assessment + 50% of shifts with full Act On adherence",
+          "quote": "Act On adherence and LOS demonstrated a dose-response-like relationship, with 1.0 (0.8-1.1), 1.5 (1.3-1.7), and 1.9 (1.6-2.2) day reductions associated with 25%, 50%, and 75% Act On adherence respectively",
+          "location": "Abstract",
+          "quote_source": "abstract",
+          "check": "confirmed"
+        },
+        {
+          "name": "other",
+          "label": "Adjusted reduction in length of stay (days), threshold met vs not met",
+          "value": 1.9,
+          "ci": [
+            1.6,
+            2.2
+          ],
+          "subgroup": "100% Assessment + 75% of shifts with full Act On adherence",
+          "quote": "Act On adherence and LOS demonstrated a dose-response-like relationship, with 1.0 (0.8-1.1), 1.5 (1.3-1.7), and 1.9 (1.6-2.2) day reductions associated with 25%, 50%, and 75% Act On adherence respectively",
+          "location": "Abstract",
+          "quote_source": "abstract",
+          "check": "confirmed"
+        }
+      ],
+      "notes": "Not a measurement validation. The only evidence is that the all-4Ms composite (not a mentation-specific measure) is associated with length of stay and readmission; outcome association without a reference standard is recorded as level 'none', type 'predictive' (same convention as delirium-assessment-kosar-2017). The comparison group is encounters not meeting the threshold (coded 0). Only a small share of encounters met the composite (15.0% met 100% Assessment; 3.7%, 1.8% and 0.4% met the 25%, 50% and 75% Act On thresholds). What Matters was measured with a proxy. No association with discharge to facility. Zeng 2026 (J Am Geriatr Soc, PMID 42657482; abstract read) reports that encounters with any geriatrics model (consult, ACE unit or both) had higher overall 4Ms adherence than usual care (known-groups pattern, no numbers extracted)."
+    }
+  ],
+  "limitations": "Developed and implemented in one academic Epic EHR (UCSF Health); a structured-data flowsheet entry shows documentation, not that screening or Act On actions were performed correctly or in response to results. The developers state that future work should refine measures based on assessments of reliability and validity, and no chart-audit or observational validation of the EHR rules was found. Mentation-specific adherence averaged 68.4% (SD 13.4%) in the first implementation (a performance level, not a validation metric). Act On measures are defined 'irrespective of the findings of each Assessment'. The only outcome evidence (Rosner 2026) is for the all-4Ms composite and length of stay or readmission, not delirium. Full text of the original development paper (Thombley 2024) could not be accessed; details were taken from its abstract and from Rosner 2026.",
+  "research_opportunities": "Audit EHR-derived screening and Act On flags against chart review or direct observation; test portability across Epic, Cerner and VA data; develop a mentation-only fidelity score and relate it to delirium incidence rather than utilization outcomes.",
+  "status": "extracted",
+  "extracted_by": "agent:sonnet",
+  "review": {
+    "checked_by": "agent:opus",
+    "checked_on": "2026-12-09",
+    "result": "corrected",
+    "notes": "Thombley 2024 abstract and Rosner 2026 full text (PMC13813221) checked; LOS values, CIs, n=34,923 encounters/22,949 patients, 2021-2024 and the 15.0%/0.4% shares confirmed. Level changed from 'proxy' to 'none' (type 'predictive' only): association of a 4Ms composite with LOS is not validation of a mentation measure and has no reference standard. Shift and exclusion rules are from Rosner 2026; the original Thombley 2024 definitions remain unconfirmed. Thombley 2024 full text re-attempted (Wiley HTML and PDF returned 403; not in PMC/Europe PMC); PubMed abstract re-read (18 measures, 16 implementable, 19,335 patients admitted 2019-2021, Mentation adherence 68.4%). Mentation (delirium) definitions re-confirmed in Rosner 2026 full text (PMC13813221) and now explicitly labelled as secondary description; no dementia/depression screening definitions could be confirmed."
+  },
+  "related_citations": [
+    "zeng-2026",
+    "rosner-2025"
+  ]
+}

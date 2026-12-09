@@ -1,0 +1,126 @@
+{
+  "id": "dementia-subtype-claims-taylor-2009",
+  "outcome": "dementia-subtype",
+  "name": "Medicare claims AD-specific code (ICD-9-CM 331.0, any claim, any position)",
+  "source_type": "claims",
+  "data_sources": [
+    "medicare-ffs"
+  ],
+  "settings": [
+    "community",
+    "nursing_home",
+    "hospital",
+    "post_acute"
+  ],
+  "target_population": "Medicare fee-for-service beneficiaries aged 71+",
+  "developed_by": "taylor-2009",
+  "definition": {
+    "approach": [
+      "diagnosis_codes"
+    ],
+    "description": "Alzheimer disease type flagged when ICD-9-CM 331.0 appeared on any Medicare claim (inpatient, outpatient, carrier, home health, SNF, hospice, DME; primary or secondary position). Non-AD dementia codes count as dementia but not AD.",
+    "code_systems": [
+      "ICD-9-CM"
+    ],
+    "code_list_url": null,
+    "lookback": "Cumulative claims 1993-2005 (as in the validation study)",
+    "claim_types": [
+      "inpatient",
+      "outpatient",
+      "carrier",
+      "home health",
+      "SNF",
+      "hospice",
+      "DME"
+    ],
+    "instrument": null
+  },
+  "validations": [
+    {
+      "citation": "taylor-2009",
+      "level": "reference",
+      "types": [
+        "criterion"
+      ],
+      "reference_standard": {
+        "type": "clinical_consensus",
+        "name": "ADAMS expert-adjudicated diagnosis of Alzheimer disease type dementia"
+      },
+      "sample": {
+        "n": 758,
+        "population": "ADAMS participants aged 71+ with linked Medicare claims",
+        "setting": "community",
+        "years": "ADAMS assessments 2001-2003; Medicare claims 1993-2005",
+        "us_national": true
+      },
+      "metrics": [
+        {
+          "name": "sensitivity",
+          "label": null,
+          "value": 0.64,
+          "ci": null,
+          "subgroup": "weighted",
+          "quote": "Sensitivity (0.61, 0.64 weighted) and agreement (kappa = 0.55) were lower for AD, while specificity was higher (0.91, 0.95 weighted).",
+          "location": "Results (weighted; Table 1b raw 61.5%, weighted 64.2%)",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "specificity",
+          "label": null,
+          "value": 0.95,
+          "ci": null,
+          "subgroup": "weighted",
+          "quote": "Sensitivity (0.61, 0.64 weighted) and agreement (kappa = 0.55) were lower for AD, while specificity was higher (0.91, 0.95 weighted).",
+          "location": "Results (weighted; Table 1b raw 91.1%, weighted 95.2%)",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "ppv",
+          "label": null,
+          "value": 0.58,
+          "ci": null,
+          "subgroup": "weighted",
+          "quote": "As was the case for dementia, PPV was lower (0.72, 0.58 weighted) than NPV (0.86, 0.96 weighted) when Medicare claims were used to assess AD.",
+          "location": "Results (weighted; Table 1b raw 72.0%, weighted 58.3%)",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "npv",
+          "label": null,
+          "value": 0.96,
+          "ci": null,
+          "subgroup": "weighted",
+          "quote": "As was the case for dementia, PPV was lower (0.72, 0.58 weighted) than NPV (0.86, 0.96 weighted) when Medicare claims were used to assess AD.",
+          "location": "Results (weighted; Table 1b raw 86.4%, weighted 96.2%)",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "kappa",
+          "label": null,
+          "value": 0.55,
+          "ci": null,
+          "subgroup": null,
+          "quote": "Sensitivity (0.61, 0.64 weighted) and agreement (kappa = 0.55) were lower for AD",
+          "location": "Results",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        }
+      ],
+      "notes": "AD-specific results from the same study as the all-cause dementia validation already in the atlas (dementia-claims-taylor-2009). 205 of 275 ADAMS dementia cases were AD. The authors note 25 of the claims false positives for AD had ADAMS dementia of a non-AD type. Vascular, Lewy body and frontotemporal subtypes were not evaluated."
+    }
+  ],
+  "limitations": "Sensitivity for AD (about 0.61-0.64) is much lower than for all-cause dementia, because many persons with AD carry only non-specific dementia codes. Data are 2001-2005, ICD-9-CM, not ICD-10-CM, and only one subtype was assessed.",
+  "research_opportunities": "Re-validate AD-specific and non-AD subtype codes under ICD-10-CM against newer reference cohorts (e.g., HRS-HCAP, NACC, biomarker-confirmed samples); test whether longitudinal code patterns improve AD specificity.",
+  "status": "extracted",
+  "extracted_by": "agent:sonnet",
+  "review": {
+    "checked_by": "agent:opus",
+    "checked_on": "2026-12-09",
+    "result": "corrected",
+    "notes": "Full text (PMC3697480) read: AD (ICD-9 331.0) weighted sens 0.64, spec 0.95, PPV 0.58, NPV 0.96 and kappa 0.55 confirmed in Results and Table 1b. Fixed lookback (claims 1993-2005, not 1993-2003); kappa subgroup set to null because the paper does not state weighting for kappa."
+  }
+}

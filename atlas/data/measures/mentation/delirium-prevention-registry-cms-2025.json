@@ -1,0 +1,36 @@
+{
+  "id": "delirium-prevention-registry-cms-2025",
+  "outcome": "delirium-prevention",
+  "name": "CMS Age-Friendly Hospital Measure (Hospital IQR), Domain 3 frailty screening and intervention attestation (mentation and delirium)",
+  "source_type": "registry",
+  "data_sources": [
+    "cms-hospital-iqr"
+  ],
+  "settings": [
+    "hospital"
+  ],
+  "target_population": "US acute care hospitals participating in the CMS Hospital Inpatient Quality Reporting program, for patients aged 65 and older.",
+  "developed_by": "adler-milstein-2025",
+  "definition": {
+    "approach": [
+      "self_report"
+    ],
+    "description": "Hospital-level yes/no attestation to 10 statements in 5 domains, for patients 65 or older receiving services in the hospital, operating room or emergency department; one point per domain (0-5), awarded only if the hospital attests to all elements of that domain. Domain 3 (Frailty Screening and Intervention) asks whether patients are screened for mentation, mobility and malnutrition risks with validated instruments, whether positive screens result in management plans including minimizing delirium risks, and whether protocols exist to reduce the risk of emergency department delirium by reducing ED length of stay (goal: transfer a targeted percentage of older patients out of the ED within 6 hours of the decision to admit). It measures structural and process capability at the hospital level, not receipt of care by individual patients.",
+    "code_systems": [],
+    "code_list_url": null,
+    "lookback": "Calendar year (first reporting period CY 2025, attested in spring 2026, for the FY 2027 payment determination)",
+    "claim_types": [],
+    "instrument": "CMS Age-Friendly Hospital Inpatient Quality Reporting measure"
+  },
+  "validations": [],
+  "limitations": "No validation of the attestation against actual care was found. In the first year, the act of attestation (whether some or all responses are 'no') is all that is required for full IQR reporting credit. Adler-Milstein 2025 argues the statements lack full alignment with existing geriatric recognition and accreditation programs and are 'underspecified in key ways, raising concerns about measure validity', especially regarding care process frequencies. Patient-level data are not collected, so it cannot be used to study individual receipt of delirium prevention; Domain 3 also combines mentation with mobility and malnutrition, so a domain point is not delirium-specific.",
+  "research_opportunities": "Compare attestation responses with EHR-derived patient-level screening and Act On adherence and with delirium outcomes across hospitals once public data are available.",
+  "status": "extracted",
+  "extracted_by": "agent:sonnet",
+  "review": {
+    "checked_by": "agent:opus",
+    "checked_on": "2026-12-09",
+    "result": "corrected",
+    "notes": "Checked against Adler-Milstein 2025 full text (PMC12508804) and the CMS/QualityReportingCenter FY 2025 IPPS final rule summary (adopted CY 2025/FY 2027; one point per domain, 5 points; patients 65+ in hospital, OR or ED). Added the 6-hour ED goal, scoring and timing (attestation spring 2026 per WHA/IHI guidance); verbatim validity-concern quote corrected. source_type 'registry' kept (federal quality-reporting program data)."
+  }
+}

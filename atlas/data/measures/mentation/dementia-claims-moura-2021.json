@@ -1,0 +1,201 @@
+{
+  "id": "dementia-claims-moura-2021",
+  "outcome": "dementia",
+  "name": "Moura ICD-10 Medicare claims dementia definition (refined code set with claim counts)",
+  "source_type": "claims",
+  "data_sources": [
+    "medicare-ffs"
+  ],
+  "settings": [
+    "community"
+  ],
+  "target_population": "Medicare fee-for-service beneficiaries aged 65+ (developed in the Mass General Brigham Accountable Care Organization)",
+  "developed_by": "moura-2021",
+  "definition": {
+    "approach": [
+      "diagnosis_codes"
+    ],
+    "description": "Claims-based ICD-10 dementia definitions tested against clinician review: a base indicator (ICD-10 codes mapped from a previously validated ICD-9 definition via CMS GEMs), a refined code set (codes such as F05 delirium removed) and a refined-count model. The refined-count model (Model 7) is a logistic regression of adjudicated dementia on the number of days with a qualifying outpatient claim and the number of days with a qualifying inpatient claim (care setting from Place of Service codes), adjusted for age and sex; dementia is assigned at predicted probability >=0.5. Bhattacharyya 2025 implemented a simplified rule (refined code list, at least 1 Part A or B claim).",
+    "code_systems": [
+      "ICD-10-CM"
+    ],
+    "code_list_url": null,
+    "lookback": "All available Medicare data 2016-2018 (1-year sensitivity analysis also run)",
+    "claim_types": [
+      "inpatient",
+      "outpatient",
+      "carrier"
+    ],
+    "instrument": null
+  },
+  "validations": [
+    {
+      "citation": "moura-2021",
+      "level": "reference",
+      "types": [
+        "criterion"
+      ],
+      "reference_standard": {
+        "type": "chart_review",
+        "name": "Standardized EHR review with adjudication by two neurologists and two psychiatrists"
+      },
+      "sample": {
+        "n": 952,
+        "population": "952 of a random sample of 1,002 FFS Medicare beneficiaries aged 65+ in the MGB ACO (those with EHR data), stratified by pretest dementia likelihood; reweighted to the 40,690 eligible population; adjudicated prevalence 7% (24.4% in the analytic sample)",
+        "setting": "community",
+        "years": "EHR review Jan 2016-Dec 2018; claims 2016-2018",
+        "us_national": false
+      },
+      "metrics": [
+        {
+          "name": "c_statistic",
+          "label": null,
+          "value": 0.94,
+          "ci": [
+            0.92,
+            0.96
+          ],
+          "subgroup": null,
+          "quote": "CV-AUC 0.94; 95% CI 0.92-0.96",
+          "location": "Abstract (best-performing definition)",
+          "quote_source": "abstract",
+          "check": "confirmed"
+        },
+        {
+          "name": "sensitivity",
+          "label": null,
+          "value": 0.68,
+          "ci": null,
+          "subgroup": "threshold 0.5",
+          "quote": "sensitivity of 68.0% (SD 1.8%; range 60.8-73.7%)",
+          "location": "Results, refined-count definition (Model 7), predicted probability threshold 0.5",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "specificity",
+          "label": null,
+          "value": 0.935,
+          "ci": null,
+          "subgroup": "threshold 0.5",
+          "quote": "specificity of 93.5% (SD 0.7%; range 91.3-95.6)",
+          "location": "Results, refined-count definition (Model 7), predicted probability threshold 0.5",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "ppv",
+          "label": null,
+          "value": 0.771,
+          "ci": null,
+          "subgroup": "threshold 0.5",
+          "quote": "positive predictive value of 77.1% (SD 2.0%; range 70.7-83.4%)",
+          "location": "Results, refined-count definition (Model 7), predicted probability threshold 0.5",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "npv",
+          "label": null,
+          "value": 0.901,
+          "ci": null,
+          "subgroup": "threshold 0.5",
+          "quote": "negative predictive value of 90.1% (SD 0.5%; range 88.1-91.6%)",
+          "location": "Results, refined-count definition (Model 7), predicted probability threshold 0.5",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        }
+      ],
+      "notes": "Refined-count model (Model 7) performed best: CV-AUC 0.94, CV slope 0.97. Sensitivity/specificity/PPV/NPV are means over 1,000 Monte Carlo resamples (SD and range reported, no 95% CI). Base definition CV-AUC 0.86; refined indicator (Model 6) CV-AUC 0.93. Interrater agreement of adjudication kappa >=0.80."
+    },
+    {
+      "citation": "bhattacharyya-2025",
+      "level": "reference",
+      "types": [
+        "criterion"
+      ],
+      "reference_standard": {
+        "type": "clinical_consensus",
+        "name": "Rush Alzheimer's Disease Center annual cohort evaluation (19-test battery, neuropsychologist review, clinician/neurologist classification)"
+      },
+      "sample": {
+        "n": 5309,
+        "population": "Observations (1,869 participants) from five Rush Alzheimer's Disease Center cohorts with fee-for-service Medicare, mean age 82.9, 21.0% Black; research-based dementia prevalence 9% in the corrected analysis",
+        "setting": "community",
+        "years": "Study visits Oct 2015-Dec 2019; 3-year claims lookback before each visit (per 2026 correction)",
+        "us_national": false
+      },
+      "metrics": [
+        {
+          "name": "accuracy",
+          "label": null,
+          "value": 0.9,
+          "ci": null,
+          "subgroup": null,
+          "quote": "Moura et al. 0.90 0.61 0.93 0.48 0.96",
+          "location": "Corrected Table 3, Overall (Correction, Alzheimers Dement 2026;22(1):e71161)",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "sensitivity",
+          "label": null,
+          "value": 0.61,
+          "ci": null,
+          "subgroup": null,
+          "quote": "Moura et al. 0.90 0.61 0.93 0.48 0.96",
+          "location": "Corrected Table 3, Overall (Correction, Alzheimers Dement 2026;22(1):e71161)",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "specificity",
+          "label": null,
+          "value": 0.93,
+          "ci": null,
+          "subgroup": null,
+          "quote": "Moura et al. 0.90 0.61 0.93 0.48 0.96",
+          "location": "Corrected Table 3, Overall (Correction, Alzheimers Dement 2026;22(1):e71161)",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "ppv",
+          "label": null,
+          "value": 0.48,
+          "ci": null,
+          "subgroup": null,
+          "quote": "Moura et al. 0.90 0.61 0.93 0.48 0.96",
+          "location": "Corrected Table 3, Overall (Correction, Alzheimers Dement 2026;22(1):e71161)",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "npv",
+          "label": null,
+          "value": 0.96,
+          "ci": null,
+          "subgroup": null,
+          "quote": "Moura et al. 0.90 0.61 0.93 0.48 0.96",
+          "location": "Corrected Table 3, Overall (Correction, Alzheimers Dement 2026;22(1):e71161)",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        }
+      ],
+      "notes": "Values are from the corrected Table 3 published in the 2026 correction notice (doi:10.1002/alz.71161), which replaced the original Table 3 after a coding error; the correction also states that a standard 3-year lookback before the index visit was used for all definitions (the original article wrongly said 1 year). Row columns are accuracy, sensitivity, specificity, PPV, NPV; no confidence intervals given. Performance was lower in older age, minoritized race, more depressive symptoms and history of stroke. Bhattacharyya applied a simplified version (refined ICD-10 code list, 1+ claim from Part A or B), not Moura's count-based regression model. Original (uncorrected) values were accuracy 0.90, sensitivity 0.58, specificity 0.94, PPV 0.48, NPV 0.96."
+    }
+  ],
+  "limitations": "Developed and tested in one Massachusetts ACO with a predominantly non-Hispanic White population; the best model is a regression (counts plus age and sex) with internal cross-validation only, and the exact code list is in the supplement. In Rush cohorts a simplified rule-based version had sensitivity 0.61 and specificity 0.93.",
+  "research_opportunities": "Re-validate in more diverse and national samples, report sensitivity and specificity at fixed thresholds, and test in Medicare Advantage encounter data.",
+  "status": "extracted",
+  "extracted_by": "agent:sonnet",
+  "review": {
+    "checked_by": "agent:opus",
+    "checked_on": "2026-12-09",
+    "result": "corrected",
+    "notes": "Read Moura 2021 full text: added verbatim sensitivity, specificity, PPV and NPV for the refined-count model, corrected n to the 952 records reviewed, removed 'predictive' validity type, and clarified that the best definition is a regression model. Replaced Bhattacharyya 2025 values with the corrected Table 3 from the 2026 correction notice."
+  },
+  "related_citations": [
+    "bhattacharyya-2026-correction"
+  ]
+}

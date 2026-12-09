@@ -1,0 +1,136 @@
+{
+  "id": "dementia-severity-assessment-saliba-2012",
+  "outcome": "dementia-severity",
+  "name": "MDS 3.0 Brief Interview for Mental Status (BIMS)",
+  "source_type": "assessment",
+  "data_sources": [
+    "mds-3"
+  ],
+  "settings": [
+    "nursing_home",
+    "post_acute"
+  ],
+  "target_population": "Nursing home residents able to participate in a structured interview",
+  "developed_by": "saliba-2012",
+  "definition": {
+    "approach": [
+      "instrument_score"
+    ],
+    "description": "Five-item, 0-15 point performance-based interview (three temporal orientation items and two recall items) administered by staff in MDS 3.0 Section C. Common bands: 13-15 intact/borderline, 8-12 moderate impairment, 0-7 severe impairment.",
+    "code_systems": [],
+    "code_list_url": null,
+    "lookback": "Current MDS assessment",
+    "claim_types": [],
+    "instrument": "BIMS (MDS 3.0 Section C)"
+  },
+  "validations": [
+    {
+      "citation": "saliba-2012",
+      "level": "reference",
+      "types": [
+        "criterion"
+      ],
+      "reference_standard": {
+        "type": "structured_instrument",
+        "name": "Modified Mini-Mental State Examination (3MS) by research nurses; <78 any impairment, <48 severe impairment"
+      },
+      "sample": {
+        "n": 418,
+        "population": "Validation sample (n=418) from the national MDS 3.0 evaluation study, 71 community nursing homes in 8 US states",
+        "setting": "nursing_home",
+        "years": null,
+        "us_national": false
+      },
+      "metrics": [
+        {
+          "name": "other",
+          "label": "Correlation of BIMS with 3MS",
+          "value": 0.906,
+          "ci": null,
+          "subgroup": null,
+          "quote": "correlation with the criterion measure (3MS) was higher for BIMS (0.906, P < .0001) than for CPS (-0.739, P < .0001)",
+          "location": "Abstract",
+          "quote_source": "abstract",
+          "check": "confirmed"
+        },
+        {
+          "name": "sensitivity",
+          "label": null,
+          "value": 0.83,
+          "ci": null,
+          "subgroup": "any impairment (3MS<78), BIMS cut 12",
+          "quote": "For identifying any impairment, a BIMS score of 12 had sensitivity = 0.83 and specificity = 0.91",
+          "location": "Abstract",
+          "quote_source": "abstract",
+          "check": "confirmed"
+        },
+        {
+          "name": "specificity",
+          "label": null,
+          "value": 0.91,
+          "ci": null,
+          "subgroup": "any impairment (3MS<78), BIMS cut 12",
+          "quote": "For identifying any impairment, a BIMS score of 12 had sensitivity = 0.83 and specificity = 0.91",
+          "location": "Abstract",
+          "quote_source": "abstract",
+          "check": "confirmed"
+        },
+        {
+          "name": "sensitivity",
+          "label": null,
+          "value": 0.83,
+          "ci": null,
+          "subgroup": "severe impairment (3MS<48), BIMS cut 7",
+          "quote": "for severe impairment, a BIMS score of 7 had sensitivity = 0.83 and specificity = 0.92",
+          "location": "Abstract",
+          "quote_source": "abstract",
+          "check": "confirmed"
+        },
+        {
+          "name": "specificity",
+          "label": null,
+          "value": 0.92,
+          "ci": null,
+          "subgroup": "severe impairment (3MS<48), BIMS cut 7",
+          "quote": "for severe impairment, a BIMS score of 7 had sensitivity = 0.83 and specificity = 0.92",
+          "location": "Abstract",
+          "quote_source": "abstract",
+          "check": "confirmed"
+        },
+        {
+          "name": "c_statistic",
+          "label": null,
+          "value": 0.93,
+          "ci": null,
+          "subgroup": "any impairment",
+          "quote": "for identifying any impairment (AUC = 0.930 and 0.824, respectively)",
+          "location": "Abstract",
+          "quote_source": "abstract",
+          "check": "confirmed"
+        },
+        {
+          "name": "c_statistic",
+          "label": null,
+          "value": 0.96,
+          "ci": null,
+          "subgroup": "severe impairment",
+          "quote": "for identifying severe impairment (AUC = 0.960 and 0.857, respectively)",
+          "location": "Abstract",
+          "quote_source": "abstract",
+          "check": "confirmed"
+        }
+      ],
+      "notes": "Feasibility sample n=3,258 (BIMS attempted and completed in 90%). Study also shows BIMS outperforming the MDS 2.0 CPS against the 3MS. 3MS and BIMS administered by trained research nurses. Full text not read; abstract does not state the study years. Validates detection of cognitive impairment, not dementia staging per se."
+    }
+  ],
+  "limitations": "Validated against a cognitive screening test, not a dementia diagnosis or staging scale; residents unable to complete the interview (often the most impaired) have no BIMS, motivating the CFS. Sample from 71 nursing homes in 8 states, not nationally representative.",
+  "research_opportunities": "Evaluate BIMS bands against CDR/FAST staging and claims-based dementia diagnoses; study missing BIMS as a marker of severe impairment.",
+  "status": "extracted",
+  "extracted_by": "agent:sonnet",
+  "review": {
+    "checked_by": "agent:opus",
+    "checked_on": "2026-12-09",
+    "result": "confirmed",
+    "notes": "US study (national MDS 3.0 evaluation, 71 nursing homes in 8 states; first author UCLA/RAND). All seven abstract metrics (r=0.906; cut 12 sens 0.83/spec 0.91; cut 7 sens 0.83/spec 0.92; AUC 0.930/0.960) match the PubMed abstract verbatim. Full text not read."
+  }
+}

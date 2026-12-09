@@ -1,0 +1,157 @@
+{
+  "id": "bpsd-assessment-mccreedy-2019",
+  "outcome": "bpsd",
+  "name": "MDS 3.0 Agitated and Reactive Behavior Scale (ARBS)",
+  "source_type": "assessment",
+  "data_sources": [
+    "mds-3"
+  ],
+  "settings": [
+    "nursing_home"
+  ],
+  "target_population": "Nursing home residents with dementia (new admissions and long-stay) in CMS-certified nursing homes.",
+  "developed_by": "mccreedy-2019",
+  "definition": {
+    "approach": [
+      "instrument_score"
+    ],
+    "description": "Sum of four MDS 3.0 behavior frequency items: physical behaviors toward others (E0200A), verbal behaviors toward others (E0200B), other behaviors not directed at others (E0200C) and rejection of care (E0800); each rated 0 (not exhibited) to 3 (daily) over the last 7 days, giving 0 to 12. It is an MDS 3.0 update of the Aggressive Behavior Scale (Perlman and Hirdes, MDS 2.0, Canadian sample).",
+    "code_systems": [],
+    "code_list_url": null,
+    "lookback": "7 days",
+    "claim_types": [],
+    "instrument": "MDS 3.0 Section E (E0200A-C, E0800)"
+  },
+  "validations": [
+    {
+      "citation": "mccreedy-2019",
+      "level": "proxy",
+      "types": [
+        "reliability",
+        "construct"
+      ],
+      "reference_standard": {
+        "type": "other",
+        "name": "No external reference standard; internal consistency and associations with cognitive impairment, psychotropic use and co-occurring psychiatric conditions within MDS"
+      },
+      "sample": {
+        "n": 1255221,
+        "population": "489,854 new admissions and 765,367 long-stay nursing home residents with a dementia diagnosis (n is the sum of the two cohorts; residents may overlap)",
+        "setting": "nursing_home",
+        "years": "2016",
+        "us_national": true
+      },
+      "metrics": [
+        {
+          "name": "other",
+          "label": "Cronbach's alpha",
+          "value": 0.71,
+          "ci": null,
+          "subgroup": "New admissions",
+          "quote": "Internal score consistency of the ARBS was .71 for new admissions and .65 for long-stay residents with dementia.",
+          "location": "Results",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "other",
+          "label": "Cronbach's alpha",
+          "value": 0.65,
+          "ci": null,
+          "subgroup": "Long-stay residents",
+          "quote": "Internal score consistency of the ARBS was .71 for new admissions and .65 for long-stay residents with dementia.",
+          "location": "Results",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        }
+      ],
+      "notes": "Alpha for long-stay residents: Results text says .65 (no table reports alpha); Discussion says .64 and the Abstract gives .64-.71. The .65 Results value is recorded. Excluding residents with schizophrenia, bipolar disorder or intellectual disability: .71 and .66. Construct validity (Table 2): antipsychotic use in new admissions rose from 20.0% (ARBS=0) to 60.9% (ARBS 6 or more), and delirium from 7.4% to 33.2%. Any behavior was recorded in only 18% of new admissions and 21% of long-stay residents; the authors cite Saliba 2008 (RAND), which found MDS detected about half as many behaviors as the CMAI (not read directly)."
+    },
+    {
+      "citation": "curyto-2021",
+      "level": "proxy",
+      "types": [
+        "criterion",
+        "construct",
+        "predictive"
+      ],
+      "reference_standard": {
+        "type": "structured_instrument",
+        "name": "Cohen-Mansfield Agitation Inventory - Short Form (CMAI-SF), rated by the behavioral coordinator with input from the care team"
+      },
+      "sample": {
+        "n": 214,
+        "population": "VA Community Living Center residents with dementia and distress behaviors enrolled in the STAR-VA intervention (n with both ARBS and CMAI at baseline)",
+        "setting": "nursing_home",
+        "years": "2014-2017 (abstract says 2013-2017)",
+        "us_national": false
+      },
+      "metrics": [
+        {
+          "name": "other",
+          "label": "Correlation of ARBS with CMAI total (type not stated), baseline",
+          "value": 0.59,
+          "ci": null,
+          "subgroup": "Baseline",
+          "quote": "CMAI total | 0.55 | 0.00 | 280 | 0.59 | 0.00 | 214",
+          "location": "Table 3 (ARBS column, baseline)",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "other",
+          "label": "Correlation of ARBS with CMAI aggressive subscale (type not stated), baseline",
+          "value": 0.64,
+          "ci": null,
+          "subgroup": "Baseline",
+          "quote": "CMAI aggressive behavior | 0.62 | 0.00 | 280 | 0.64 | 0.00 | 214",
+          "location": "Table 3 (ARBS column, baseline)",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "other",
+          "label": "Correlation of change in ARBS with change in CMAI total (type not stated)",
+          "value": 0.53,
+          "ci": null,
+          "subgroup": "Change from baseline to post-intervention, n=168",
+          "quote": "CMAI total | 0.40 | 0.00 | 253 | 0.53 | 0.00 | 168",
+          "location": "Table 3 (ARBS column, change)",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        }
+      ],
+      "notes": "Correlation type not stated (Table 3 header 'Corr'); correlation with another scale is proxy-level under atlas rules. Selected sample with frequent distress behaviors; VA nursing homes only; MDS items and CMAI completed by the behavioral coordinator with CLC team input (possible shared rater). Post-intervention ARBS-CMAI total correlation was weaker (0.32, n=173). Effect size for change: Cohen's d = 0.69 for the ARBS."
+    },
+    {
+      "citation": "bharucha-2008",
+      "level": "proxy",
+      "types": [
+        "criterion"
+      ],
+      "reference_standard": {
+        "type": "structured_instrument",
+        "name": "Ryden Aggression Scale and Cohen-Mansfield Agitation Inventory"
+      },
+      "sample": {
+        "n": 15,
+        "population": "Nursing home residents with severe dementia in a longitudinal observational study (Pittsburgh)",
+        "setting": "nursing_home",
+        "years": null,
+        "us_national": false
+      },
+      "metrics": [],
+      "notes": "Compares MDS 2.0 behavior items (study predates MDS 3.0, which began in October 2010), not the MDS 3.0 ARBS itself, with Ryden Aggression Scale and CMAI items using McNemar tests. Abstract: 'The MDS significantly underestimated both the total proportion of subjects experiencing any behavioral symptoms (P = .016)'. No sensitivity or agreement statistics in the abstract; full text not read, so no metrics recorded. Very small sample (n=15) in Pittsburgh. Evidence of under-detection, not a validation of the ARBS."
+    }
+  ],
+  "limitations": "Four-item scale with borderline internal consistency. MDS under-detects behaviors relative to research instruments. Items capture only the prior 7 days. External validation against CMAI is from a selected VA sample, and no national validation against a clinical reference standard exists.",
+  "research_opportunities": "Validate MDS 3.0 behavior items against NPI-NH or CMAI in a representative US sample; test sensitivity to change in pragmatic trials; combine MDS with EHR data to reduce under-detection.",
+  "status": "extracted",
+  "extracted_by": "agent:sonnet",
+  "review": {
+    "checked_by": "agent:opus",
+    "checked_on": "2026-12-09",
+    "result": "corrected",
+    "notes": "Full text (PMC7008595) read; alpha .71/.65 confirmed verbatim in Results (no table reports alpha; Discussion says .64, Abstract .64-.71). Curyto 2021 metrics confirmed from Table 3; Curyto and Bharucha validations recoded reference->proxy (comparison with another scale); Bharucha noted as MDS 2.0 items, not ARBS."
+  }
+}

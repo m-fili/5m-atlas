@@ -1,0 +1,339 @@
+{
+  "id": "dementia-claims-chen-2026",
+  "outcome": "dementia",
+  "name": "Bynum-Standard dementia algorithm applied to Medicare Advantage encounter data",
+  "source_type": "claims",
+  "data_sources": [
+    "medicare-advantage-encounter"
+  ],
+  "settings": [
+    "community"
+  ],
+  "target_population": "Medicare Advantage enrollees aged 65.5+ continuously enrolled for 1 year",
+  "developed_by": "mccarthy-2022",
+  "definition": {
+    "approach": [
+      "diagnosis_codes"
+    ],
+    "description": "At least 1 ADRD ICD-10-CM claim from MA inpatient, SNF or home health encounters, or at least 2 ADRD claims from MA carrier or outpatient encounters at least 7 days apart, within a 1-year window (6 months before and after the cohort evaluation). Variants with and without chart-review records.",
+    "code_systems": [
+      "ICD-10-CM"
+    ],
+    "code_list_url": null,
+    "lookback": "1 year",
+    "claim_types": [
+      "inpatient",
+      "SNF",
+      "home health",
+      "carrier",
+      "outpatient"
+    ],
+    "instrument": null
+  },
+  "validations": [
+    {
+      "citation": "chen-2026",
+      "level": "reference",
+      "types": [
+        "criterion"
+      ],
+      "reference_standard": {
+        "type": "clinical_consensus",
+        "name": "Rush Alzheimer's Disease Center cohort evaluation (19-test battery, neuropsychologist, clinician classification using NINCDS-ADRDA criteria)"
+      },
+      "sample": {
+        "n": 508,
+        "population": "MA enrollees in four Rush cohorts (MAP, ROS, MARS, Clinical Core), 62 with cohort-assessed dementia",
+        "setting": "community",
+        "years": "Cohort evaluation 2018; encounters 2017-2019",
+        "us_national": false
+      },
+      "metrics": [
+        {
+          "name": "sensitivity",
+          "label": null,
+          "value": 0.73,
+          "ci": [
+            0.61,
+            0.84
+          ],
+          "subgroup": null,
+          "quote": "73% (61%, 84%)",
+          "location": "Table 2, MA without chart reviews",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "specificity",
+          "label": null,
+          "value": 0.94,
+          "ci": [
+            0.92,
+            0.96
+          ],
+          "subgroup": null,
+          "quote": "specificity (94% [95% CI: 92%-96%])",
+          "location": "Results",
+          "quote_source": "full_text",
+          "check": "corrected"
+        },
+        {
+          "name": "ppv",
+          "label": null,
+          "value": 0.63,
+          "ci": [
+            0.52,
+            0.75
+          ],
+          "subgroup": null,
+          "quote": "The PPV was 63% [95% CI: 52%-75%]",
+          "location": "Results",
+          "quote_source": "full_text",
+          "check": "corrected"
+        },
+        {
+          "name": "npv",
+          "label": null,
+          "value": 0.96,
+          "ci": [
+            0.94,
+            0.98
+          ],
+          "subgroup": null,
+          "quote": "96% (94%, 98%)",
+          "location": "Table 2, MA without chart reviews",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "accuracy",
+          "label": null,
+          "value": 0.92,
+          "ci": [
+            0.89,
+            0.94
+          ],
+          "subgroup": null,
+          "quote": "accuracy was high (92% [95% CI: 89%-94%])",
+          "location": "Results",
+          "quote_source": "full_text",
+          "check": "corrected"
+        },
+        {
+          "name": "kappa",
+          "label": null,
+          "value": 0.68,
+          "ci": [
+            0.59,
+            0.77
+          ],
+          "subgroup": null,
+          "quote": "0.68 (0.59, 0.77)",
+          "location": "Table 2, MA without chart reviews",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        }
+      ],
+      "notes": "Same algorithm in Traditional Medicare in the same cohorts (recorded on the McCarthy 2022 measure): sensitivity 63%, specificity 96%, PPV 66%, NPV 96%, accuracy 93%, kappa 0.64 (n=1,190). Including MA chart-review records gave sensitivity 74%, specificity 94%, PPV 61%. Adding the MCI code G31.84 gave sensitivity 21% for cohort-assessed MCI in MA. MA-identified dementia was less functionally impaired than TM-identified."
+    },
+    {
+      "citation": "wu-2026",
+      "level": "proxy",
+      "types": [
+        "criterion"
+      ],
+      "reference_standard": {
+        "type": "survey_algorithm",
+        "name": "NHATS probable dementia classification (reported diagnosis, AD8 >=2, or cognitive tests 1.5 SD below mean in >=2 domains) vs possible/no dementia"
+      },
+      "sample": {
+        "n": 2038,
+        "population": "Community-dwelling NHATS participants continuously enrolled in Medicare Advantage (Part C) for 1 year before the interview: 2,038 (Round 7), 1,810 (Round 9), 1,543 (Round 11)",
+        "setting": "community",
+        "years": "NHATS 2017, 2019, 2021-2022; MA encounters 1-year lookback",
+        "us_national": true
+      },
+      "metrics": [
+        {
+          "name": "sensitivity",
+          "label": null,
+          "value": 0.302,
+          "ci": [
+            0.234,
+            0.371
+          ],
+          "subgroup": "MA, Round 7 (2017)",
+          "quote": "30.2(23.4, 37.1)",
+          "location": "Table 2, Round 7 (2017), 1-year, Bynum, Medicare Advantage",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "specificity",
+          "label": null,
+          "value": 0.988,
+          "ci": [
+            0.983,
+            0.993
+          ],
+          "subgroup": "MA, Round 7 (2017)",
+          "quote": "98.8(98.3, 99.3)",
+          "location": "Table 2, Round 7 (2017), 1-year, Bynum, Medicare Advantage",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "ppv",
+          "label": null,
+          "value": 0.706,
+          "ci": [
+            0.597,
+            0.814
+          ],
+          "subgroup": "MA, Round 7 (2017)",
+          "quote": "70.6(59.7, 81.4)",
+          "location": "Table 2, Round 7 (2017), 1-year, Bynum, Medicare Advantage",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "npv",
+          "label": null,
+          "value": 0.939,
+          "ci": [
+            0.926,
+            0.951
+          ],
+          "subgroup": "MA, Round 7 (2017)",
+          "quote": "93.9(92.6, 95.1)",
+          "location": "Table 2, Round 7 (2017), 1-year, Bynum, Medicare Advantage",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "sensitivity",
+          "label": null,
+          "value": 0.25,
+          "ci": [
+            0.189,
+            0.31
+          ],
+          "subgroup": "MA, Round 9 (2019)",
+          "quote": "25.0(18.9, 31.0)",
+          "location": "Table 2, Round 9 (2019), 1-year, Bynum, Medicare Advantage",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "specificity",
+          "label": null,
+          "value": 0.987,
+          "ci": [
+            0.981,
+            0.993
+          ],
+          "subgroup": "MA, Round 9 (2019)",
+          "quote": "98.7(98.1, 99.3)",
+          "location": "Table 2, Round 9 (2019), 1-year, Bynum, Medicare Advantage",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "ppv",
+          "label": null,
+          "value": 0.627,
+          "ci": [
+            0.498,
+            0.757
+          ],
+          "subgroup": "MA, Round 9 (2019)",
+          "quote": "62.7(49.8, 75.7)",
+          "location": "Table 2, Round 9 (2019), 1-year, Bynum, Medicare Advantage",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "npv",
+          "label": null,
+          "value": 0.937,
+          "ci": [
+            0.926,
+            0.947
+          ],
+          "subgroup": "MA, Round 9 (2019)",
+          "quote": "93.7(92.6, 94.7)",
+          "location": "Table 2, Round 9 (2019), 1-year, Bynum, Medicare Advantage",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "sensitivity",
+          "label": null,
+          "value": 0.256,
+          "ci": [
+            0.191,
+            0.32
+          ],
+          "subgroup": "MA, Round 11 (2021-2022)",
+          "quote": "25.6(19.1, 32.0)",
+          "location": "Table 2, Round 11 (2021-2022), 1-year, Bynum, Medicare Advantage",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "specificity",
+          "label": null,
+          "value": 0.985,
+          "ci": [
+            0.978,
+            0.993
+          ],
+          "subgroup": "MA, Round 11 (2021-2022)",
+          "quote": "98.5(97.8, 99.3)",
+          "location": "Table 2, Round 11 (2021-2022), 1-year, Bynum, Medicare Advantage",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "ppv",
+          "label": null,
+          "value": 0.637,
+          "ci": [
+            0.492,
+            0.782
+          ],
+          "subgroup": "MA, Round 11 (2021-2022)",
+          "quote": "63.7(49.2, 78.2)",
+          "location": "Table 2, Round 11 (2021-2022), 1-year, Bynum, Medicare Advantage",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "npv",
+          "label": null,
+          "value": 0.929,
+          "ci": [
+            0.914,
+            0.945
+          ],
+          "subgroup": "MA, Round 11 (2021-2022)",
+          "quote": "92.9(91.4, 94.5)",
+          "location": "Table 2, Round 11 (2021-2022), 1-year, Bynum, Medicare Advantage",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        }
+      ],
+      "notes": "Survey-weighted national estimates; reference is a survey-based classification. MA sensitivity was significantly lower than FFS only in Round 9 (25.0% vs 36.4%, p=0.0187); PPV similar to FFS in all rounds."
+    }
+  ],
+  "limitations": "Rush validation rests on 62 dementia cases in MA from a highly educated Chicago-area research cohort; NHATS validation (Wu 2026) uses a survey-based reference. MA encounter completeness and chart-review use vary by plan and year. Algorithm itself was developed in Traditional Medicare.",
+  "research_opportunities": "Replicate across regions and plans, study differential coding by MA plan, and quantify selection into MA.",
+  "status": "extracted",
+  "extracted_by": "agent:sonnet",
+  "review": {
+    "checked_by": "agent:opus",
+    "checked_on": "2026-12-09",
+    "result": "corrected",
+    "notes": "All Chen 2026 Table 2 values, sample and definition confirmed against full text (J Gerontol A 2026;81(10):glag206, epub 24 Aug 2026). Added the Wu 2026 NHATS Medicare Advantage validation rows. Removed spaces inside three CI quotes so they match the source text verbatim."
+  }
+}

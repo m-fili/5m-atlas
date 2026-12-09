@@ -1,0 +1,19 @@
+{
+  "id": "delirium",
+  "domain": "mentation",
+  "category": "identification",
+  "name": "Delirium",
+  "definition": "Acute disturbance of attention and cognition that develops over hours to days and fluctuates, usually due to a medical cause. Diagnosis rests on DSM criteria; the Confusion Assessment Method (CAM) is the most widely used validated bedside instrument and the usual research reference standard.",
+  "why_it_matters": "Delirium is common in hospitalized older adults and is linked to longer stays, functional and cognitive decline, institutionalization and mortality. It is a key patient safety and quality outcome.",
+  "settings": [
+    "hospital",
+    "post_acute",
+    "nursing_home"
+  ],
+  "m_tags": [
+    "mentation"
+  ],
+  "related_outcomes": [],
+  "research_gaps": "Simple claims code rules have very low sensitivity (3-30% in single-center US studies), and the best claims model (Moura 2022, ICD-10 counts plus age, dementia and antipsychotic fills) reached CV-AUC 0.88 but sensitivity about 47%, in one New England ACO. Chart-based (CHART-DEL) and NLP methods perform better but need notes not available in claims and have been validated only at single systems. No validation of the MDS 3.0 CAM items against a reference standard was found, and they appear to under-detect delirium.",
+  "status": "draft"
+}

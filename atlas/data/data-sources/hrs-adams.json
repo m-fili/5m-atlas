@@ -1,0 +1,17 @@
+{
+  "id": "hrs-adams",
+  "name": "Aging, Demographics, and Memory Study",
+  "short_name": "ADAMS",
+  "source_type": "survey",
+  "steward": "NIA; University of Michigan",
+  "population": "HRS sub-sample aged 70+ who received an in-home clinical dementia assessment with consensus diagnosis.",
+  "us_national": true,
+  "years": "2001–2009",
+  "linkages": [
+    "hrs",
+    "medicare-ffs"
+  ],
+  "access": "registration",
+  "url": "https://hrs.isr.umich.edu/data-products/adams",
+  "status": "draft"
+}

@@ -1,0 +1,69 @@
+{
+  "id": "cognitive-trajectory-survey-kasper-2013",
+  "outcome": "cognitive-trajectory",
+  "name": "NHATS cognitive tests (word recall, orientation, clock drawing) across annual rounds",
+  "source_type": "survey",
+  "data_sources": [
+    "nhats"
+  ],
+  "settings": [
+    "community"
+  ],
+  "target_population": "Medicare beneficiaries aged 65+ in NHATS (self respondents)",
+  "developed_by": "kasper-2013",
+  "definition": {
+    "approach": [
+      "performance_test"
+    ],
+    "description": "Annual in-person tests of memory (immediate and delayed 10-word recall), orientation (date, month, year, day of week; naming the President and Vice President) and executive function (clock drawing, scored 0-5); domain scores are tracked across rounds. Proxy respondents complete the AD8 instead of the tests.",
+    "code_systems": [],
+    "code_list_url": null,
+    "lookback": null,
+    "claim_types": [],
+    "instrument": "NHATS cognitive battery"
+  },
+  "validations": [
+    {
+      "citation": "hu-2026",
+      "level": "proxy",
+      "types": [
+        "reliability"
+      ],
+      "reference_standard": {
+        "type": "other",
+        "name": "Expert clock coding by two neuropsychology fellows on 219 benchmark clock images"
+      },
+      "sample": {
+        "n": 219,
+        "population": "NHATS Rounds 1-9 clock-drawing images: 219 expert-coded benchmark images for kappa; model trained/tested on 24,991 images (test set 2,500)",
+        "setting": "community",
+        "years": "2011-2019",
+        "us_national": true
+      },
+      "metrics": [
+        {
+          "name": "kappa",
+          "label": null,
+          "value": 0.81,
+          "ci": null,
+          "subgroup": "Vision Transformer ordinal model vs expert coders, 6-category (0-5) score, average of two experts (Table 7); the two experts agreed with each other at weighted kappa 0.81",
+          "quote": "Vision Transformers achieves clock scoring accuracy comparable to expert human coders (weighted kappa = 0.81)",
+          "location": "Abstract; Table 7",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        }
+      ],
+      "notes": "Agreement of automated clock scoring with expert coding, not reliability of change. Average NHATS manual coders reached weighted kappa 0.76 against the same experts (Table 7). The model has been used for NHATS annual clock coding since 2022."
+    }
+  ],
+  "limitations": "No reliability or longitudinal validity study of NHATS cognitive change was found. Test components confirmed from a peer-reviewed NHATS paper (Hunt 2015, PMID 26200445) citing Kasper 2013; the technical paper itself could not be retrieved. Proxy respondents are not tested directly, so test-based change is missing as respondents decline, and the 2022 switch to automated clock coding may affect comparability.",
+  "research_opportunities": "Publish test-retest and reliable-change estimates for NHATS domain scores; validate change against clinician-diagnosed decline; compare clock scores before and after the 2022 coding switch.",
+  "status": "extracted",
+  "extracted_by": "agent:sonnet",
+  "review": {
+    "checked_by": "agent:opus",
+    "checked_on": "2026-12-09",
+    "result": "corrected",
+    "notes": "Confirmed Hu 2026 weighted kappa 0.81 in full text (PMC12856003, Table 7); corrected n (219 benchmark images), reference description and subgroup. Test components confirmed from Hunt 2015 (PMC4778418); the NHATS Technical Paper #5 PDF returned 404."
+  }
+}

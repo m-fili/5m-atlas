@@ -1,0 +1,40 @@
+{
+  "id": "att-eligibility-ehr-pittock-2023",
+  "outcome": "att-eligibility",
+  "name": "Trial-criteria eligibility for lecanemab/aducanumab applied to a population-based cohort (Mayo Clinic Study of Aging)",
+  "source_type": "ehr",
+  "data_sources": [
+    "mcsa",
+    "rochester-epidemiology-project"
+  ],
+  "settings": [
+    "community"
+  ],
+  "target_population": "Mayo Clinic Study of Aging participants in Olmsted County, MN with MCI or mild dementia and elevated brain amyloid on PiB PET (SUVR >= 1.48) with a visit on or after January 1, 2009 (n = 237).",
+  "developed_by": "pittock-2023",
+  "definition": {
+    "approach": [
+      "combination"
+    ],
+    "description": "The lecanemab (van Dyck et al.) and aducanumab (Budd Haeberlein et al.) phase 3 trial criteria were applied. Lecanemab inclusion: age 50-90, BMI >17 and <35, MMSE 22-30, CDR global 0.5 or 1, CDR memory box >= 0.5, and WMS-R Logical Memory II at least 1 SD below the age-adjusted mean. Aducanumab inclusion: age 50-85, 6 or more years of education, CDR global 0.5 (Figure 2B; participants with a CDR global other than 0.5 were excluded), MMSE 24-30. (The article writes ‘CDR global ≥0.5’ only in its supplementary count of participants meeting criteria aside from imaging.) Exclusions included MRI findings (more than 4 microhemorrhages, definite superficial siderosis, two or more lacunar infarcts, any cortical infarct, severe white matter hyperintensities), CNS conditions, uncontrolled cardiopulmonary disease, malignancy in the past 3 years, bleeding disorders or anticoagulant use. Conditions were ascertained from ICD codes extracted through the Rochester Epidemiology Project medical-records linkage system, nurse abstraction of medical records, REP outpatient prescriptions and self-reported medications, and manual EHR review for cardiopulmonary conditions. A sensitivity analysis applied lecanemab criteria to all participants with a clinical diagnosis of MCI without the CDR, MMSE and Logical Memory thresholds. Full exclusion lists are in the eAppendix.",
+    "code_systems": [
+      "ICD-9-CM",
+      "ICD-10-CM"
+    ],
+    "code_list_url": null,
+    "lookback": null,
+    "claim_types": [],
+    "instrument": null
+  },
+  "validations": [],
+  "limitations": "Not validated against a clinical reference standard; a descriptive application of trial criteria. The sample was 97.5% White, from one county, and had research amyloid PET, which is not typical of health-system or claims data. Result for context (not a validation metric): 112 of 237 (47.3%) met lecanemab inclusion criteria and 19 (8%) remained eligible after exclusions; 17.4% of those with MCI were eligible under modified criteria; 104 met aducanumab inclusion criteria and 12 (5.1%) were eligible after exclusions.",
+  "research_opportunities": "Build and validate EHR or claims-based eligibility screens against chart review or appropriate-use-recommendation checklists, and estimate eligibility in more diverse, health-system populations.",
+  "status": "extracted",
+  "extracted_by": "agent:sonnet",
+  "review": {
+    "checked_by": "agent:opus",
+    "checked_on": "2026-12-09",
+    "result": "corrected",
+    "notes": "Full text accessed via PMC (PMC10663008): 237, 112 (47.3%), 19 (8%), 17.4%, 12 (5.1%) and 97.5% White confirmed. Filled in the lecanemab/aducanumab inclusion thresholds (MMSE, CDR, Logical Memory, amyloid SUVR >= 1.48), MRI exclusions and how conditions were ascertained (REP ICD codes, nurse abstraction, prescriptions); the aducanumab CDR global criterion was reported as >= 0.5 in one place - verify against the eAppendix. Aducanumab CDR criterion re-checked: Figure 2B and the Results (“52 participants were excluded due to a CDR global score other than 0.5”) give CDR global 0.5; the ≥0.5 wording appears only in the analysis aside from imaging. eAppendix 1 (links.lww.com/WNL/D46) lists exclusion criteria only, with no CDR criterion. Description corrected."
+  }
+}

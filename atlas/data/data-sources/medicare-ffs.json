@@ -1,0 +1,14 @@
+{
+  "id": "medicare-ffs",
+  "name": "Medicare fee-for-service claims",
+  "short_name": "Medicare FFS",
+  "source_type": "claims",
+  "steward": "CMS",
+  "population": "Beneficiaries enrolled in traditional (fee-for-service) Medicare; excludes Medicare Advantage enrollees.",
+  "us_national": true,
+  "years": "1999–present (varies by file)",
+  "linkages": [],
+  "access": "restricted_dua",
+  "url": "https://resdac.org/",
+  "status": "draft"
+}

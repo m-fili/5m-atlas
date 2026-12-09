@@ -1,0 +1,178 @@
+{
+  "id": "dementia-severity-claims-park-2023",
+  "outcome": "dementia-severity",
+  "name": "Kim claims-based frailty index (CFI) as a dementia severity indicator (cut point 0.280)",
+  "source_type": "claims",
+  "data_sources": [
+    "medicare-ffs",
+    "nhats",
+    "mcbs"
+  ],
+  "settings": [
+    "community"
+  ],
+  "target_population": "Community-dwelling fee-for-service Medicare beneficiaries aged 65+ with dementia (NHATS possible/probable dementia; MCBS self/proxy-reported diagnosis or CCW ADRD flag)",
+  "developed_by": "kim-2018",
+  "definition": {
+    "approach": [
+      "combination"
+    ],
+    "description": "Kim CFI (0-1; 93 claims variables from diagnosis, CPT and HCPCS codes) computed over the 12 months before the survey interview. Among beneficiaries with dementia, CFI of 0.280 or higher flags moderate-to-severe dementia (FAST stage 5-7 as operationalized from survey items). The cut point was derived in NHATS (Park 2023) and tested in MCBS (Park 2024).",
+    "code_systems": [
+      "ICD-9-CM",
+      "ICD-10-CM",
+      "CPT",
+      "HCPCS"
+    ],
+    "code_list_url": null,
+    "lookback": "12 months",
+    "claim_types": [],
+    "instrument": null
+  },
+  "validations": [
+    {
+      "citation": "park-2023",
+      "level": "proxy",
+      "types": [
+        "criterion"
+      ],
+      "reference_standard": {
+        "type": "survey_algorithm",
+        "name": "FAST stage 5-7 operationalized from NHATS survey items"
+      },
+      "sample": {
+        "n": 814,
+        "population": "NHATS Round 5 participants with possible or probable dementia and measurable CFI from linked Medicare claims",
+        "setting": "community",
+        "years": "NHATS Round 5 (2015)",
+        "us_national": true
+      },
+      "metrics": [
+        {
+          "name": "c_statistic",
+          "label": null,
+          "value": 0.78,
+          "ci": [
+            0.72,
+            0.83
+          ],
+          "subgroup": null,
+          "quote": "The C-statistic of CFI to identify FAST stage 5-7 was 0.78 (95% confidence interval: 0.72-0.83)",
+          "location": "Abstract",
+          "quote_source": "abstract",
+          "check": "confirmed"
+        },
+        {
+          "name": "sensitivity",
+          "label": null,
+          "value": 0.769,
+          "ci": null,
+          "subgroup": "CFI >= 0.280",
+          "quote": "with a CFI cut-point of 0.280, achieving the maximum sensitivity of 76.9% and specificity of 62.8%",
+          "location": "Abstract",
+          "quote_source": "abstract",
+          "check": "confirmed"
+        },
+        {
+          "name": "specificity",
+          "label": null,
+          "value": 0.628,
+          "ci": null,
+          "subgroup": "CFI >= 0.280",
+          "quote": "with a CFI cut-point of 0.280, achieving the maximum sensitivity of 76.9% and specificity of 62.8%",
+          "location": "Abstract",
+          "quote_source": "abstract",
+          "check": "confirmed"
+        }
+      ],
+      "notes": "Numbers from abstract; PMC record (PMC10613007) holds the abstract only, full text not read. 244 (25.9%, weighted) had FAST 5-7. The cut point was chosen in the same sample, so performance is optimistic. Study explicitly evaluates CFI as a dementia-severity measure among people with dementia (title and objective), against survey-operationalized FAST staging, not clinician staging."
+    },
+    {
+      "citation": "park-2024",
+      "level": "proxy",
+      "types": [
+        "criterion"
+      ],
+      "reference_standard": {
+        "type": "survey_algorithm",
+        "name": "FAST stage 5-7 operationalized from MCBS survey items"
+      },
+      "sample": {
+        "n": 658,
+        "population": "Community-dwelling FFS MCBS participants aged 65+ with dementia (survey report or CCW ADRD flag) and 12 months continuous FFS enrollment",
+        "setting": "community",
+        "years": "MCBS 2016-2020",
+        "us_national": true
+      },
+      "metrics": [
+        {
+          "name": "sensitivity",
+          "label": null,
+          "value": 0.49,
+          "ci": [
+            0.38,
+            0.59
+          ],
+          "subgroup": null,
+          "quote": "The CFI cut point of ≥0.280 for moderate-to-severe dementia on FAST had a sensitivity 0.49 (95% CI: 0.38–0.59)",
+          "location": "Results; Table 2 (CFI >=0.280, dementia by survey or claim, n=658)",
+          "quote_source": "full_text",
+          "check": "corrected"
+        },
+        {
+          "name": "specificity",
+          "label": null,
+          "value": 0.8,
+          "ci": [
+            0.77,
+            0.84
+          ],
+          "subgroup": null,
+          "quote": "specificity 0.80 (0.77–0.84)",
+          "location": "Results; Table 2 (CFI >=0.280, dementia by survey or claim, n=658)",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "ppv",
+          "label": null,
+          "value": 0.3,
+          "ci": [
+            0.23,
+            0.38
+          ],
+          "subgroup": null,
+          "quote": "PPV 0.30 (0.23–0.38)",
+          "location": "Results; Table 2 (CFI >=0.280, dementia by survey or claim, n=658)",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "npv",
+          "label": null,
+          "value": 0.9,
+          "ci": [
+            0.87,
+            0.93
+          ],
+          "subgroup": null,
+          "quote": "NPV 0.90 (0.87–0.93)",
+          "location": "Results; Table 2 (CFI >=0.280, dementia by survey or claim, n=658)",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        }
+      ],
+      "notes": "Independent validation of the 0.280 cut point (estimates survey-weighted); sensitivity was lower than in NHATS. Claims-only dementia subgroup (n=594): sens 0.50, spec 0.78, PPV 0.30, NPV 0.89. Cut point 0.150 gave sensitivity 0.85 (0.78-0.92) and 0.350 gave specificity 0.97 (0.95-0.99) (Table 2). Number with moderate-to-severe dementia is inconsistent within the source (author manuscript): abstract 101 (14.8%), Results text 114 (14.9%); Table 1 gives only the weighted 14.9%, so the unweighted count cannot be resolved from the paper. FAST items in MCBS differ from NHATS and the MCBS operationalization was not previously validated."
+    }
+  ],
+  "limitations": "CFI is a frailty index; its use here as a dementia-severity indicator is validated only against FAST stages operationalized from survey items (NHATS, MCBS), not clinician staging. Moderate discrimination and low PPV (0.30) in the independent MCBS sample; the cut point was derived in NHATS and performance dropped on external testing. Requires a dementia diagnosis first; community-dwelling FFS only.",
+  "research_opportunities": "Develop and validate dementia-specific claims severity models against clinician-rated stages (CDR/FAST) and in Medicare Advantage encounter data.",
+  "status": "extracted",
+  "extracted_by": "agent:sonnet",
+  "review": {
+    "checked_by": "agent:opus",
+    "checked_on": "2026-12-09",
+    "result": "corrected",
+    "notes": "Both papers explicitly evaluate CFI as a dementia-severity measure among people with dementia (titles/objectives), so it is kept here rather than in frailty; level proxy (survey-operationalized FAST). Park 2023 metrics confirmed from abstract (full text not in PMC XML); Park 2024 metrics confirmed in full text and Table 2, sensitivity quote fixed to include the '≥' sign. The 101 vs 114 discrepancy is in the source itself and cannot be resolved from it."
+  }
+}

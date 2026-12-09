@@ -1,0 +1,105 @@
+{
+  "id": "bpsd-nlp-ryvicker-2024",
+  "outcome": "bpsd",
+  "name": "NLP concepts for agitation, aggression and psychosis in home health clinician notes",
+  "source_type": "ehr",
+  "data_sources": [
+    "ehr-single-system",
+    "oasis",
+    "medicare-ffs"
+  ],
+  "settings": [
+    "post_acute"
+  ],
+  "target_population": "Medicare fee-for-service home health patients of one large non-profit US home care provider (VNS Health), with and without ADRD.",
+  "developed_by": "ryvicker-2024",
+  "definition": {
+    "approach": [
+      "nlp"
+    ],
+    "description": "NimbleMiner-based NLP vocabulary applied to about 1.8 million free-text home care visit and care coordination notes; subcategories include agitation, physically/verbally aggressive behavior, delusions/hallucinations, wandering and uncooperative/refusal behavior, flagged as present or absent per patient.",
+    "code_systems": [],
+    "code_list_url": null,
+    "lookback": "Notes during home care episodes (Medicare claims 6-month lookback, 4-year follow-up)",
+    "claim_types": [],
+    "instrument": null
+  },
+  "validations": [
+    {
+      "citation": "ryvicker-2024",
+      "level": "reference",
+      "types": [
+        "criterion"
+      ],
+      "reference_standard": {
+        "type": "chart_review",
+        "name": "Review of 30 randomly selected NLP-flagged notes per concept by two study team members (precision only)"
+      },
+      "sample": {
+        "n": 30,
+        "population": "30 NLP-flagged notes per concept, drawn from about 1.8 million notes of 56,652 home care patients",
+        "setting": "post_acute",
+        "years": "Admissions July 2010 to December 2012",
+        "us_national": false
+      },
+      "metrics": [
+        {
+          "name": "ppv",
+          "label": null,
+          "value": 0.97,
+          "ci": null,
+          "subgroup": "Agitation concept",
+          "quote": "Agitation | Presence of language indicative of agitation | 407 | 29/30 | 0.97 |",
+          "location": "Table A",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "ppv",
+          "label": null,
+          "value": 0.97,
+          "ci": null,
+          "subgroup": "Physical/verbal aggression concept",
+          "quote": "Physically/verbally aggressive | Presence of language indicative of verbal or physical aggression | 810 | 29/30 | 0.97 |",
+          "location": "Table A",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "ppv",
+          "label": null,
+          "value": 0.93,
+          "ci": null,
+          "subgroup": "Delusions/hallucinations concept",
+          "quote": "Delusions/hallucinations | Presence of language indicative of visual or hearing hallucinations or delusions | 102 | 28/30 | 0.93 |",
+          "location": "Table A",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        },
+        {
+          "name": "ppv",
+          "label": null,
+          "value": 0.86,
+          "ci": null,
+          "subgroup": "Wandering concept",
+          "quote": "Wandering | Presence of language indicative of wandering | 34 | 26/30 | 0.86 |",
+          "location": "Table A",
+          "quote_source": "full_text",
+          "check": "confirmed"
+        }
+      ],
+      "notes": "Precision only (authors describe it as akin to PPV), computed on 30 notes the algorithm flagged per concept. Recall/sensitivity was NOT calculated; the authors say several concepts were too rarely documented and rely on high recall in earlier studies. Reviewers (JS, MT) were team members who also built the vocabulary. Average precision across all ADRD concepts 0.945 (range 0.76 to 1). With 30 notes per concept, estimates are imprecise (e.g., 29/30 has a wide CI). The uncooperative/refusal concept (30/30) is not recorded here.",
+      "partial": "Precision (PPV) only: flagged records were checked, but missed cases (recall) were not assessed."
+    }
+  ],
+  "limitations": "Single provider; only precision assessed on 30 notes per concept with no recall; NLP flags documentation of a symptom, not a clinician-confirmed BPSD diagnosis, and does not grade severity.",
+  "research_opportunities": "Estimate recall against a manually annotated random sample; test portability to other health systems; link NLP-derived behaviors to MDS/OASIS items.",
+  "status": "extracted",
+  "extracted_by": "agent:sonnet",
+  "review": {
+    "checked_by": "agent:opus",
+    "checked_on": "2026-12-09",
+    "result": "confirmed",
+    "notes": "Full text (PMC11368608) incl. Appendix Table A read; four PPV values and quotes confirmed. Level kept as reference (structured review of notes) but notes now state clearly that only precision on 30 flagged notes per concept was assessed, no recall, and reviewers were vocabulary developers."
+  }
+}

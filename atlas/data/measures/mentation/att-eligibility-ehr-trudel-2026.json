@@ -1,0 +1,36 @@
+{
+  "id": "att-eligibility-ehr-trudel-2026",
+  "outcome": "att-eligibility",
+  "name": "Lecanemab and donanemab Appropriate Use Recommendation (AUR) criteria applied to a multiethnic community cohort (HABS-HD)",
+  "source_type": "survey",
+  "data_sources": [
+    "habs-hd"
+  ],
+  "settings": [
+    "community"
+  ],
+  "target_population": "Adults with MCI or dementia in the Health and Aging Brain Study-Health Disparities (HABS-HD) cohort, a single-site multiethnic (Black, Hispanic, non-Hispanic White) community-based study in Fort Worth, Texas, with amyloid PET, MRI and APOE genotyping available (n = 513 of 3838).",
+  "developed_by": "trudel-2026",
+  "definition": {
+    "approach": [
+      "combination"
+    ],
+    "description": "Published AUR inclusion and exclusion criteria for lecanemab and donanemab were applied to research-cohort data: CDR global score (MCI or mild dementia), MMSE cutoffs (lecanemab: MMSE < 22 excluded; donanemab: MMSE < 20 excluded), [18F]florbetaben amyloid PET positivity (SUVR >= 1.08), radiologist-read MRI findings (microhemorrhages, lacunar infarcts, Fazekas white matter grade), recent stroke and anticoagulant use. Per the AUR, age, BMI (lecanemab) and clinical diagnosis are left to physician judgment.",
+    "code_systems": [],
+    "code_list_url": null,
+    "lookback": null,
+    "claim_types": [],
+    "instrument": "AUR checklist applied to HABS-HD research assessments (CDR, MMSE, amyloid PET, MRI)"
+  },
+  "validations": [],
+  "limitations": "Research cohort with amyloid PET and research MRI, not routine clinical (EHR) data; the authors note they lacked complete medical records (estimates may be liberal) and MoCA scores. Not validated against clinician eligibility decisions. Result for context (not a validation metric): 78 of 513 (15%) met lecanemab AUR inclusion and 69 (13.5%) remained after exclusions; 84 (16%) met donanemab AUR inclusion and 74 (14.4%) remained after exclusions; the paper summarizes this as 15%.",
+  "research_opportunities": "Compare AUR eligibility derived from research data with eligibility documented by treating clinicians in health-system EHRs in the same populations.",
+  "status": "extracted",
+  "extracted_by": "agent:sonnet",
+  "review": {
+    "checked_by": "agent:opus",
+    "checked_on": "2026-12-09",
+    "result": "corrected",
+    "notes": "Full text accessed (Europe PMC XML, PMC13240416): n = 513, MMSE cutoffs, florbetaben SUVR 1.08, 78/69 and 84/74 confirmed; corrected 'about 15% overall' to the per-drug percentages after exclusions. Data are research-cohort assessments, not EHR; source_type 'ehr' (and the id) should be reconsidered (habs-hd data source is typed 'survey', like mcsa)."
+  }
+}

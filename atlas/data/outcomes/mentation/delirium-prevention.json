@@ -1,0 +1,17 @@
+{
+  "id": "delirium-prevention",
+  "domain": "mentation",
+  "category": "management",
+  "name": "Delirium prevention",
+  "definition": "Non-pharmacologic, multicomponent programs to prevent or manage delirium in hospitalized older adults (for example, the Hospital Elder Life Program).",
+  "why_it_matters": "Multicomponent non-pharmacologic programs reduce delirium incidence, but benefit depends on whether the care is actually delivered. Process (receipt or fidelity) measures are needed to evaluate implementation, target improvement and support CMS and Age-Friendly reporting.",
+  "settings": [
+    "hospital"
+  ],
+  "m_tags": [
+    "mentation"
+  ],
+  "related_outcomes": [],
+  "research_gaps": "No receipt or fidelity measure in this area has been validated against an independent reference such as direct observation or patient-level audit. Existing measures are EHR documentation proxies (screening done, flowsheet entries), program-maintained tracking logs (HELP adherence) or hospital-level attestations (CMS Age Friendly Hospital measure), and their relationship to care actually delivered is unknown. The only outcome evidence for an EHR 4Ms composite concerns length of stay and readmission, not delirium. Evidence is mostly from single academic centers.",
+  "status": "extracted"
+}

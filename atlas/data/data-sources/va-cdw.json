@@ -1,0 +1,16 @@
+{
+  "linkages": [
+    "medicare-ffs"
+  ],
+  "status": "draft",
+  "id": "va-cdw",
+  "name": "Department of Veterans Affairs Corporate Data Warehouse (EHR), incl. VA Million Veteran Program EMR",
+  "short_name": "VA CDW",
+  "source_type": "ehr",
+  "steward": "US Department of Veterans Affairs",
+  "population": "Veterans receiving care in the Veterans Health Administration Also linkable to: Million Veteran Program biobank.",
+  "us_national": true,
+  "years": null,
+  "access": "restricted_dua",
+  "url": "https://www.data.va.gov/"
+}

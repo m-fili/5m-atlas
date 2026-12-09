@@ -1,0 +1,18 @@
+{
+  "id": "dementia-severity",
+  "domain": "mentation",
+  "category": "identification",
+  "name": "Dementia severity",
+  "definition": "Stage or severity of dementia (mild, moderate, severe), often derived from cognitive and functional assessment items.",
+  "why_it_matters": "Severity determines care needs, treatment eligibility, prognosis, and appropriate comparison groups in dementia research.",
+  "settings": [
+    "post_acute",
+    "nursing_home"
+  ],
+  "m_tags": [
+    "mentation"
+  ],
+  "related_outcomes": [],
+  "research_gaps": "No ICD code conveys severity. Standardized-assessment scales (CPS, BIMS, CFS) are validated against cognitive screening tests but rarely against clinical dementia staging, and claims-based indicators (CFI, Anand model) show only moderate accuracy. No stand-alone OASIS cognitive-item validation was found.",
+  "status": "extracted"
+}
