@@ -374,7 +374,7 @@ window.addEventListener('hashchange', () => { readHash(); render(); });
 
 // ---------- footer ----------
 $('footer').innerHTML = `
-  <p><strong>5M Atlas</strong> · Prototype · Data built ${esc(D.built)}. Mentation is the first domain; Mobility, Medications, Multicomplexity, and Matters Most will follow.</p>
+  <p><strong>Geriatric 5M Atlas</strong> · Prototype · Data built ${esc(D.built)}. Mentation is the first domain; Mobility, Medications, Multicomplexity, and Matters Most will follow.</p>
   <p>Scope: US data sources and US validation studies, with a focus on health services research. Records marked "Unverified" (*) were extracted but have not yet been checked by a reviewer; always confirm details against the original publication.</p>
   <p>AI disclosure: this site's code and the initial literature extraction were produced with assistance from Claude (Anthropic), an AI model. All content should be reviewed and validated by domain experts before use.</p>`;
 
